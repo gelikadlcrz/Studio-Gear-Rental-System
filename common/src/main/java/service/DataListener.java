@@ -10,4 +10,5 @@ import java.rmi.Remote;
  *      - A gear listing has been marked available/unavailable
  */
 public interface DataListener extends Remote {
+
 }

@@ -1,4 +1,6 @@
 package model;
 
-public class Gear {
+import java.io.Serializable;
+
+public class Gear implements Serializable {
 }

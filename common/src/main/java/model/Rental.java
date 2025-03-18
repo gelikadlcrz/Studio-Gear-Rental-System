@@ -1,4 +1,6 @@
 package model;
 
-public class Rental {
+import java.io.Serializable;
+
+public class Rental implements Serializable {
 }
