@@ -23,7 +23,7 @@ public class UserView extends Application {
     private void initializeUI(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserView.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/style.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
         stage.setTitle("Gear Rental System");
         stage.setResizable(false);
         stage.setScene(scene);

@@ -23,7 +23,7 @@ public class AdminView extends Application {
     private void initializeUI(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/style.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
         stage.setTitle("Gear Rental System (Admin View)");
         stage.setScene(scene);
         stage.setMinWidth(900);
