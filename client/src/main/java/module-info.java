@@ -18,6 +18,12 @@ module com.team04.midproject.client {
     opens com.team04.midproject.client.user.view to javafx.fxml;
     exports com.team04.midproject.client.user.view;
 
-    exports com.team04.midproject.client.user.controller;
     opens com.team04.midproject.client.user.controller to javafx.fxml;
+    exports com.team04.midproject.client.user.controller;
+
+    opens com.team04.midproject.client.admin.view to javafx.fxml;
+    exports com.team04.midproject.client.admin.view;
+
+    opens com.team04.midproject.client.admin.controller to javafx.fxml;
+    exports com.team04.midproject.client.admin.controller;
 }
