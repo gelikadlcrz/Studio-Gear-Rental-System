@@ -1,6 +1,7 @@
 package service;
 
 import java.rmi.Remote;
+import java.rmi.RemoteException;
 
 /**
  * Used when for event occurrences
@@ -10,5 +11,9 @@ import java.rmi.Remote;
  *      - A gear listing has been marked available/unavailable
  */
 public interface DataListener extends Remote {
+
+    void rentalDataUpdated() throws RemoteException;
+
+    void gearListingDataUpdated() throws RemoteException;
 
 }
