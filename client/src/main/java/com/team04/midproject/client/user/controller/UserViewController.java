@@ -31,5 +31,6 @@ public class UserViewController {
     }
 
     public void handleCategoryClick(MouseEvent mouseEvent) {
+
     }
 }

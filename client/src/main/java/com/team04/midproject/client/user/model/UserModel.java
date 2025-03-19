@@ -9,16 +9,15 @@ import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
-import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 
-// TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel {
 
     Registry registry = LocateRegistry.getRegistry("localhost", 12345);
     UserService userService = (UserService) registry.lookup("userservice");
 
     ArrayList<Gear> gearListings = new ArrayList<>();
+    ArrayList<Rental> rentalRecords = new ArrayList<>();
 
     public UserModel() throws RemoteException, NotBoundException {
 
@@ -27,8 +26,12 @@ public class UserModel {
     public void getGearListings() throws RemoteException {
         ArrayList<Gear> gears = userService.fetchGearListings();
 
-        for (Gear gear : gears) {
-            gearListings.add(gear);
-        }
+        gearListings.addAll(gears); // Collection.addAll() instead of for-each loop
+    }
+
+    public void getRentals() throws RemoteException {
+        ArrayList<Rental> rentals = userService.fetchRentals();
+
+        rentalRecords.addAll(rentals);
     }
 }

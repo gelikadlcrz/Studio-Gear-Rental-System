@@ -4,26 +4,18 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import service.UserService;
 
 import java.io.IOException;
-import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
 import java.util.Objects;
 
 public class UserView extends Application {
 
     @Override
-    public void start(Stage stage) throws RemoteException, NotBoundException {
-        Registry registry = LocateRegistry.getRegistry("localhost", 12345);
-
-        UserService userService = (UserService) registry.lookup("userservice");
-        userService.fetchGearListings(); // Gear listings
+    public void start(Stage stage) {
         try {
             initializeUI(stage);
         } catch (IOException e) {
+            System.err.println("Error loading view: " + e.getMessage());
             e.printStackTrace();
         }
     }
