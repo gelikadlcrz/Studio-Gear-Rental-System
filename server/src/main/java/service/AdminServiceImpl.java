@@ -25,8 +25,13 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
     }
 
+    /**
+     *
+     * @param gearListingIDs list of IDs of the gear objects to be deleted
+     * @throws RemoteException
+     */
     @Override
-    public void deleteGearListings(List<Gear> gearListingIDs) throws RemoteException {
+    public void deleteGearListings(List<String> gearListingIDs) throws RemoteException {
 
     }
 

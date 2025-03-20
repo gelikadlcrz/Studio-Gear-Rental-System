@@ -37,7 +37,7 @@ public interface AdminService extends Remote {
      * @param gearListingIDs list of IDs of the gear objects to be deleted
      * @throws RemoteException
      */
-    void deleteGearListings(List<Gear> gearListingIDs) throws RemoteException;
+    void deleteGearListings(List<String> gearListingIDs) throws RemoteException;
 
     /**
      * Method used for marking a gear listing available for the user
