@@ -17,6 +17,7 @@ import java.util.List;
  *      - Admin login
  */
 public interface AdminService extends Remote {
+    // TODO Methods may use DataListener service for identifying clients and for uniquely identifying sessions
 
     /**
      * Method used for uploading a new gear listing
@@ -67,13 +68,7 @@ public interface AdminService extends Remote {
      */
     ArrayList<Rental> fetchRentals() throws RemoteException;
 
-    /**
-     * Prompt the user to login credentials to access admin dashboard
-     *
-     * @param email
-     * @param password
-     * @throws RemoteException
-     */
-    Admin login(String email, String password) throws RemoteException;
+    // Admin login(String email, String password) throws RemoteException;
 
+    void adminLogin(DataListener admin) throws RemoteException;
 }

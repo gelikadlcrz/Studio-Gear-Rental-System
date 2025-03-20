@@ -1,5 +1,7 @@
 package com.team04.midproject.client.service;
 
+import model.Admin;
+import model.User;
 import service.DataListener;
 
 import java.rmi.RemoteException;
@@ -26,6 +28,16 @@ public class DataListenerImpl extends UnicastRemoteObject implements DataListene
 
     @Override
     public void gearListingDataUpdated() throws RemoteException {
+
+    }
+
+    @Override
+    public void userLogin(User user) throws RemoteException {
+
+    }
+
+    @Override
+    public void adminLogin(Admin admin) throws RemoteException {
 
     }
 }

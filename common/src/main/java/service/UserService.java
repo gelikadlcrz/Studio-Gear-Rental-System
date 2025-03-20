@@ -15,6 +15,7 @@ import java.util.ArrayList;
  *      - User login
  */
 public interface UserService extends Remote {
+    // TODO Methods may use DataListener service for identifying clients and for uniquely identifying sessions
 
     /**
      * Retrieve gear listing data
@@ -34,5 +35,7 @@ public interface UserService extends Remote {
 
     void manageRental(int rentalID, String newStatus) throws RemoteException;
 
-    User login(String email, String password) throws RemoteException;
+    // User login(String email, String password) throws RemoteException;
+
+    void userLogin(DataListener user) throws RemoteException;
 }
