@@ -4,6 +4,7 @@ import model.Admin;
 import model.Gear;
 import model.Rental;
 
+import java.io.IOException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ import java.util.List;
 /**
  * Methods responsible for admin client functionalities
  * e.g. - Adding, editing, and deleting a gear listing,
- *      - Marking a gear listing as available,
+ *      - Marking a gear listing as active,
  *      - Managing user rentals (accepting, cancelling, and marking as finished)
  *      - Admin login
  */
@@ -38,14 +39,14 @@ public interface AdminService extends Remote {
      * @param gearListingIDs list of IDs of the gear objects to be deleted
      * @throws RemoteException
      */
-    void deleteGearListings(List<String> gearListingIDs) throws RemoteException;
+    void deleteGearListings(List<String> gearListingIDs) throws IOException;
 
     /**
-     * Method used for marking a gear listing available for the user
-     * @param selectedGear gear to be marked as available/unavailable
+     * Method used for marking a gear listing active for the user
+     * @param selectedGear gear to be marked as active
      * @throws RemoteException
      */
-    void markAsAvailable(Gear selectedGear) throws RemoteException;
+    void markAsActive(Gear selectedGear) throws RemoteException, IOException;
 
     /**
      * Method used for managing rentals made by the user
@@ -68,7 +69,7 @@ public interface AdminService extends Remote {
      */
     ArrayList<Rental> fetchRentals() throws RemoteException;
 
-    // Admin login(String email, String password) throws RemoteException;
+    Admin login(String email, String password) throws RemoteException;
 
-    void adminLogin(DataListener admin) throws RemoteException;
+    // void adminLogin(DataListener admin) throws RemoteException;
 }

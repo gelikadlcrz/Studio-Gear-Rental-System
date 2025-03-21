@@ -22,7 +22,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<StackPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../../../../../../style.css" xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.controller.AdminViewController">
+<StackPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../../../../../../style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.view.AdminView">
 
     <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="900.0" styleClass="anchorPane" StackPane.alignment="CENTER">
         <VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0">
@@ -30,7 +30,7 @@
                 <Button fx:id="logoButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="47.0" prefWidth="105.0">
                     <graphic>
                         <ImageView fitHeight="47.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="true">
-                            <Image url="@../../user/images/gearRentalTextImg.png" />
+                            <Image url="@../images/gearRentalTextImg.png" />
                         </ImageView>
                     </graphic>
                     <HBox.margin>
@@ -38,9 +38,16 @@
                     </HBox.margin>
                 </Button>
                 <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="240.0" HBox.hgrow="ALWAYS" />
-                <Button fx:id="rentalRecordsButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" text="Rental Records" textAlignment="RIGHT">
+                <Button fx:id="AdminProfileButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0">
+                    <graphic>
+                        <ImageView fx:id="adminImage" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" styleClass="imageProfile">
+                            <image>
+                                <Image url="@../images/admin_icon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
                     <HBox.margin>
-                        <Insets bottom="10.0" right="24.0" />
+                        <Insets bottom="15.0" right="15.0" />
                     </HBox.margin>
                 </Button>
             </HBox>
@@ -61,8 +68,9 @@
                     <HBox alignment="BOTTOM_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="12.0" prefWidth="810.0" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                         <Text text="Gears">
                             <font>
-                                <Font name="System Bold" size="42.0" />
-                            </font></Text>
+                                <Font name="System Bold" size="48.0" />
+                            </font>
+                        </Text>
                         <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="15.0" HBox.hgrow="ALWAYS" />
                         <Button fx:id="deleteButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="32.0" prefWidth="32.0" styleClass="button">
                             <graphic>
@@ -131,6 +139,21 @@
                                 <Insets bottom="8.0" left="8.0" top="8.0" />
                             </HBox.margin>
                         </StackPane>
+                        <Button fx:id="rentalRecordsButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="32.0" prefWidth="32.0" textAlignment="RIGHT">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                            <graphic>
+                                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../images/records.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                            <HBox.margin>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </HBox.margin>
+                        </Button>
                     </HBox>
                     <Separator maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="600.0" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.vgrow="ALWAYS" />
                     <TableView fx:id="gearsTable" blendMode="DARKEN" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="415.0" prefWidth="859.0" styleClass="table-row-cell" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="TOP" GridPane.vgrow="ALWAYS">
@@ -139,18 +162,18 @@
                             <TableColumn fx:id="imageColumn" editable="false" maxWidth="-1.0" minWidth="64.0" prefWidth="64.0" resizable="false" sortable="false" />
                             <TableColumn fx:id="nameColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="275.0" prefWidth="275.0" resizable="false" text="Gear Name" />
                             <TableColumn fx:id="categoryColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="150.0" resizable="false" sortable="false">
-                        <graphic>
-                           <MenuButton mnemonicParsing="false" prefHeight="31.0" prefWidth="132.0" style="-fx-background-color: transparent;" text="Category">
-                             <items>
-                               <RadioMenuItem fx:id="audio" mnemonicParsing="false" text="audio" />
-                               <RadioMenuItem fx:id="backdrops" mnemonicParsing="false" text="backdrops" />
-                                 <RadioMenuItem fx:id="camera" mnemonicParsing="false" text="camera" />
-                                 <RadioMenuItem fx:id="lighting" mnemonicParsing="false" text="lighting" />
-                                 <RadioMenuItem fx:id="monitors" mnemonicParsing="false" text="monitors" />
-                                 <RadioMenuItem fx:id="rigs" mnemonicParsing="false" text="rigs" />
-                             </items>
-                           </MenuButton>
-                        </graphic></TableColumn>
+                                <graphic>
+                                    <MenuButton mnemonicParsing="false" prefHeight="31.0" prefWidth="132.0" style="-fx-background-color: transparent;" text="Category">
+                                        <items>
+                                            <RadioMenuItem fx:id="audio" mnemonicParsing="false" text="audio" />
+                                            <RadioMenuItem fx:id="backdrops" mnemonicParsing="false" text="backdrops" />
+                                            <RadioMenuItem fx:id="camera" mnemonicParsing="false" text="camera" />
+                                            <RadioMenuItem fx:id="lighting" mnemonicParsing="false" text="lighting" />
+                                            <RadioMenuItem fx:id="monitors" mnemonicParsing="false" text="monitors" />
+                                            <RadioMenuItem fx:id="rigs" mnemonicParsing="false" text="rigs" />
+                                        </items>
+                                    </MenuButton>
+                                </graphic></TableColumn>
                             <TableColumn fx:id="rentalRateColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="120.0" prefWidth="120.0" resizable="false" text="Rental Rate" />
                             <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="100.0" resizable="false" sortable="false" text="Status" />
                             <TableColumn fx:id="activeColumn" minWidth="100.0" prefWidth="100.0" resizable="false" sortable="false" text="Active" />

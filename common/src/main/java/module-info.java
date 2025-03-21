@@ -1,7 +1,6 @@
 module common {
     requires java.rmi;
-    requires javafx.base;
-    requires java.desktop;
+    requires javafx.graphics;
 
     exports service;
     exports model;

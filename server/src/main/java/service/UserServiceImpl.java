@@ -35,7 +35,12 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
     }
 
     @Override
-    public User login(String email, String password) throws RemoteException {
-        return null;
+    public void userLogin(DataListener user) throws RemoteException {
+
     }
+
+    /*@Override
+    public User login(String username, String password) throws RemoteException {
+        return null;
+    }*/
 }

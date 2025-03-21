@@ -3,8 +3,11 @@ package model;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 
-import java.awt.*;
+import javafx.scene.image.Image;
+
+import java.io.ByteArrayInputStream;
 import java.io.Serializable;
+import java.util.Base64;
 
 public class Gear implements Serializable {
 
@@ -96,11 +99,11 @@ public class Gear implements Serializable {
         this.base64Image = base64Image;
     }
 
-    public boolean isIsActive() {
+    public boolean getIsActive() {
         return isActive.get();
     }
 
-    public BooleanProperty isActiveProperty() {
+    public BooleanProperty getActiveProperty() {
         return isActive;
     }
 
@@ -108,11 +111,11 @@ public class Gear implements Serializable {
         this.isActive.set(isActive);
     }
 
-    public boolean isIsSelected() {
+    public boolean getIsSelected() {
         return isSelected.get();
     }
 
-    public BooleanProperty isSelectedProperty() {
+    public BooleanProperty getSelectedProperty() {
         return isSelected;
     }
 
@@ -130,7 +133,7 @@ public class Gear implements Serializable {
                 ", available=" + available +
                 ", rentalRate=" + rentalRate +
                 ", image=" + base64ImageString.substring(0, 10) + // Display first 10 characters of the base64 img string only
-                ", isAvailable=" + isActive +
+                ", isActive=" + isActive +
                 '}';
     }
 }
