@@ -18,6 +18,12 @@ import java.util.ArrayList;
 
 public class AdminModel extends UnicastRemoteObject implements DataListener, Serializable {
 
+    AdminService adminService;
+
+    public AdminModel(AdminService adminService) throws RemoteException {
+        super();
+        this.adminService = adminService;
+    }
 
     public AdminModel() throws RemoteException {
 

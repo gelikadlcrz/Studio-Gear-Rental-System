@@ -135,7 +135,8 @@
                         </StackPane>
                     </HBox>
                     <Separator maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="600.0" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.vgrow="ALWAYS" />
-                    <TableView fx:id="gearsTable" blendMode="DARKEN" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="415.0" prefWidth="859.0" styleClass="table-row-cell" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="TOP" GridPane.vgrow="ALWAYS">
+                    <!-- TABLE VIEW FIX LATER -->
+                    <!-- <TableView fx:id="gearsTable" blendMode="DARKEN" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="415.0" prefWidth="859.0" styleClass="table-row-cell" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="TOP" GridPane.vgrow="ALWAYS">
                         <columns>
                             <TableColumn fx:id="checkColumn" editable="false" maxWidth="-Infinity" minWidth="30.0" prefWidth="30.0" resizable="false" sortable="false" />
                             <TableColumn fx:id="imageColumn" editable="false" maxWidth="-1.0" minWidth="64.0" prefWidth="64.0" resizable="false" sortable="false" />
@@ -160,7 +161,7 @@
                         <columnResizePolicy>
                             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                         </columnResizePolicy>
-                    </TableView>
+                    </TableView> -->
                     <VBox.margin>
                         <Insets />
                     </VBox.margin>
