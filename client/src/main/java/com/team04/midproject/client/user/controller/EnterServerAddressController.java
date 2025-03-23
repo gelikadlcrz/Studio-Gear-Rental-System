@@ -30,7 +30,7 @@ public class EnterServerAddressController {
     @FXML
     void backToSelection(ActionEvent event) throws IOException {
         Stage stage = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/ServerConfig.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/user/fxml/ServerConfig.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/style.css")).toExternalForm());
         stage.setTitle("Gear Rental System");
@@ -60,15 +60,15 @@ public class EnterServerAddressController {
         // Set server address
         UserView.setServerAddress(ipAddress);
 
-        // Close the current window before opening a new one
-        Stage currentStage = (Stage) ParentPane.getScene().getWindow();
-        currentStage.close();
-
         // Start UserView
         try {
             UserView userView = new UserView();
             Stage userStage = new Stage();
             userView.start(userStage);
+
+            // Close the current window
+            Stage currentStage = (Stage) ParentPane.getScene().getWindow();
+            currentStage.close();
         } catch (Exception e) {
             e.printStackTrace();
         }

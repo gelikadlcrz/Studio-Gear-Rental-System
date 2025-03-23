@@ -96,8 +96,8 @@ public class ItemRentalController {
             // Handle button click
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == acceptButton) {
-                rental.setStatus( "Cancelled");
-                userModel.changeRentalStatus(rental,"Cancelled");
+                rental.setStatus("Cancelled");
+                userModel.changeRentalStatus("Cancelled");
             }
         });
 

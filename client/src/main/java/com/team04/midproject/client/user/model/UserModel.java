@@ -1,5 +1,6 @@
 package com.team04.midproject.client.user.model;
 
+import com.team04.midproject.client.user.view.UserView;
 import model.Gear;
 import model.Rental;
 import model.User;
@@ -18,9 +19,9 @@ import java.util.ArrayList;
 
 // TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel extends UnicastRemoteObject implements DataListener, Serializable {
-    UserModel userModel;
+    UserModel userModel = UserView.userModel;
 
-    UserService userService;
+    UserService userService = UserView.userService;
     User user;
 
     public UserModel(UserModel userModel, UserService userService) throws RemoteException {
@@ -30,7 +31,7 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
 
     }
 
-    protected UserModel() throws RemoteException{
+    public UserModel() throws RemoteException{
     }
 
 

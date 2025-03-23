@@ -66,7 +66,7 @@ public class UserInformationController {
     }
 
     public void showSelectDatesView(ActionEvent event) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SelectDatesView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/SelectDatesView.fxml"));
         Parent selectDatesView = loader.load();
 
         SelectDatesController selectDatesController = loader.getController();
