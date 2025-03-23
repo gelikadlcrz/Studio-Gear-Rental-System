@@ -21,12 +21,12 @@ public class UserViewController {
         ListingTileController listingTileController = new ListingTileController();
         listingTileController.setLandingTilePane(landingTilePane);
 
-        try {
+/*        try {
             listingTileController.loadListingData();
         } catch (IOException | NotBoundException e) {
             System.out.println("Unable to load gear listings...");
             e.printStackTrace();
-        }
+        }*/
     }
 
     public void showSearchResult(ActionEvent actionEvent) {

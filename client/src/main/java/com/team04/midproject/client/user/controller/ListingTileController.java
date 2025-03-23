@@ -34,7 +34,7 @@ public class ListingTileController {
         this.landingTilePane = landingTilePane;
     }
 
-    public void loadListingData() throws IOException, NotBoundException {
+/*    public void loadListingData() throws IOException, NotBoundException {
         if (isDataLoaded) {
             return;
         }
@@ -43,8 +43,6 @@ public class ListingTileController {
         gearListings = userModel.getGearListings();
 
         for (Gear gear : gearListings) {
-            // if (gear.isActive()) {
-            // }
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
             VBox listingTile = loader.load();
@@ -56,5 +54,5 @@ public class ListingTileController {
 
             isDataLoaded = true;
         }
-    }
+    }*/
 }

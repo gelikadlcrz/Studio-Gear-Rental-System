@@ -1,5 +1,6 @@
 package com.team04.midproject.client.user.model;
 
+import com.team04.midproject.client.user.UserServiceClient;
 import model.*;
 import service.DataListener;
 import service.UserService;
@@ -17,24 +18,21 @@ import java.util.ArrayList;
 
 // TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel extends UnicastRemoteObject implements DataListener, Serializable {
+
     UserModel userModel;
 
     UserService userService;
+
     User user;
 
-    // Registry registry = LocateRegistry.getRegistry("LocalHost", 12345);
-    // UserService userService = (UserService) registry.lookup("userservice");;
-
-
-    public UserModel(UserModel userModel, UserService userService) throws RemoteException, NotBoundException {
+    public UserModel(UserService userService) throws RemoteException {
         super();
         this.userService = userService;
-        this.userModel = userModel;
     }
 
     public UserModel() throws RemoteException, NotBoundException {
-    }
 
+    }
 
     @Override
     public User getClient() throws RemoteException {
@@ -47,11 +45,11 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
     }
 
     public ArrayList<Rental> getRentalRecords() throws RemoteException {
-        return userService.getAllRentals(userModel);
+        return userService.getAllRentals(this);
     }
 
     public ArrayList<Gear> getGearListings() throws RemoteException {
-        return userService.getAllGearListings(userModel);
+        return userService.getAllGearListings(this);
     }
 
     public void addRentalRecord(Rental rental){
@@ -82,16 +80,16 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
 
 
 //testing
-    public static void main(String[] args) throws NotBoundException, IOException {
-        Registry reg = null;
+    public static void main(String[] args) {
 
         try {
-            reg = LocateRegistry.getRegistry("LocalHost", 12345);
-            UserService userService = (UserService) reg.lookup("userservice");
+            UserServiceClient userServiceClient = new UserServiceClient();
+            UserService userService = userServiceClient.getUserService();
 
-            UserModel userModel = new UserModel();
-            ArrayList<Rental> rentals = userService.getAllRentals(userModel);
-            ArrayList<Gear> gearListings = userService.getAllGearListings(userModel);
+            UserModel userModel = new UserModel(userService);
+
+            ArrayList<Rental> rentals = userModel.getRentalRecords();
+            ArrayList<Gear> gearListings = userModel.getGearListings();
 
             for (Rental rental: rentals){
                 System.out.println("- "+ rental.getGearName());
