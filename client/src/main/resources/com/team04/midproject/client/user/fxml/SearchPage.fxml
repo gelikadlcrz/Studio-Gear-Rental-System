@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="mainSearchContainer" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.SearchController">
+   <children>
+      <FlowPane alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="50.0" minWidth="900.0">
+         <children>
+            <HBox alignment="CENTER" minHeight="40.0" minWidth="700.0" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: linear-gradient(from 0.0% 0.0% to 100.0% 0.0%, #00000000 0.0%, #00000000 0.851%, #e4e4e4 21.786%, #e3e3e3 47.777%, #e4e4e4 79.286%, #08020200 100.0%);-fx-border-color: #969696;-fx-border-width: 1 0 1 0;">
+               <FlowPane.margin>
+                  <Insets bottom="20.0" />
+               </FlowPane.margin>
+               <children>
+                  <Label text="Sort By:" textFill="#3b3b3b">
+                     <font>
+                        <Font name="Microsoft YaHei" size="13.0" />
+                     </font>
+                  </Label>
+                  <ChoiceBox fx:id="choiceBoxSort" prefWidth="140.0" style="-fx-background-color: #f8f8f8; -fx-border-color: #969696;">
+                     <HBox.margin>
+                        <Insets left="15.0" right="120.0" />
+                     </HBox.margin>
+                  </ChoiceBox>
+                  <Label layoutX="259.0" layoutY="21.0" text="Showing 1 of 1" textFill="#3b3b3b">
+                     <font>
+                        <Font name="Microsoft YaHei" size="13.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="120.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </FlowPane>
+      <ScrollPane prefHeight="835.0" prefWidth="900.0">
+         <content>
+            <TilePane fx:id="searchTilePane" hgap="15.0" prefHeight="762.0" prefRows="0" prefWidth="900.0" vgap="15.0">
+               <padding>
+                  <Insets left="20.0" right="20.0" />
+               </padding></TilePane>
+         </content>
+      </ScrollPane>
+   </children>
+</VBox>
