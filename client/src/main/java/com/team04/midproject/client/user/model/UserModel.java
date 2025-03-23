@@ -20,24 +20,18 @@ import java.util.ArrayList;
 
 // TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel extends UnicastRemoteObject implements DataListener, Serializable {
-    UserModel userModel = UserView.userModel;
-
     UserService userService = UserView.userService;
     User user;
 
     public UserModel(UserModel userModel, UserService userService) throws RemoteException {
         super();
         this.userService = userService;
-        this.userModel = userModel;
-
     }
 
     public UserModel() throws RemoteException{
     }
-
-
     @Override
-    public User getUser() throws RemoteException {
+    public User getClient() throws RemoteException {
         return null;
     }
 
@@ -46,17 +40,27 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
 
     }
 
+    @Override
+    public void rentalDataUpdated() throws RemoteException {
+
+    }
+
+    @Override
+    public void gearListingDataUpdated() throws RemoteException {
+
+    }
+
     public ArrayList<Rental> getRentalRecords() throws RemoteException {
-        return userService.getAllRentals(userModel);
+        return userService.getAllRentals(this);
     }
 
     public ArrayList<Gear> getGearListings() throws RemoteException {
-        return userService.getAllGearListings(userModel);
+        return userService.getAllGearListings(this);
     }
 
     public void addRentalRecord(Rental rental){
         try {
-            userService.addRental(userModel, rental);
+            userService.addRental(this, rental);
         } catch (RemoteException e) {
             throw new RuntimeException(e);
         }
@@ -64,7 +68,7 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
 
     public void changeRentalStatus(Rental rental, String status){
         try {
-            userService.changeRentalStatus(userModel, rental.getRentalId() , status);
+            userService.changeRentalStatus(this, rental.getRentalId() , status);
         } catch (RemoteException e) {
             throw new RuntimeException(e);
         }

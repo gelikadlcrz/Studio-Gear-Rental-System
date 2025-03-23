@@ -37,9 +37,9 @@ public class UserViewController {
         try {
             ListingTileController listingTileController = new ListingTileController();
             listingTileController.setLandingTilePane(landingTilePane);
-            listingTileController.setGearListings(gearListings);
+//            listingTileController.setGearListings(gearListings);
             listingTileController.loadListingData();
-        } catch (IOException | NotBoundException e) {
+        } catch (IOException e) {
             System.out.println("Unable to load gear listings...");
             e.printStackTrace();
         }

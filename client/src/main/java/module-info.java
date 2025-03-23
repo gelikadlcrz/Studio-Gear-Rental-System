@@ -28,5 +28,5 @@ module com.team04.midproject.client {
     opens com.team04.midproject.client to javafx.fxml;
 
 
-    exports com.team04.midproject.client;
+    exports com.team04.midproject.client.user;
 }

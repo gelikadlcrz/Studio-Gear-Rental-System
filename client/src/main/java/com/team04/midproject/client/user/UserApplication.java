@@ -1,21 +1,12 @@
 package com.team04.midproject.client.user;
 
-import com.team04.midproject.client.user.view.UserView;
+import com.team04.midproject.client.user.controller.ServerConfigController;
 import javafx.application.Application;
-import service.UserService;
-
-import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
 
 public class UserApplication {
 
-    public void run() throws NotBoundException, RemoteException {
-        UserServiceClient userServiceClient = new UserServiceClient();
-        UserService userService = userServiceClient.getUserService();
-
-        UserView.setUserService(userService);
-
-        new Thread(() -> Application.launch(UserView.class)).start();
+    public void run() {
+        new Thread(() -> Application.launch(ServerConfigController.class)).start();
     }
 
     public static void main(String[] args) {
@@ -28,5 +19,4 @@ public class UserApplication {
             e.printStackTrace();
         }
     }
-
 }

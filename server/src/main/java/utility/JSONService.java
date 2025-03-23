@@ -30,9 +30,7 @@ public class JSONService {
     }
 
     public ArrayList<Gear> getGearListingsFromFile() {
-        Gson gson = new GsonBuilder()
-                .excludeFieldsWithoutExposeAnnotation()
-                .create();
+        Gson gson = new Gson();
 
         try (FileReader reader = new FileReader("server/src/main/resources/gear-listings.json")) {
             Type gearListType = new TypeToken<List<Gear>>(){}.getType();

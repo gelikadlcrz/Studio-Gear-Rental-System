@@ -8,7 +8,7 @@ import java.rmi.registry.Registry;
 public class Server {
 
     public static void main(String[] args) throws RemoteException {
-        Registry registry = LocateRegistry.createRegistry(12345);
+        Registry registry = LocateRegistry.createRegistry(1234);
 
         // If the client is currently in the admin page, use this
         AdminServiceImpl adminService = new AdminServiceImpl();

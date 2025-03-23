@@ -1,7 +1,7 @@
 package model;
 
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+
 import java.io.ByteArrayInputStream;
 import java.io.Serializable;
 import java.util.Base64;
