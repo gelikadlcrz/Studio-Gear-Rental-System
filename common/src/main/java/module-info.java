@@ -3,4 +3,5 @@ module com.team04.midproject.common {
     exports model;
     requires java.rmi;
     requires javafx.graphics;
+    requires com.google.gson;
 }

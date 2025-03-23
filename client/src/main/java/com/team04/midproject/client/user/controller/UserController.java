@@ -89,7 +89,6 @@ public class UserController {
         autoSwitch();
         setupDragGesture();
         homeButtonClick();
-        clickedRefreshButton();
         ListingTileController listingTileController = new ListingTileController();
         listingTileController.setLandingTilePane(landingTilePane);
         listingTileController.loadListingData();
@@ -140,23 +139,6 @@ public class UserController {
                 mainContainer.getChildren().clear();
                 mainContainer.getChildren().setAll(home);
             } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
-    }
-
-    private void clickedRefreshButton() {
-        refreshButton.setOnMousePressed(event -> {
-            try {
-                UserView userApp = UserView.getInstance();
-
-                if (userApp != null) {
-                    userApp.refreshData();
-                } else {
-                    System.err.println("Instance not found.");
-                }
-
-            } catch (Exception e) {
                 throw new RuntimeException(e);
             }
         });
@@ -235,7 +217,7 @@ public class UserController {
     }
     private void toAdminLogin(ActionEvent event) {
         try {
-            Parent loginView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/user/fxml/AdminLoginView.fxml")));
+            Parent loginView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/AdminLoginView.fxml")));
             Scene scene = new Scene(loginView);
             Stage stage = new Stage();
             stage.setScene(scene);

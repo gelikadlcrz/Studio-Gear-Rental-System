@@ -1,12 +1,10 @@
 package com.team04.midproject.client.admin.model;
 
-import com.team04.midproject.client.user.model.UserModel;
 import model.Gear;
 import model.Rental;
 import model.User;
 import service.AdminService;
 import service.DataListener;
-import service.UserService;
 
 import java.io.Serializable;
 import java.rmi.NotBoundException;
@@ -16,6 +14,7 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 
+// TODO Populate TableView (currently uncommented) with data using adminService (refer to data flow from user-side)
 public class AdminModel extends UnicastRemoteObject implements DataListener, Serializable {
 
     AdminService adminService;

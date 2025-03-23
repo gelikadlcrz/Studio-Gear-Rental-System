@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class AdminView extends Application {
+public class AdminView extends Stage {
 
     private static AdminService adminService;
 
@@ -21,8 +21,7 @@ public class AdminView extends Application {
         AdminView.adminService = adminService;
     }
 
-    @Override
-    public void start(Stage stage) {
+    public AdminView() {
         try {
             if (adminService != null) {
                 System.out.println("Accessing admin service stub...");
@@ -31,7 +30,7 @@ public class AdminView extends Application {
                 System.out.println("Gear listings received: ");
                 System.out.println(gearListings);
 
-                initializeUI(stage, gearListings);
+                initializeUI(gearListings);
             } else {
                 System.err.println("Admin service stub could not be accessed.");
             }
@@ -41,7 +40,7 @@ public class AdminView extends Application {
         }
     }
 
-    private void initializeUI(Stage stage, ArrayList<Gear> gearListings) throws IOException {
+    private void initializeUI(ArrayList<Gear> gearListings) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
@@ -49,12 +48,12 @@ public class AdminView extends Application {
         AdminViewController controller = fxmlLoader.getController();
         controller.setGearListings(gearListings);
 
-        stage.setTitle("Gear Rental System (Admin View)");
-        stage.setScene(scene);
-        stage.setMinWidth(900);
-        stage.setMinHeight(600);
-        stage.setResizable(false);
-        stage.centerOnScreen();
-        stage.show();
+        this.setTitle("Gear Rental System (Admin View)");
+        this.setScene(scene);
+        this.setMinWidth(900);
+        this.setMinHeight(600);
+        this.setResizable(false);
+        this.centerOnScreen();
+        this.show();
     }
 }

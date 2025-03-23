@@ -1,20 +1,35 @@
 package model;
 
+import com.google.gson.annotations.Expose;
 import javafx.scene.image.Image;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.io.Serializable;
 import java.util.Base64;
 
 public class Gear implements Serializable {
 
+    @Expose
     String gearID;
+    @Expose
     String gearName;
+    @Expose
     String description;
+    @Expose
     String type;
+    @Expose
     boolean available;
+    @Expose
     double rentalRate;
+    @Expose
     String image;
+
+    // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
+    // Image base64Image;
+    // BooleanProperty isActive;
+    // BooleanProperty isSelected = new SimpleBooleanProperty(false);
+
 
     public Gear() {
 
@@ -28,8 +43,6 @@ public class Gear implements Serializable {
         this.available = available;
         this.rentalRate = rentalRate;
     }
-
-    // Constructor for XML to DOM Parser
 
     public String getGearID() {
         return gearID;
@@ -83,20 +96,6 @@ public class Gear implements Serializable {
         return image;
     }
 
-    public Image decodeBase64Image(String base64String) {
-        if (base64String == null || base64String.isEmpty()) {
-            System.err.println("Base64 string is null or empty. Using default image.");
-            return new Image("/user/images/null_image.png");
-        }
-        try {
-            byte[] imageBytes = Base64.getDecoder().decode(base64String);
-            return new Image(new ByteArrayInputStream(imageBytes));
-        } catch (IllegalArgumentException e) {
-            System.err.println("Failed to decode Base64 image: " + e.getMessage());
-            return new Image("/user/images/null_image.png");
-        }
-    }
-
     public void setImage(String image) {
         this.image = image;
     }
@@ -110,4 +109,31 @@ public class Gear implements Serializable {
                 "\tAvailable: " + available + "\n" +
                 "\tRental Rate (per day): " + rentalRate + "\n";
     }
+
+    // UTILITY
+    public Image decodeBase64Image(String base64String) {
+        if (base64String == null || base64String.isEmpty()) {
+            System.err.println("Base64 string is null or empty. Using default image.");
+            return getDefaultImage();
+        }
+        try {
+            byte[] imageBytes = Base64.getDecoder().decode(base64String);
+            return new Image(new ByteArrayInputStream(imageBytes));
+        } catch (IllegalArgumentException e) {
+            System.err.println("Failed to decode Base64 image: " + e.getMessage());
+            return getDefaultImage();
+        }
+    }
+
+    private static Image getDefaultImage() {
+        InputStream input = Gear.class.getResourceAsStream("/com/team04/midproject/client/user/images/null_image.png");
+
+        if (input != null) {
+            return new Image(input);
+        } else {
+            System.err.println("File not found.");
+            return null;
+        }
+    }
+
 }

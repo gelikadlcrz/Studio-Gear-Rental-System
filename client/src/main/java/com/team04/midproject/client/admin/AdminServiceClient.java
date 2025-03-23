@@ -14,7 +14,7 @@ public class AdminServiceClient {
     private AdminService adminService;
 
     public AdminServiceClient() throws RemoteException, NotBoundException {
-        Registry registry = LocateRegistry.getRegistry("localhost", 12345);
+        Registry registry = LocateRegistry.getRegistry("localhost", 1234);
         adminService = (AdminService) registry.lookup("adminservice");
     }
 

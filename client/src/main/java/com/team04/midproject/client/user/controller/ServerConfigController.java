@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -45,6 +46,10 @@ public class ServerConfigController extends Application {
     @FXML
     void setToLocal(ActionEvent event) {
         UserView.setServerAddress("localhost");
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+
         startUserView();
     }
 
@@ -55,8 +60,8 @@ public class ServerConfigController extends Application {
             userView.start(userStage);
 
             // Close the server config window after opening UserView
-            if (stage != null) {
-                stage.close();
+            if (this.stage != null) {
+                this.stage.close();
             }
         } catch (Exception e) {
             e.printStackTrace();

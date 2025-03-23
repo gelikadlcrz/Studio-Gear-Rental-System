@@ -16,6 +16,7 @@ import java.util.ArrayList;
 /**
  * RENAMED FROM UserController to UserViewController
  */
+// TODO Transfer UserController code here and use this as controller instead (not necessary)
 public class UserViewController {
 
     @FXML

@@ -26,4 +26,7 @@ module com.team04.midproject.client {
 
     opens com.team04.midproject.client.admin.controller to javafx.fxml;
     exports com.team04.midproject.client.admin.controller;
+
+    opens com.team04.midproject.client.admin to javafx.graphics;
+    exports com.team04.midproject.client.admin;
 }
