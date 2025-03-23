@@ -30,7 +30,7 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         this.userService = userService;
     }
 
-    public UserModel() throws RemoteException, NotBoundException {
+    public UserModel() throws RemoteException {
 
     }
 
