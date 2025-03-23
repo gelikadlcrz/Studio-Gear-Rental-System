@@ -14,17 +14,12 @@ import java.util.ArrayList;
  *      - User login
  */
 public interface UserService extends Remote {
-
    public ArrayList<Gear> getAllGearListings(DataListener listener) throws RemoteException;
-
     public ArrayList<Rental> getAllRentals(DataListener listener) throws RemoteException;
-
     public void addRental(DataListener listener, Rental rental) throws RemoteException;
-
     public void changeRentalStatus(DataListener listener, String status) throws RemoteException;
-
     public void userLogin(DataListener listener, String email, String password) throws RemoteException;
-
     public void broadcastToAllUsers() throws RemoteException;
+
 
 }

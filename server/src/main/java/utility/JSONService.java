@@ -1,6 +1,5 @@
 package utility;
 
-import com.google.gson.GsonBuilder;
 import model.Gear;
 import model.Rental;
 import com.google.gson.Gson;

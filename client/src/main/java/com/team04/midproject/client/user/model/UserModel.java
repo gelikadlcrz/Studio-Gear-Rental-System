@@ -1,11 +1,11 @@
 package com.team04.midproject.client.user.model;
 
-import com.team04.midproject.client.user.UserServiceClient;
-import model.*;
+import model.Gear;
+import model.Rental;
+import model.User;
 import service.DataListener;
 import service.UserService;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -18,24 +18,24 @@ import java.util.ArrayList;
 
 // TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel extends UnicastRemoteObject implements DataListener, Serializable {
-
     UserModel userModel;
 
     UserService userService;
-
     User user;
 
-    public UserModel(UserService userService) throws RemoteException {
+    public UserModel(UserModel userModel, UserService userService) throws RemoteException {
         super();
         this.userService = userService;
-    }
-
-    public UserModel() throws RemoteException {
+        this.userModel = userModel;
 
     }
+
+    protected UserModel() throws RemoteException{
+    }
+
 
     @Override
-    public User getClient() throws RemoteException {
+    public User getUser() throws RemoteException {
         return null;
     }
 
@@ -45,11 +45,11 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
     }
 
     public ArrayList<Rental> getRentalRecords() throws RemoteException {
-        return userService.getAllRentals(this);
+        return userService.getAllRentals(userModel);
     }
 
     public ArrayList<Gear> getGearListings() throws RemoteException {
-        return userService.getAllGearListings(this);
+        return userService.getAllGearListings(userModel);
     }
 
     public void addRentalRecord(Rental rental){
@@ -68,40 +68,26 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         }
     }
 
-    @Override
-    public void rentalDataUpdated() throws RemoteException {
 
-    }
-
-    @Override
-    public void gearListingDataUpdated() throws RemoteException {
-
-    }
 
 
 //testing
-    public static void main(String[] args) {
-
+    public static void main(String[] args){
+        Registry reg = null;
         try {
-            UserServiceClient userServiceClient = new UserServiceClient();
-            UserService userService = userServiceClient.getUserService();
+            reg = LocateRegistry.getRegistry("LocalHost", 1234);
+            UserService userService = (UserService) reg.lookup("userservice");
 
-            UserModel userModel = new UserModel(userService);
-
-            ArrayList<Rental> rentals = userModel.getRentalRecords();
-            ArrayList<Gear> gearListings = userModel.getGearListings();
+            UserModel userModel = new UserModel();
+            ArrayList<Rental> rentals = userService.getAllRentals(userModel);
 
             for (Rental rental: rentals){
                 System.out.println("- "+ rental.getGearName());
             }
 
-            System.out.println();
-
-            for (Gear gear : gearListings) {
-                System.out.println("- " + gear);
-            }
-
-        } catch (RemoteException | NotBoundException e) {
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        } catch (NotBoundException e) {
             throw new RuntimeException(e);
         }
 

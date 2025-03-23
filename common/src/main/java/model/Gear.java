@@ -1,49 +1,31 @@
 package model;
 
-import com.google.gson.annotations.Expose;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.scene.image.Image;
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
+
 import java.io.Serializable;
-import java.util.Base64;
 
 public class Gear implements Serializable {
 
-    @Expose
     String gearID;
-    @Expose
     String gearName;
-    @Expose
     String description;
-    @Expose
     String type;
-    @Expose
     boolean available;
-    @Expose
     double rentalRate;
-    @Expose
-    String image;
-
-    // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
-    // Image base64Image;
-    // BooleanProperty isActive;
-    // BooleanProperty isSelected = new SimpleBooleanProperty(false);
 
     public Gear() {
 
     }
 
-    public Gear(String gearID, String gearName, String description, String type, boolean available, double rentalRate, String base64ImageString) {
+    public Gear(String gearID, String gearName, String description, String type, boolean available, double rentalRate) {
         this.gearID = gearID;
         this.gearName = gearName;
         this.description = description;
         this.type = type;
         this.available = available;
         this.rentalRate = rentalRate;
-        this.image = base64ImageString;
     }
+
+    // Constructor for XML to DOM Parser
 
     public String getGearID() {
         return gearID;
@@ -93,14 +75,6 @@ public class Gear implements Serializable {
         this.rentalRate = rentalRate;
     }
 
-    public String getBase64ImageString() {
-        return image;
-    }
-
-    public void setBase64ImageString(String base64ImageString) {
-        this.image = base64ImageString;
-    }
-
     @Override
     public String toString() {
         return  "\tGear ID: " + gearID + "\n" +
@@ -108,33 +82,6 @@ public class Gear implements Serializable {
                 "\tDescription: " + description + "\n" +
                 "\tType: " + type + "\n" +
                 "\tAvailable: " + available + "\n" +
-                "\tRental Rate (per day): " + rentalRate + "\n" +
-                "\tBase64 Image String: " + image.substring(0, 15) + "\n";
-    }
-
-    // UTILITY
-    public Image decodeBase64Image(String base64String) {
-        if (base64String == null || base64String.isEmpty()) {
-            System.err.println("Base64 string is null or empty. Using default image.");
-            return getDefaultImage();
-        }
-        try {
-            byte[] imageBytes = Base64.getDecoder().decode(base64String);
-            return new Image(new ByteArrayInputStream(imageBytes));
-        } catch (IllegalArgumentException e) {
-            System.err.println("Failed to decode Base64 image: " + e.getMessage());
-            return getDefaultImage();
-        }
-    }
-
-    private static Image getDefaultImage() {
-        InputStream input = Gear.class.getResourceAsStream("/com/team04/midproject/client/user/images/null_image.png");
-
-        if (input != null) {
-            return new Image(input);
-        } else {
-            System.err.println("File not found.");
-            return null;
-        }
+                "\tRental Rate (per day): " + rentalRate + "\n";
     }
 }
