@@ -21,7 +21,7 @@ public class ServerConfigController extends Application {
 
     private void initializeUI() throws IOException {
         this.stage = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/user/fxml/ServerConfig.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/ServerConfig.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/style.css")).toExternalForm());
         stage.setTitle("Gear Rental System");
@@ -33,7 +33,7 @@ public class ServerConfigController extends Application {
     @FXML
     void enterServerIp(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/EnterServerAddress.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EnterServerAddress.fxml"));
             AnchorPane enterIpPane = loader.load();
             parentContainer.getChildren().setAll(enterIpPane);
         } catch (IOException e) {
@@ -49,17 +49,22 @@ public class ServerConfigController extends Application {
     }
 
     private void startUserView() {
-        try {
-            UserView userView = new UserView();
-            Stage userStage = new Stage();
-            userView.start(userStage);
+        // Close the current window before opening a new one
+        Stage currentStage = (Stage) parentContainer.getScene().getWindow();
+        if (currentStage != null) {
+            currentStage.close();
+            try {
+                UserView userView = new UserView();
+                Stage userStage = new Stage();
+                userView.start(userStage);
 
-            // Close the server config window after opening UserView
-            if (stage != null) {
-                stage.close();
+                // Close the server config window after opening UserView
+                if (stage != null) {
+                    stage.close();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 

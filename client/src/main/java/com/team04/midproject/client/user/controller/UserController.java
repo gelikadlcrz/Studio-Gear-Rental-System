@@ -136,7 +136,7 @@ public class UserController {
     private void homeButtonClick(){
         logoImageView.setOnMousePressed(event -> {
             try {
-                Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/user/fxml/UserView.fxml")));
+                Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/UserView.fxml")));
                 mainContainer.getChildren().clear();
                 mainContainer.getChildren().setAll(home);
             } catch (IOException e) {
@@ -173,7 +173,7 @@ public class UserController {
 
     private void showCategoryResults(String category) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/SearchPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SearchPage.fxml"));
             Parent searchView = loader.load();
             vBoxLanding.getChildren().setAll(searchView);
             SearchController searchController = loader.getController();
@@ -189,7 +189,7 @@ public class UserController {
         String searchQuery = searchTextField.getText().trim();
         if (searchQuery.isEmpty()) return;
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/SearchPage.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("com/team04/midproject/client/user/fxml/SearchView.fxml"));
         Parent searchView = loader.load();
         vBoxLanding.getChildren().setAll(searchView);
 
@@ -200,7 +200,7 @@ public class UserController {
     public void showRentals() throws IOException {
         if (LoginController.isUserLoggedIn()) {
             // User is already logged in - show rentals directly
-            Parent manageRentalsView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/user/fxml/ManageRentals.fxml")));
+            Parent manageRentalsView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/ManageRentals.fxml")));
             vBoxLanding.getChildren().setAll(manageRentalsView);
 
             // initialize display of rental request(s)
@@ -210,7 +210,7 @@ public class UserController {
 
         } else {
             // User is not logged in - prompt login with "rentals" target
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/LoginView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
             Parent loginView = loader.load();
 
             LoginController loginController = loader.getController();

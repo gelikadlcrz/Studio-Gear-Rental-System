@@ -107,7 +107,7 @@ public class ListingTileController {
                 .toList();
         for (Gear gear : searchGears) {
             FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(getClass().getResource("/user/fxml/ListingTile.fxml"));
+            fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
             VBox listingTile = fxmlLoader.load();
             ListingTileController controller = fxmlLoader.getController();
 
@@ -151,7 +151,7 @@ public class ListingTileController {
                 .toList();
         for (Gear gear : searchGears) {
             FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(getClass().getResource("/user/fxml/ListingTile.fxml"));
+            fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
             VBox listingTile = fxmlLoader.load();
             ListingTileController controller = fxmlLoader.getController();
 
@@ -178,7 +178,7 @@ public class ListingTileController {
 
     private void showGearDetails(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/GearDetailedView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/GearDetailedView.fxml"));
             Parent detailedView = loader.load();
 
             GearDetailedViewController detailedViewController = loader.getController();
