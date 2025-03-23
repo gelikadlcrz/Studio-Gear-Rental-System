@@ -11,6 +11,7 @@
     </parent>
 
     <artifactId>common</artifactId>
+    <name>common</name>
 
     <properties>
         <maven.compiler.source>23</maven.compiler.source>
