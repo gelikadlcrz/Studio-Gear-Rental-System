@@ -14,6 +14,7 @@
 <junit.version>5.10.2</junit.version>  </properties>
 
   <dependencies>
+    <!-- common module -->
     <dependency>
       <groupId>com.team04.midproject</groupId>
       <artifactId>common</artifactId>

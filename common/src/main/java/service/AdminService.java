@@ -1,5 +1,14 @@
 package service;
 
+import model.Admin;
+import model.Gear;
+import model.Rental;
+
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Methods responsible for admin client functionalities
  * e.g. - Adding, editing, and deleting a gear listing,
@@ -7,5 +16,76 @@ package service;
  *      - Managing user rentals (accepting, cancelling, and marking as finished)
  *      - Admin login
  */
-public interface AdminService {
+public interface AdminService extends Remote {
+
+    /**
+     * Retrieve gear listing data
+     * @return ArrayList of gear listings
+     * @throws RemoteException
+     */
+    ArrayList<Gear> fetchGearListings(DataListener listener) throws RemoteException;
+
+    /**
+     * Retrieve rental data
+     * @return ArrayList of rentals made by the user
+     * @throws RemoteException
+     */
+    ArrayList<Rental> fetchRentals(DataListener listener) throws RemoteException;
+
+    /**
+     * Method used for uploading a new gear listing
+     * @param gearToAdd gear object to be added
+     * @throws RemoteException
+     */
+    void addGearListing(DataListener listener, Gear gearToAdd) throws RemoteException;
+
+    /**
+     * Method used for editing a gear listing
+     *
+     * @param listener
+     * @param gearID   ID of gear object to be edited
+     * @throws RemoteException
+     */
+    void editGearListing(DataListener listener, String gearID) throws RemoteException;
+
+    /**
+     * Method used for deleting one or many gear listings
+     *
+     * @param listener
+     * @param gearListingIDs list of IDs of the gear objects to be deleted
+     * @throws RemoteException
+     */
+    void deleteGearListings(DataListener listener, List<Gear> gearListingIDs) throws RemoteException;
+
+    /**
+     * Method used for marking a gear listing available for the user
+     *
+     * @param listener
+     * @param selectedGear gear to be marked as available/unavailable
+     * @throws RemoteException
+     */
+    void markAsAvailable(DataListener listener, Gear selectedGear) throws RemoteException;
+
+    /**
+     * Method used for managing rentals made by the user
+     *
+     * @param listener
+     * @param selectedRental rental object to be updated
+     * @throws RemoteException
+     */
+    void manageRentalStatus(DataListener listener, Rental selectedRental) throws RemoteException;
+
+    /**
+     * Prompt the user to login credentials to access admin dashboard
+     *
+     * @param email
+     * @param password
+     * @throws RemoteException
+     */
+    Admin login(String email, String password) throws RemoteException;
+
+    void adminLogin(DataListener listener, String email, String password) throws RemoteException;
+
+    public void broadcastToAllUsers() throws RemoteException;
+
 }

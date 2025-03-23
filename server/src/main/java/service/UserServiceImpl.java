@@ -23,25 +23,21 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
 
     @Override
     public ArrayList<Gear> getAllGearListings(DataListener listener) throws RemoteException {
-        return service.getEquipmentFromFile();
+        return service.getGearListingsFromFile();
     }
 
     @Override
     public ArrayList<Rental> getAllRentals(DataListener listener) throws RemoteException {
-        return  service.getRentalsFromFile();
+        return service.getRentalsFromFile();
     }
 
     @Override
     public void addRental(DataListener listener, Rental rental) throws RemoteException {
-        service.addRentalToFile(rental);
 
     }
 
     @Override
-    public void changeRentalStatus(DataListener listener, int rentalId, String status) throws RemoteException {
-//        int userId = listener.getUser().getUserID();
-        service.changeRentalStatus(rentalId, status);
-        System.out.println("rental: "+ rentalId);
+    public void changeRentalStatus(DataListener listener, String status) throws RemoteException {
     }
 
     @Override
@@ -55,7 +51,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
         //exceptions
 
         for(String userID : users.keySet()){
-            users.get(userID).broadcastCall(users.get(userID).getUser());
+            users.get(userID).broadcastCall(users.get(userID).getClient());
         }
     }
 

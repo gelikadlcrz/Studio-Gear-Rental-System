@@ -1,7 +1,5 @@
 package com.team04.midproject.client.user.model;
 
-import com.team04.midproject.client.user.controller.LoginController;
-import com.team04.midproject.client.user.view.UserView;
 import model.Gear;
 import model.Rental;
 import model.User;
@@ -20,9 +18,9 @@ import java.util.ArrayList;
 
 // TODO Implement DataListener interface, connect to server that is implementing UserService interface
 public class UserModel extends UnicastRemoteObject implements DataListener, Serializable {
-    UserModel userModel = UserView.userModel;
+    UserModel userModel;
 
-    UserService userService = UserView.userService;
+    UserService userService;
     User user;
 
     public UserModel(UserModel userModel, UserService userService) throws RemoteException {
@@ -32,12 +30,12 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
 
     }
 
-    public UserModel() throws RemoteException{
+    protected UserModel() throws RemoteException{
     }
 
 
     @Override
-    public User getUser() throws RemoteException {
+    public User getClient() throws RemoteException {
         return null;
     }
 
@@ -62,22 +60,30 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         }
     }
 
-    public void changeRentalStatus(Rental rental, String status){
+    public void changeRentalStatus(String status){
         try {
-            userService.changeRentalStatus(userModel, rental.getRentalId() , status);
+            userService.changeRentalStatus(userModel, status);
         } catch (RemoteException e) {
             throw new RuntimeException(e);
         }
     }
 
+    @Override
+    public void rentalDataUpdated() throws RemoteException {
 
+    }
+
+    @Override
+    public void gearListingDataUpdated() throws RemoteException {
+
+    }
 
 
 //testing
     public static void main(String[] args){
         Registry reg = null;
         try {
-            reg = LocateRegistry.getRegistry("LocalHost", 1234);
+            reg = LocateRegistry.getRegistry("LocalHost", 12345);
             UserService userService = (UserService) reg.lookup("userservice");
 
             UserModel userModel = new UserModel();

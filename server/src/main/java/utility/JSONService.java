@@ -7,7 +7,6 @@ import com.google.gson.reflect.TypeToken;
 import model.User;
 
 import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -29,10 +28,10 @@ public class JSONService {
         }
     }
 
-    public ArrayList<Gear> getEquipmentFromFile() {
+    public ArrayList<Gear> getGearListingsFromFile() {
         Gson gson = new Gson();
 
-        try (FileReader reader = new FileReader("server/src/main/resources/equipment.json")) {
+        try (FileReader reader = new FileReader("server/src/main/resources/gear-listings.json")) {
             Type gearListType = new TypeToken<List<Gear>>(){}.getType();
             List<Gear> gearList = gson.fromJson(reader, gearListType);
             return new ArrayList<>(gearList);
@@ -55,38 +54,6 @@ public class JSONService {
         }
     }
 
-    public void addRentalToFile(Rental newRental){
-        Gson gson = new Gson();
-        List<Rental> rentals = getRentalsFromFile();
-        rentals.add(newRental); // Add new rental
-
-        try (FileWriter writer = new FileWriter("server/src/main/resources/rental.json")) {
-            gson.toJson(rentals, writer); // Write updated list to file
-            System.out.println("Rental saved successfully!");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void changeRentalStatus(int rentalId, String new_status){
-        Gson gson = new Gson();
-        List<Rental> rentals = getRentalsFromFile();
-
-        for(Rental rental: rentals){
-            if(rental.getRentalId() == rentalId){
-                rental.setStatus(new_status);
-            }
-        }
-
-        try (FileWriter writer = new FileWriter("server/src/main/resources/rental.json")) {
-            gson.toJson(rentals, writer); // Write updated list to file
-            System.out.println("Rental saved successfully!");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-
 
 
 
@@ -94,10 +61,8 @@ public class JSONService {
     public static void main(String[] args) {
         JSONService service = new JSONService();
         ArrayList<Rental> rentals = service.getRentalsFromFile();
-        ArrayList<Gear> gearListing = service.getEquipmentFromFile();
+        ArrayList<Gear> gearListing = service.getGearListingsFromFile();
         ArrayList<User> users = service.getUsersFromFile();
-
-
 
         if (rentals.isEmpty()) {
             System.out.println("No rentals found.");
@@ -120,11 +85,6 @@ public class JSONService {
                 System.out.println(user.getEmail());
                 System.out.println(user.toString());
             }
-
-
-
-
-
 
         }
     }

@@ -13,6 +13,13 @@ import java.rmi.RemoteException;
  *      - A gear listing has been marked available/unavailable
  */
 public interface DataListener extends Remote {
-    public User getUser() throws RemoteException;
+
+    public User getClient() throws RemoteException;
+
     public void broadcastCall(User user) throws RemoteException;
+
+    void rentalDataUpdated() throws RemoteException;
+
+    void gearListingDataUpdated() throws RemoteException;
+
 }
