@@ -1,5 +1,6 @@
 package utility;
 
+import com.google.gson.GsonBuilder;
 import model.Gear;
 import model.Rental;
 import com.google.gson.Gson;
@@ -29,12 +30,13 @@ public class JSONService {
     }
 
     public ArrayList<Gear> getGearListingsFromFile() {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder()
+                .excludeFieldsWithoutExposeAnnotation()
+                .create();
 
         try (FileReader reader = new FileReader("server/src/main/resources/gear-listings.json")) {
             Type gearListType = new TypeToken<List<Gear>>(){}.getType();
-            List<Gear> gearList = gson.fromJson(reader, gearListType);
-            return new ArrayList<>(gearList);
+            return gson.fromJson(reader, gearListType);
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
             return new ArrayList<>();
@@ -55,8 +57,6 @@ public class JSONService {
     }
 
 
-
-
     // for debugging
     public static void main(String[] args) {
         JSONService service = new JSONService();
@@ -72,13 +72,9 @@ public class JSONService {
                 System.out.println("- " + rental.getGearName());
             }
 
-            System.out.println("\nGear Names:");
+            System.out.println("\nGear listings:");
             for (Gear gear : gearListing){
-                System.out.println("- " + gear.getGearName()+"\n"+
-                                "-  " + gear.getGearID() +"\n" +
-                                "-  " + gear.getType()+"\n" +
-                                "-  " + gear.getRentalRate() +"\n" +
-                                "-  " + gear.getDescription()+"\n" );
+                System.out.println(gear);
             }
 
             for (User user: users){
