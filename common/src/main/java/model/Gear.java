@@ -26,9 +26,10 @@ public class Gear implements Serializable {
     @Expose
     String image;
 
-    Image base64Image;
-    BooleanProperty isActive;
-    BooleanProperty isSelected = new SimpleBooleanProperty(false);
+    // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
+    // Image base64Image;
+    // BooleanProperty isActive;
+    // BooleanProperty isSelected = new SimpleBooleanProperty(false);
 
     public Gear() {
 
@@ -98,38 +99,6 @@ public class Gear implements Serializable {
 
     public void setBase64ImageString(String base64ImageString) {
         this.image = base64ImageString;
-    }
-
-    public Image getBase64Image() {
-        return base64Image;
-    }
-
-    public void setBase64Image(Image base64Image) {
-        this.base64Image = base64Image;
-    }
-
-    public boolean isIsActive() {
-        return isActive.get();
-    }
-
-    public BooleanProperty isActiveProperty() {
-        return isActive;
-    }
-
-    public void setIsActive(boolean isActive) {
-        this.isActive.set(isActive);
-    }
-
-    public boolean isIsSelected() {
-        return isSelected.get();
-    }
-
-    public BooleanProperty isSelectedProperty() {
-        return isSelected;
-    }
-
-    public void setIsSelected(boolean isSelected) {
-        this.isSelected.set(isSelected);
     }
 
     @Override
