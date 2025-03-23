@@ -1,0 +1,38 @@
+[
+        {
+            "userID": 4,
+            "firstName": "jumbo",
+            "lastName": "hatdog",
+            "email": "tj@gmail.com",
+            "password": "tj",
+            "homeAddress": "uy pilipins",
+            "phoneNumber": "123456789"
+        },
+        {
+            "userID": 1,
+            "firstName": "ferrero",
+            "lastName": "rocher",
+            "email": "fr@choco.com",
+            "password": "nutella",
+            "homeAddress": "willy wonka's factory",
+            "phoneNumber": "567"
+        },
+        {
+            "userID": 2,
+            "firstName": "feroqwjetrero",
+            "lastName": "ajef",
+            "email": "gelika",
+            "password": "army",
+            "homeAddress": "aijsdfaiuhf",
+            "phoneNumber": "039284102"
+        },
+        {
+            "userID": 3,
+            "firstName": "panget",
+            "lastName": "mo",
+            "email": "panget",
+            "password": "hehe",
+            "homeAddress": "aijsdfaiuhf",
+            "phoneNumber": "09696969"
+        }
+    ]
