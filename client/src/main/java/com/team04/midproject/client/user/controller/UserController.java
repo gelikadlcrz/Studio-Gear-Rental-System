@@ -136,7 +136,7 @@ public class UserController {
     private void homeButtonClick(){
         logoImageView.setOnMousePressed(event -> {
             try {
-                Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/user/fxml/UserView.fxml")));
+                Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/UserView.fxml")));
                 mainContainer.getChildren().clear();
                 mainContainer.getChildren().setAll(home);
             } catch (IOException e) {

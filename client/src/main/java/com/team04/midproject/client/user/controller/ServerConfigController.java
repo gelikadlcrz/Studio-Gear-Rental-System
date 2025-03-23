@@ -21,7 +21,7 @@ public class ServerConfigController extends Application {
 
     private void initializeUI() throws IOException {
         this.stage = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/user/fxml/ServerConfig.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/ServerConfig.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/style.css")).toExternalForm());
         stage.setTitle("Gear Rental System");

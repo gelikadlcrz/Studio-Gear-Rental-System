@@ -92,7 +92,7 @@ public class GearDetailedViewController {
             stage.setTitle("User Information");
             stage.show();
         } else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/LoginView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
             Parent loginView = loader.load();
 
             LoginController loginController = loader.getController();

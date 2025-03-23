@@ -75,7 +75,7 @@ public class ManageRentalsController {
         try {
             for (Rental rental : filteredRentals) {
                 FXMLLoader fxmlLoader = new FXMLLoader();
-                fxmlLoader.setLocation(getClass().getResource("/user/fxml/itemRental.fxml"));
+                fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/itemRental.fxml"));
                 AnchorPane anchorPane = fxmlLoader.load();
 
                 anchorPane.setStyle("-fx-border-color: black; -fx-border-width: 2px; -fx-border-radius: 5px;");
