@@ -3,6 +3,7 @@ package com.team04.midproject.client.user.controller;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
@@ -27,6 +28,8 @@ public class SearchController {
     private ScrollPane scrollPaneLanding;
     @FXML
     private ChoiceBox<String> choiceBoxSort;
+    @FXML
+    private Label labelProductCount;
 
     private ListingTileController listingTileController = new ListingTileController();
 
@@ -46,6 +49,7 @@ public class SearchController {
             });
         }
         choiceBoxSort.getItems().addAll("Price: Low to High", "Price: High to Low");
+
         choiceBoxSort.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 sortSearchResults(newValue);
@@ -70,6 +74,8 @@ public class SearchController {
         if (sortOrder != null) {
             sortSearchResults(sortOrder);
         }
+
+        labelProductCount.setText("Showing " + searchTilePane.getChildren().size() + " result/s");
     }
 
     private void sortSearchResults(String sortOrder) {
@@ -128,6 +134,7 @@ public class SearchController {
         ListingTileController listingTileController = new ListingTileController();
         listingTileController.setSearchTilePane(searchTilePane);
         listingTileController.loadCategorySearchData(searchQuery);
+        labelProductCount.setText("Showing " + searchTilePane.getChildren().size() + " result/s");
     }
 
 }

@@ -169,6 +169,11 @@ public class UserController {
         rigsCategory.setOnMousePressed(mouseEvent -> showCategoryResults("rigs"));
         backdropsCategory.setOnMousePressed(mouseEvent -> showCategoryResults("backdrops"));
         monitorsCategory.setOnMousePressed(mouseEvent -> showCategoryResults("monitors"));
+
+        // banner
+
+        canonBannerImage.setOnMousePressed(mouseEvent -> showCategoryResults("Canon"));
+        lightingBannerImage.setOnMousePressed(mouseEvent -> showCategoryResults("Aputure"));
     }
 
     private void showCategoryResults(String category) {
@@ -189,7 +194,7 @@ public class UserController {
         String searchQuery = searchTextField.getText().trim();
         if (searchQuery.isEmpty()) return;
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("com/team04/midproject/client/user/fxml/SearchView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SearchPage.fxml"));
         Parent searchView = loader.load();
         vBoxLanding.getChildren().setAll(searchView);
 
