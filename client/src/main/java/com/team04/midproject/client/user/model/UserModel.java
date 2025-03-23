@@ -1,5 +1,6 @@
 package com.team04.midproject.client.user.model;
 
+import com.team04.midproject.client.user.controller.LoginController;
 import com.team04.midproject.client.user.view.UserView;
 import model.Gear;
 import model.Rental;
@@ -61,9 +62,9 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         }
     }
 
-    public void changeRentalStatus(String status){
+    public void changeRentalStatus(Rental rental, String status){
         try {
-            userService.changeRentalStatus(userModel, status);
+            userService.changeRentalStatus(userModel, rental.getRentalId() , status);
         } catch (RemoteException e) {
             throw new RuntimeException(e);
         }

@@ -7,6 +7,7 @@ import com.google.gson.reflect.TypeToken;
 import model.User;
 
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -54,6 +55,38 @@ public class JSONService {
             return new ArrayList<>();
         }
     }
+
+    public void addRentalToFile(Rental newRental){
+        Gson gson = new Gson();
+        List<Rental> rentals = getRentalsFromFile();
+        rentals.add(newRental); // Add new rental
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/rental.json")) {
+            gson.toJson(rentals, writer); // Write updated list to file
+            System.out.println("Rental saved successfully!");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void changeRentalStatus(int rentalId, String new_status){
+        Gson gson = new Gson();
+        List<Rental> rentals = getRentalsFromFile();
+
+        for(Rental rental: rentals){
+            if(rental.getRentalId() == rentalId){
+                rental.setStatus(new_status);
+            }
+        }
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/rental.json")) {
+            gson.toJson(rentals, writer); // Write updated list to file
+            System.out.println("Rental saved successfully!");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
     // for debugging
