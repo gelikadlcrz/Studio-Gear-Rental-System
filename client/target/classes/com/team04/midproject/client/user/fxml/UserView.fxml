@@ -67,15 +67,6 @@
                         </FlowPane.margin>
                     </Button>
 
-                    <!-- TODO: Remove when concurrency is implemented -->
-                    <!-- Refresh Button -->
-                    <ImageView fx:id="refreshButton" fitHeight="28.0" fitWidth="28.0">
-                        <Image url="@../images/refresh-icon.png" />
-                        <FlowPane.margin>
-                            <Insets left="35.0" />
-                        </FlowPane.margin>
-                    </ImageView>
-
                 </children>
                 <VBox.margin>
                     <Insets />
@@ -190,7 +181,7 @@
                                                     <!-- Footer logo -->
                                                     <ImageView fx:id="footerLogoImage">
                                                         <image>
-                                                            <Image url="@../images/gearRentalTextImg.png" />
+                                                            <Image url="@../images/logo.png" />
                                                         </image>
                                                     </ImageView>
 
