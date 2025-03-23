@@ -74,7 +74,7 @@ public class GearDetailedViewController {
      */
     public void showLoginView() throws Exception {
         if (LoginController.isUserLoggedIn()) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/UserInformationView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserInformationView.fxml"));
             Parent userInformationView = loader.load();
 
             UserInformationController userInformationController = loader.getController();

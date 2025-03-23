@@ -32,9 +32,9 @@ public class LoginController {
     private static final String SERVER_ADDRESS = UserView.SERVER_ADDRESS;
     private static final int SERVER_PORT = 5678;
 
-    private static boolean isLoggedIn = false;
+    private static boolean isLoggedIn = true; //change this
     private Gear selectedGear;
-    private static int userId;
+    private static int userId = 2; //for testing
     private static String firstName;
     private static String lastName;
     private static String homeAddress;
