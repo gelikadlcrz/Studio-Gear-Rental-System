@@ -84,6 +84,17 @@ public class JSONService {
             e.printStackTrace();
         }
     }
+    public void addUserToFile(User newUser) {
+        Gson gson = new Gson();
+        List<User> users = getUsersFromFile();
+        users.add(newUser);
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
+            gson.toJson(users, writer);
+        } catch (IOException e) {
+            System.err.println("Error writing user data: " + e.getMessage());
+        }
+    }
 
 
 

@@ -1,5 +1,6 @@
 package com.team04.midproject.client.user.controller;
 
+import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -13,13 +14,17 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.Gear;
+import model.User;
+import service.UserService;
 
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
+import java.rmi.Naming;
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
+
+import static com.team04.midproject.client.user.view.UserView.userModel;
+import static com.team04.midproject.client.user.view.UserView.userService;
 
 public class LoginController {
     @FXML
@@ -29,22 +34,20 @@ public class LoginController {
     @FXML
     private PasswordField password;
 
-    private static final String SERVER_ADDRESS = UserView.SERVER_ADDRESS;
-    private static final int SERVER_PORT = 5678;
-
-    private static boolean isLoggedIn = true; //change this
+    private static boolean isLoggedIn;
     private Gear selectedGear;
-    private static int userId = 2; //for testing
+    private static int userId;
     private static String firstName;
     private static String lastName;
     private static String homeAddress;
-    private static String phoneNumber;
+    private static int phoneNumber;
 
     private UserController userController;
-    private String postLoginTarget = "userInfo"; // Default target
+    private String postLoginTarget;
 
 
     public LoginController() {
+
     }
 
     public void setUserController(UserController userController) {
@@ -73,82 +76,48 @@ public class LoginController {
         String userPassword = password.getText().trim();
 
         if (userEmail.isEmpty() && userPassword.isEmpty()) {
-            loginStatus.setText("Please enter your email and password.");
+            updateLoginStatus("Please enter your email and password.");
             return;
         } else if (userEmail.isEmpty()) {
-            loginStatus.setText("Please enter your email.");
+            updateLoginStatus("Please enter your email.");
             return;
         } else if (userPassword.isEmpty()) {
-            loginStatus.setText("Please enter your password.");
+            updateLoginStatus("Please enter your password.");
             return;
         }
-
-        if (authenticateWithServer(userEmail, userPassword)) {
-            loginStatus.setText("Login successful!");
+        try {
+            User authenticatedUser = UserView.userService.userLogin(userModel, userEmail, userPassword);
+            // Update user details
+            userId = authenticatedUser.getUserID();
+            firstName = authenticatedUser.getFirstName();
+            lastName = authenticatedUser.getLastName();
+            homeAddress = authenticatedUser.getHomeAddress();
+            phoneNumber = authenticatedUser.getPhoneNumber();
             isLoggedIn = true;
 
-            // Determine where to redirect after login
-            if ("rentals".equals(postLoginTarget)) {
-                // Close the login window
-                Stage currentStage = (Stage) email.getScene().getWindow();
-                currentStage.close();
+            showUserInformationView(event);
 
-                // Trigger showRentals() in UserController
-                if (userController != null) {
-                    Platform.runLater(() -> {
-                        try {
-                            userController.showRentals(); // Directly show rentals
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    });
-                }
-            } else {
+            userModel.setUser(authenticatedUser); // Set user in the model
+            if ("userInfo".equals(postLoginTarget)) {
                 showUserInformationView(event);
+            } else if ("rentals".equals(postLoginTarget)) {
+                navigateToRentals(event);
             }
-        } else {
-            loginStatus.setText("Incorrect email or password.");
+
+            userModel.setUser(authenticatedUser);
+        } catch (RemoteException e) {
+            updateLoginStatus("Login Failed: Incorrect Credentials");
+        } catch (NotBoundException e) {
+            updateLoginStatus("Service not found.");
         }
     }
 
-    /**
-     * Authenticates user credentials by communicating with the AuthServer.
-     */
-    private boolean authenticateWithServer(String email, String password) {
-        try (Socket socket = new Socket(SERVER_ADDRESS, SERVER_PORT);
-             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-
-            // Send credentials to AuthServer (each on a separate line)
-            out.println(email);
-            out.println(password);
-
-            // Receive response from AuthServer
-            String response = in.readLine();
-
-            if ("SUCCESS".equalsIgnoreCase(response)) {
-                userId = Integer.parseInt(in.readLine());
-                firstName = in.readLine();
-                lastName = in.readLine();
-                homeAddress = in.readLine();
-                phoneNumber = in.readLine();
-                System.out.println("User logged in with ID: " + userId);
-                System.out.println("First Name: " + firstName);
-
-                return true;
-            }
-
-            return false;
-
-        } catch (IOException e) {
-            loginStatus.setText("Server error. Please try again later.");
-            return false;
-        }
+    public void updateLoginStatus(String message) {
+        loginStatus.setText(message);
     }
-
     public void showUserInformationView(ActionEvent event) throws Exception {
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/UserInformationView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserInformationView.fxml"));
         Parent userInformationView = loader.load();
 
         UserInformationController userInformationController = loader.getController();
@@ -169,6 +138,14 @@ public class LoginController {
         Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         loginStage.close();
     }
+    private void navigateToRentals(ActionEvent event) throws IOException {
+        // Close login window
+        Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        loginStage.close();
+
+        // Show rentals directly
+        userController.showRentals();
+    }
 
     public static int getUserId() {
         return userId;
@@ -186,7 +163,7 @@ public class LoginController {
         return homeAddress;
     }
 
-    public static String getPhoneNumber() {
+    public static int getPhoneNumber() {
         return phoneNumber;
     }
 

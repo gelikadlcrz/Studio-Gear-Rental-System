@@ -196,18 +196,18 @@ public class UserController {
             disableScrollBars();
 
         } else {
-            // User is not logged in - prompt login with "rentals" target
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
-            Parent loginView = loader.load();
 
-            LoginController loginController = loader.getController();
-            loginController.setPostLoginTarget("rentals"); // Set target context
-            loginController.setUserController(this); // Pass UserController reference
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SignUpView.fxml"));
+            Parent signUpView = loader.load();
 
-            Stage stage = new Stage();
-            stage.setScene(new Scene(loginView));
-            stage.setTitle("Login");
-            stage.show();
+            SignUpController signUpController = loader.getController();
+            signUpController.setTarget("rentals");
+            signUpController.setUserController(this);
+            Stage signUpStage = new Stage();
+            signUpStage.setScene(new Scene(signUpView));
+            signUpStage.setTitle("Sign Up");
+            signUpStage.show();
+
         }
     }
 

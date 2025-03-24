@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.Gear;
+import model.User;
 
 
 public class UserInformationController {
@@ -16,7 +17,7 @@ public class UserInformationController {
     private String firstName;
     private String lastName;
     private String homeAddress;
-    private String phoneNumber;
+    private int phoneNumber;
 
     @FXML
     private Label firstNameLabel;
@@ -58,10 +59,10 @@ public class UserInformationController {
         }
     }
 
-    public void setPhoneNumber(String phoneNumber) {
+    public void setPhoneNumber(int phoneNumber) {
         this.phoneNumber = phoneNumber;
         if (phoneNumberLabel != null) {
-            phoneNumberLabel.setText(phoneNumber);
+            phoneNumberLabel.setText(String.valueOf(phoneNumber));
         }
     }
 

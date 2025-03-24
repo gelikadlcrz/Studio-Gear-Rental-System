@@ -92,17 +92,16 @@ public class GearDetailedViewController {
             stage.setTitle("User Information");
             stage.show();
         } else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
-            Parent loginView = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SignUpView.fxml"));
+            Parent signUpView = loader.load();
 
-            LoginController loginController = loader.getController();
-            loginController.setSelectedGear(selectedGear);
-
-            Scene scene = new Scene(loginView);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-            stage.setTitle("Login");
-            stage.show();
+            SignUpController signUpController = loader.getController();
+            signUpController.setSelectedGear(selectedGear);
+            signUpController.setTarget("userInfo");
+            Stage signUpStage = new Stage();
+            signUpStage.setScene(new Scene(signUpView));
+            signUpStage.setTitle("Sign Up");
+            signUpStage.show();
         }
     }
 }

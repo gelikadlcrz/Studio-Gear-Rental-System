@@ -1,9 +1,13 @@
 package service;
 
+import com.google.gson.Gson;
 import model.Gear;
 import model.Rental;
+import model.User;
 import utility.JSONService;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
@@ -15,7 +19,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     JSONService service = new JSONService();
 
     //<userID, UserService>
-    HashMap<String, DataListener> users = new HashMap<>();
+    HashMap<Integer, DataListener> users = new HashMap<>(); //change to integer
 
     public UserServiceImpl() throws RemoteException {
 
@@ -45,18 +49,41 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     }
 
     @Override
-    public void userLogin(DataListener listener, String email, String password) throws RemoteException {
-
+    public User userLogin(DataListener listener, String email, String password) throws RemoteException {
+        ArrayList<User> users = service.getUsersFromFile();
+        for (User user : users) {
+            if (user.getEmail().equals(email) && user.getPassword().equals(password)) {
+                this.users.put(user.getUserID(), listener);
+                return user;
+            }
+        }
+        throw new RemoteException("Invalid email or password"); //will add custom exception
     }
+    public void signUp(User newUser) throws RemoteException {
+        JSONService jsonService = new JSONService();
+        ArrayList<User> users = jsonService.getUsersFromFile();
 
+        // Check for existing email
+        for (User user : users) {
+            if (user.getEmail().equalsIgnoreCase(newUser.getEmail())) {
+                throw new RemoteException("Email already registered"); //will add custom exception
+            }
+        }
+
+        // Generate new user ID
+        int newUserId = users.isEmpty() ? 1 : users.get(users.size()-1).getUserID() + 1;
+        newUser.setUserID(newUserId);
+
+        users.add(newUser);
+        service.addUserToFile(newUser);
+    }
     //broadcasts changes to all users
     @Override
     public void broadcastToAllUsers() throws RemoteException {
         //exceptions
-
-        for(String userID : users.keySet()){
-//            users.get(userID).broadcastCall(users.get(userID).getUser());
-        }
+//
+//        for(String userID : users.keySet()){
+//        }
     }
 
 }

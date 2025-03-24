@@ -2,6 +2,7 @@ package com.team04.midproject.client.user.model;
 
 import com.team04.midproject.client.user.controller.LoginController;
 import com.team04.midproject.client.user.view.UserView;
+import javafx.application.Platform;
 import model.Gear;
 import model.Rental;
 import model.User;
@@ -27,14 +28,12 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         super();
         this.userService = userService;
     }
-
     public UserModel() throws RemoteException{
     }
     @Override
     public User getClient() throws RemoteException {
         return null;
     }
-
     @Override
     public void broadcastCall(User user) throws RemoteException {
 
@@ -74,7 +73,9 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
         }
     }
 
-
+    public void setUser(User user) {
+        this.user = user;
+    }
 
 
 //testing
