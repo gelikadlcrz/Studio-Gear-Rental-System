@@ -1,17 +1,22 @@
 package utility;
 
+import javafx.scene.image.Image;
+import model.Admin;
 import model.Gear;
 import model.Rental;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import model.User;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
+import java.util.Map;
 
 public class JSONService {
 
@@ -96,7 +101,27 @@ public class JSONService {
         }
     }
 
+    public static Admin createAdminFromMap(Map<String, Object> adminMap) {
+        try {
+            Admin admin = new Admin();
+            admin.setUsername((String) adminMap.get("username"));
+            admin.setEmail((String) adminMap.get("email"));
+            admin.setPassword((String) adminMap.get("password"));
+            admin.setBase64ImageString((String) adminMap.get("base64ImageString"));
 
+            String base64ImageString = admin.getBase64ImageString();
+
+            if (base64ImageString != null && !base64ImageString.isEmpty()) {
+                byte[] imageBytes = Base64.getDecoder().decode(base64ImageString);
+                Image image = new Image(new ByteArrayInputStream(imageBytes));
+                admin.setAdminImage(image);
+            }
+
+            return admin;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
     // for debugging
     public static void main(String[] args) {

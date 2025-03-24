@@ -11,7 +11,6 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 import model.Gear;
 import model.Rental;
-import model.User;
 
 
 import java.io.IOException;
@@ -51,7 +50,7 @@ public class SelectDatesController {
         this.gearId = selectedGear.getGearID();
         this.gearName = selectedGear.getGearName();
         this.rentalRate = selectedGear.getRentalRate();
-        this.img = selectedGear.getImage();
+        this.img = selectedGear.getImageString();
 
         // Initialize blockedRentals here after gearId is set
         ArrayList<Rental> rentals;

@@ -1,6 +1,8 @@
 package model;
 
 import com.google.gson.annotations.Expose;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.scene.image.Image;
 
 import java.io.ByteArrayInputStream;
@@ -23,12 +25,12 @@ public class Gear implements Serializable {
     @Expose
     double rentalRate;
     @Expose
-    String image;
+    String imageString;
 
     // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
-    // Image base64Image;
-    // BooleanProperty isActive;
-    // BooleanProperty isSelected = new SimpleBooleanProperty(false);
+    transient Image image;
+    transient BooleanProperty isActive;
+    transient BooleanProperty isSelected = new SimpleBooleanProperty(false);
 
 
     public Gear() {
@@ -92,13 +94,27 @@ public class Gear implements Serializable {
         this.rentalRate = rentalRate;
     }
 
-    public String getImage() {
-        return image;
+    public String getImageString() {
+        return imageString;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setImageString(String imageString) {
+        this.imageString = imageString;
     }
+
+    public Image getImage() {return image;}
+
+    public void setImage(Image image) {this.image = image;}
+
+    public boolean isActive() {return isActive.get();}
+
+    public void setActive(boolean active) {isActive.set(active);}
+
+    public boolean isSelected() {return isSelected.get();}
+
+    public void setSelected(boolean selected) {isSelected.set(selected);}
+
+    public BooleanProperty isSelectedProperty() {return isSelected;}
 
     @Override
     public String toString() {

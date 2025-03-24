@@ -75,7 +75,7 @@ public class ListingTileController {
             controller.gearNameLabel.setText(gear.getGearName());
             controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " /day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
+            Image image = gear.decodeBase64Image(gear.getImageString());
             controller.gearImage.setImage(image);
 
             controller.currentGear = gear;
@@ -114,7 +114,7 @@ public class ListingTileController {
             controller.gearNameLabel.setText(gear.getGearName());
             controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
+            Image image = gear.decodeBase64Image(gear.getImageString());
             controller.gearImage.setImage(image);
 
             controller.currentGear = gear;
@@ -158,7 +158,7 @@ public class ListingTileController {
             controller.gearNameLabel.setText(gear.getGearName());
             controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
+            Image image = gear.decodeBase64Image(gear.getImageString());
             controller.gearImage.setImage(image);
 
             controller.currentGear = gear;

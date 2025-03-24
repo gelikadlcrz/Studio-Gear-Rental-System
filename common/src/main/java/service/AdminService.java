@@ -67,6 +67,15 @@ public interface AdminService extends Remote {
     void markAsAvailable(DataListener listener, Gear selectedGear) throws RemoteException;
 
     /**
+     * Method used for marking a gear listing active (visible) for the user
+     *
+     * @param listener
+     * @param selectedGear gear to be marked as available/unavailable
+     * @throws RemoteException
+     */
+    void markAsActive(DataListener listener, Gear selectedGear) throws RemoteException;
+
+    /**
      * Method used for managing rentals made by the user
      *
      * @param listener

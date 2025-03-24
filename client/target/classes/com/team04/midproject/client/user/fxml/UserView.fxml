@@ -28,7 +28,7 @@
                <!-- Gear Rental Logo -->
                <ImageView fx:id="logoImageView">
                   <image>
-                     <Image url="@../images/gearRentalTextImg.png"/>
+                     <Image url="@../images/gearRentalTextImg.png" />
                   </image>
                   <FlowPane.margin>
                      <Insets right="25.0" />
@@ -44,7 +44,7 @@
       
       
                         <children>
-                           <TextField fx:id="searchTextField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="35.0" prefWidth="400.0" style="-fx-background-color: #ECECEC;" onAction="#showSearchResult" />
+                           <TextField fx:id="searchTextField" maxHeight="-Infinity" maxWidth="-Infinity" onAction="#showSearchResult" prefHeight="35.0" prefWidth="400.0" style="-fx-background-color: #ECECEC;" />
       
                            <Button fx:id="searchButton" alignment="CENTER" graphicTextGap="0.0" layoutX="373.0" minHeight="10.0" minWidth="13.0" mnemonicParsing="false" onAction="#showSearchResult" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: #242424; -fx-background-radius: 3; -fx-background-insets: 0;" text="Q" textAlignment="CENTER" textFill="WHITE" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="373.0" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="4.0">
                               <!-- Call showSearchResult from UserController-->
@@ -66,6 +66,14 @@
                      <Insets left="50.0" />
                   </FlowPane.margin>
                </Button>
+               <ImageView fx:id="userProfile" fitHeight="36.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../images/user.png" />
+                  </image>
+                  <FlowPane.margin>
+                     <Insets left="15.0" />
+                  </FlowPane.margin>
+               </ImageView>
 
             </children>
             <VBox.margin>

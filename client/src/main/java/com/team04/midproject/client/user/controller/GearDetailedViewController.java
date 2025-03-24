@@ -49,7 +49,7 @@ public class GearDetailedViewController {
             rentalRateLabel.setText(String.valueOf(selectedGear.getRentalRate()));
 
             // Decode and set the image
-            Image image = decodeBase64Image(selectedGear.getImage());
+            Image image = decodeBase64Image(selectedGear.getImageString());
             gearImage.setImage(image);
         }
     }
