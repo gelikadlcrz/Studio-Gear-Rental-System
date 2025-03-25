@@ -111,7 +111,7 @@
                           <Insets />
                       </VBox.margin>
             </Button>
-            <Label fx:id="signUpStatus" text="Label">
+            <Label fx:id="signUpStatus">
                <font>
                   <Font size="10.0" />
                </font>

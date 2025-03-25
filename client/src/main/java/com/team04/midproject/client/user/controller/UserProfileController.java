@@ -7,7 +7,7 @@ import javafx.scene.control.*;
 import model.User;
 
 
-public class EditUserProfileController {
+public class UserProfileController {
 
     @FXML private Label userId;
     @FXML private TextField firstName;

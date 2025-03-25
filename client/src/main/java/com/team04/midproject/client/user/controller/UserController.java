@@ -1,6 +1,5 @@
 package com.team04.midproject.client.user.controller;
 
-import com.team04.midproject.client.user.view.UserView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
@@ -212,7 +211,7 @@ public class UserController {
     }
     public void showEditUserProfile() throws IOException {
         if (LoginController.isUserLoggedIn()) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EditUserProfile.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserProfileView.fxml"));
             Parent editUserProfile = loader.load();
             Stage userProfileStage = new Stage();
             userProfileStage.setScene(new Scene(editUserProfile));
