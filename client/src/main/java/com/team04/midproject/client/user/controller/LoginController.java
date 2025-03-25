@@ -170,4 +170,27 @@ public class LoginController {
     public static boolean isUserLoggedIn() {
         return isLoggedIn;
     }
+
+    public static void setUserId(int userId) {
+        LoginController.userId = userId;
+    }
+
+    public static void setFirstName(String firstName) {
+        LoginController.firstName = firstName;
+    }
+
+    public static void setLastName(String lastName) {
+        LoginController.lastName = lastName;
+    }
+
+    public static void setHomeAddress(String homeAddress) {
+        LoginController.homeAddress = homeAddress;
+    }
+
+    public static void setPhoneNumber(int phoneNumber) {
+        LoginController.phoneNumber = phoneNumber;
+    }
+    public static void setAuthenticatedUser(User authenticatedUser){
+        LoginController.authenticatedUser = authenticatedUser;
+    }
 }

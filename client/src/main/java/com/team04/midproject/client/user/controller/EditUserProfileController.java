@@ -52,6 +52,10 @@ public class EditUserProfileController {
 
     @FXML
     private void handleSaveChanges() {
+        if (!validateInputs()) {
+            return;
+        }
+
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Confirm Changes");
         confirmation.setHeaderText("Are you sure you want to save these changes?");
@@ -59,6 +63,7 @@ public class EditUserProfileController {
             if (response == ButtonType.OK) {
                 updateUserDetails();
                 saveUserToJson();
+                updateStaticUserData();
                 setupFieldStyles(false);
                 makeFieldsEditable(false);
                 saveChangesButton.setOpacity(0);
@@ -66,20 +71,34 @@ public class EditUserProfileController {
             }
         });
     }
-
-    //TODO: update user details in user info view, add validators also prevent blank entries to be set in json
-    private void updateUserDetails() {
-        //update in userprofile
-        currentUser.setFirstName(firstName.getText());
-        currentUser.setLastName(lastName.getText());
-        currentUser.setEmail(email.getText());
-        currentUser.setHomeAddress(address.getText());
-        currentUser.setPhoneNumber(Integer.parseInt(phoneNumber.getText()));
-
-        //update in user info view
-        //code here
+    private boolean validateInputs() {
+        // Phone number validation
+        if ( !phoneNumber.getText().isEmpty() && !phoneNumber.getText().matches("\\d+" )) {
+            showAlert("Invalid Input", "Phone number must contain only numbers");
+            return false;
+        }
+        return true;
     }
+    private void updateUserDetails() {
+        currentUser.setFirstName(!firstName.getText().isEmpty() ? firstName.getText() : currentUser.getFirstName());
+        currentUser.setLastName(!lastName.getText().isEmpty() ? lastName.getText() : currentUser.getLastName());
+        currentUser.setEmail(!email.getText().isEmpty() ? email.getText() : currentUser.getEmail());
+        currentUser.setHomeAddress(!address.getText().isEmpty() ? address.getText() : currentUser.getHomeAddress());
 
+        try {
+            currentUser.setPhoneNumber(!phoneNumber.getText().isEmpty() ?
+                    Integer.parseInt(phoneNumber.getText()) : currentUser.getPhoneNumber());
+        } catch (NumberFormatException e) {
+            showAlert("Invalid Phone Number", "Please enter a valid phone number");
+        }
+    }
+    private void updateStaticUserData() {
+        LoginController.setFirstName(currentUser.getFirstName());
+        LoginController.setLastName(currentUser.getLastName());
+        LoginController.setHomeAddress(currentUser.getHomeAddress());
+        LoginController.setPhoneNumber(currentUser.getPhoneNumber());
+        LoginController.setAuthenticatedUser(currentUser);
+    }
     private void saveUserToJson() {
         try {
             UserView.userService.updateUser(currentUser);
