@@ -1,5 +1,6 @@
 package utility;
 
+import com.google.gson.GsonBuilder;
 import javafx.scene.image.Image;
 import model.Admin;
 import model.Gear;
@@ -35,8 +36,9 @@ public class JSONService {
     }
 
     public ArrayList<Gear> getGearListingsFromFile() {
-        Gson gson = new Gson();
-
+        Gson gson = new GsonBuilder()
+                .excludeFieldsWithoutExposeAnnotation()
+                .create();
         try (FileReader reader = new FileReader("server/src/main/resources/gear-listings.json")) {
             Type gearListType = new TypeToken<List<Gear>>(){}.getType();
             return gson.fromJson(reader, gearListType);

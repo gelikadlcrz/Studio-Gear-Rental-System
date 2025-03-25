@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.io.Serializable;
 import java.util.Base64;
 
+// TODO cleanup, refactored to make image working
 public class Gear implements Serializable {
 
     @Expose
@@ -25,13 +26,12 @@ public class Gear implements Serializable {
     @Expose
     double rentalRate;
     @Expose
-    String imageString;
+    String image;
 
     // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
-    transient Image image;
+    transient Image decodedImageString;
     transient BooleanProperty isActive;
     transient BooleanProperty isSelected = new SimpleBooleanProperty(false);
-
 
     public Gear() {
 
@@ -95,18 +95,22 @@ public class Gear implements Serializable {
     }
 
     public String getImageString() {
-        return imageString;
+        return image;
     }
 
     public void setImageString(String imageString) {
-        this.imageString = imageString;
+        this.image = imageString;
     }
 
-    public Image getImage() {return image;}
+    public Image getDecodedImageString() {
+        return decodeBase64Image(getImageString());
+    }
 
-    public void setImage(Image image) {this.image = image;}
+    public void setImage(Image image) {this.decodedImageString = image;}
 
-    public boolean isActive() {return isActive.get();}
+    public boolean isActive() {
+        return available;
+    }
 
     public void setActive(boolean active) {isActive.set(active);}
 
@@ -123,7 +127,8 @@ public class Gear implements Serializable {
                 "\tDescription: " + description + "\n" +
                 "\tType: " + type + "\n" +
                 "\tAvailable: " + available + "\n" +
-                "\tRental Rate (per day): " + rentalRate + "\n";
+                "\tRental Rate (per day): " + rentalRate + "\n" +
+                "\tImage string: " + image.substring(0, 10) + "\n";
     }
 
     // UTILITY

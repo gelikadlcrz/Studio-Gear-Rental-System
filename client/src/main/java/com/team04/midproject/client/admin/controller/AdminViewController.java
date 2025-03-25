@@ -9,7 +9,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -28,7 +27,6 @@ import model.Gear;
 import service.AdminService;
 
 import java.io.IOException;
-import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
@@ -68,17 +66,15 @@ public class AdminViewController {
     @FXML private TableColumn<Gear, SwitchButton> activeColumn;
     // ❓alisin na ba active status ng gear? wala sa gear-listings eh + could remove na yung SwitchButton class if yes
 
+    private AdminService adminService;
+
     // TODO Convert to ObservableList
     ArrayList<Gear> gearListings;
+
     public final AdminModel adminModel = new AdminModel();
-    private AdminService adminService;
     private Admin adminLoggedIn = adminModel.getAdmin();
 
     public AdminViewController() throws RemoteException {}
-
-    public void setGearListings(ArrayList<Gear> gearListings) {
-        this.gearListings = gearListings;
-    }
 
     public void setAdminService(AdminService adminService) {
         this.adminService = adminService;
@@ -86,18 +82,29 @@ public class AdminViewController {
 
     @FXML
     public void initialize() {
+        gearsTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+
         try {
-            gearsTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
-            gearListings = adminService.fetchGearListings(listener); // idk what to pass here
-            populateGears(gearListings);
-        } catch (IOException ioe) {
-            showErrorDialog("IO Error", "Failed to fetch gear data from server.");
+
+            if (adminService != null) {
+                AdminModel adminModel = new AdminModel(adminService);
+                gearListings = adminService.fetchGearListings(adminModel);
+                System.out.println(gearListings);
+
+                populateGears(gearListings);
+            } else {
+                System.err.println("Admin service error");
+            }
+        } catch (RemoteException e) {
+            e.printStackTrace();
         }
 
-        adminImage.setPreserveRatio(true);
+        // TODO
+
+/*        adminImage.setPreserveRatio(true);
         adminImage.setSmooth(true);
         adminImage.setCache(true);
-        adminImage.setImage(adminLoggedIn.getAdminImage());
+        adminImage.setImage(adminLoggedIn.getAdminImage());*/
 
         logoButton.setOnAction(this::toUserView);
         adminProfileButton.setOnAction(this::displayAdminProfile);
@@ -195,6 +202,8 @@ public class AdminViewController {
         isActive.selectedProperty().addListener((observable, oldValue, newValue) -> filterGears());
     }
 
+
+
     /**
      * Populates the gear table with the provided list of gears.
      *
@@ -204,6 +213,7 @@ public class AdminViewController {
     private void populateGears(ArrayList<Gear> gearListings) {
         ObservableList<Gear> observableGearListings = FXCollections.observableList(gearListings);
         gearsTable.setItems(observableGearListings);
+
         if (observableGearListings == null || observableGearListings.isEmpty()) {
             return;
         }
@@ -230,8 +240,10 @@ public class AdminViewController {
             }
         });
 
+        // TODO Fix image column and active column
+
         // Image Column (Gear Image)
-        imageColumn.setCellValueFactory(param -> new SimpleObjectProperty<>(new ImageView(param.getValue().getImageString())));
+        imageColumn.setCellValueFactory(param -> new SimpleObjectProperty<>(new ImageView(param.getValue().getDecodedImageString())));
         imageColumn.setCellFactory(param -> new TableCell<>() {
             @Override
             protected void updateItem(ImageView item, boolean empty) {
@@ -254,7 +266,7 @@ public class AdminViewController {
 
         activeColumn.setCellValueFactory(param -> {
             Gear gear = param.getValue();
-            SwitchButton switchButton = new SwitchButton(gear, adminModel, this::filterGears);
+            SwitchButton switchButton = new SwitchButton(gear, adminService, this::filterGears);
             switchButton.setInitialState(gear.isActive());
             return new SimpleObjectProperty<>(switchButton);
         });
@@ -450,7 +462,7 @@ public class AdminViewController {
         }
 
         try {
-            adminService.deleteGearListings(listener, gearIds); // idk what listener to pass here
+            adminService.deleteGearListings(new AdminModel(adminService), gearIds); // idk what listener to pass here
         } catch (IOException ioe) {
             showErrorDialog("IO Error", ioe.getMessage() + " Please try again later.");
             return;

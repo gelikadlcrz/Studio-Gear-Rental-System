@@ -93,7 +93,7 @@ public class SwitchButton extends StackPane {
         setInitialState(state); // Update the visual state
         gear.setActive(state); // Set the new active status
         try {
-             adminService.markAsActive(listener, gear); // Call the method to update the status on the server
+             adminService.markAsActive(new AdminModel(adminService), gear); // Call the method to update the status on the server
         } catch (IOException ioe) {
             AdminViewController.showErrorDialog("IO Error", ioe.getMessage() + " Please try again later.");
         }

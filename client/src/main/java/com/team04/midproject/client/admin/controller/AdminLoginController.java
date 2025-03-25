@@ -1,5 +1,6 @@
 package com.team04.midproject.client.admin.controller;
 
+import com.team04.midproject.client.admin.AdminServiceClient;
 import com.team04.midproject.client.admin.model.AdminModel;
 import com.team04.midproject.client.admin.view.AdminView;
 import javafx.animation.KeyFrame;
@@ -17,6 +18,7 @@ import javafx.util.Duration;
 import model.Admin;
 import service.AdminService;
 
+import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 
 public class AdminLoginController {
@@ -82,8 +84,7 @@ public class AdminLoginController {
             } else {
                 AdminModel adminModel = new AdminModel();
                 adminModel.setAdmin(admin);
-                AdminView adminView = new AdminView();
-                AdminView.setAdminService(adminService);
+                AdminView adminView = new AdminView(new AdminServiceClient());
                 adminView.show();
 
                 Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -91,6 +92,8 @@ public class AdminLoginController {
             }
         } catch (RemoteException e) {
             AdminViewController.showErrorDialog("Remote Error", "An error occurred while communicating with the server.\n" + e.getMessage());
+        } catch (NotBoundException e) {
+            throw new RuntimeException(e);
         } finally {
             adminLoginButton.setDisable(false);
         }
