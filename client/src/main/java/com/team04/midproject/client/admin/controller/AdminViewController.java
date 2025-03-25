@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-// TODO Transfer admin landing page controller code here
 public class AdminViewController {
 
     // FXML UI components
@@ -57,27 +56,43 @@ public class AdminViewController {
     @FXML private RadioMenuItem lighting;
     @FXML private RadioMenuItem monitors;
     @FXML private RadioMenuItem rigs;
-    @FXML private TableColumn<Gear, Boolean> checkColumn;
     @FXML private TableColumn<Gear, ImageView> imageColumn;
     @FXML private TableColumn<Gear, String> nameColumn;
     @FXML private TableColumn<Gear, String> categoryColumn;
     @FXML private TableColumn<Gear, Double> rentalRateColumn;
     @FXML private TableColumn<Gear, String> statusColumn;
     @FXML private TableColumn<Gear, SwitchButton> activeColumn;
-    // ❓alisin na ba active status ng gear? wala sa gear-listings eh + could remove na yung SwitchButton class if yes
 
     private AdminService adminService;
-
-    // TODO Convert to ObservableList
+    private Admin adminLoggedIn;
     ArrayList<Gear> gearListings;
-
-    public final AdminModel adminModel = new AdminModel();
-    private Admin adminLoggedIn = adminModel.getAdmin();
 
     public AdminViewController() throws RemoteException {}
 
     public void setAdminService(AdminService adminService) {
         this.adminService = adminService;
+    }
+
+    public void initData(Admin admin) {
+        this.adminLoggedIn = admin;
+
+        if (adminLoggedIn != null) {
+            adminImage.setPreserveRatio(true);
+            adminImage.setSmooth(true);
+            adminImage.setCache(true);
+            if (adminLoggedIn.getAdminImage() != null) {
+                adminImage.setImage(adminLoggedIn.getAdminImage());
+            } else {
+                try {
+                    Image defaultProfile = new Image(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/images/default_profile.png")).toExternalForm());
+                    adminImage.setImage(defaultProfile);
+                } catch (Exception e) {
+                    System.err.println("Error loading default profile image.");
+                }
+            }
+        }
+
+        initialize();
     }
 
     @FXML
@@ -101,11 +116,6 @@ public class AdminViewController {
 
         // TODO
 
-/*        adminImage.setPreserveRatio(true);
-        adminImage.setSmooth(true);
-        adminImage.setCache(true);
-        adminImage.setImage(adminLoggedIn.getAdminImage());*/
-
         logoButton.setOnAction(this::toUserView);
         adminProfileButton.setOnAction(this::displayAdminProfile);
         addButton.setOnAction(this::addGearListing);
@@ -119,71 +129,12 @@ public class AdminViewController {
             }
         });
 
-        audio.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                backdrops.setSelected(false);
-                camera.setSelected(false);
-                lighting.setSelected(false);
-                monitors.setSelected(false);
-                rigs.setSelected(false);
-            }
-            filterGears();
-        });
-
-        backdrops.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                audio.setSelected(false);
-                camera.setSelected(false);
-                lighting.setSelected(false);
-                monitors.setSelected(false);
-                rigs.setSelected(false);
-            }
-            filterGears();
-        });
-
-        camera.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                audio.setSelected(false);
-                backdrops.setSelected(false);
-                lighting.setSelected(false);
-                monitors.setSelected(false);
-                rigs.setSelected(false);
-            }
-            filterGears();
-        });
-
-        lighting.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                audio.setSelected(false);
-                backdrops.setSelected(false);
-                camera.setSelected(false);
-                monitors.setSelected(false);
-                rigs.setSelected(false);
-            }
-            filterGears();
-        });
-
-        monitors.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                audio.setSelected(false);
-                backdrops.setSelected(false);
-                camera.setSelected(false);
-                lighting.setSelected(false);
-                rigs.setSelected(false);
-            }
-            filterGears();
-        });
-
-        rigs.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                audio.setSelected(false);
-                backdrops.setSelected(false);
-                camera.setSelected(false);
-                lighting.setSelected(false);
-                monitors.setSelected(false);
-            }
-            filterGears();
-        });
+        audio.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(audio));
+        backdrops.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(backdrops));
+        camera.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(camera));
+        lighting.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(lighting));
+        monitors.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(monitors));
+        rigs.selectedProperty().addListener((observable, oldValue, newValue) -> handleCategorySelection(rigs));
 
         isAvailable.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {
@@ -202,8 +153,6 @@ public class AdminViewController {
         isActive.selectedProperty().addListener((observable, oldValue, newValue) -> filterGears());
     }
 
-
-
     /**
      * Populates the gear table with the provided list of gears.
      *
@@ -218,29 +167,7 @@ public class AdminViewController {
             return;
         }
 
-        // Check Column (Checkbox)
-        checkColumn.setCellValueFactory(param -> param.getValue().isSelectedProperty());
-        checkColumn.setCellFactory(param -> new TableCell<>() {
-            private final CheckBox checkBox = new CheckBox();
-
-            @Override
-            protected void updateItem(Boolean item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setGraphic(null);
-                } else {
-                    checkBox.setSelected(item);
-                    checkBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-                        Gear gear = getTableView().getItems().get(getIndex());
-                        gear.setSelected(newValue);
-                    });
-                    setGraphic(checkBox);
-                    setAlignment(Pos.CENTER); // Align checkbox to center of cell
-                }
-            }
-        });
-
-        // TODO Fix image column and active column
+        // TODO Fix image column
 
         // Image Column (Gear Image)
         imageColumn.setCellValueFactory(param -> new SimpleObjectProperty<>(new ImageView(param.getValue().getDecodedImageString())));
@@ -309,7 +236,6 @@ public class AdminViewController {
         }
     }
 
-    // Display not tested yet, X&Y to be adjusted
     private void displayAdminProfile(ActionEvent event) {
         Label usernameLabel = new Label(adminLoggedIn.getUsername());
         Label emailLabel = new Label(adminLoggedIn.getEmail());
@@ -321,9 +247,9 @@ public class AdminViewController {
         profileImageView.setFitWidth(50);
 
         // Create buttons
-        Button addNewAdminButton = createButtonWithImage("add_admin.png");
-        Button editAdminProfileButton = createButtonWithImage("edit_admin_profile.png");
-        Button logoutButton = createButtonWithImage("logout.png");
+        Button addNewAdminButton = createButtonWithImage("/com/team04/midproject/client/admin/images/add_admin.png");
+        Button editAdminProfileButton = createButtonWithImage("/com/team04/midproject/client/admin/images/edit_admin_profile.png");
+        Button logoutButton = createButtonWithImage("/com/team04/midproject/client/admin/images/logout.png");
 
         // Layouts for the profile and buttons
         HBox buttonHBox = new HBox(10, addNewAdminButton, editAdminProfileButton, logoutButton);
@@ -375,13 +301,25 @@ public class AdminViewController {
     }
 
     private Button createButtonWithImage(String imagePath) {
-        Image image = new Image(imagePath);
+        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream(imagePath)));
         ImageView imageView = new ImageView(image);
         imageView.setFitHeight(40);
         imageView.setFitWidth(40);
         Button button = new Button();
         button.setGraphic(imageView);
         return button;
+    }
+
+    private void handleCategorySelection(RadioMenuItem selectedItem) {
+        if (selectedItem.isSelected()) {
+            audio.setSelected(selectedItem != audio);
+            backdrops.setSelected(selectedItem != backdrops);
+            camera.setSelected(selectedItem != camera);
+            lighting.setSelected(selectedItem != lighting);
+            monitors.setSelected(selectedItem != monitors);
+            rigs.setSelected(selectedItem != rigs);
+        }
+        filterGears();
     }
 
     private boolean confirmLogout(Admin adminLoggedIn) {
@@ -440,51 +378,39 @@ public class AdminViewController {
      *
      * @param event the action event triggered by the button click
      */
-    @FXML void deleteGearListing(ActionEvent event) {
-        ObservableList<Gear> itemsToDelete = FXCollections.observableArrayList();
-        List<Gear> gearIds = new ArrayList<>();
+    @FXML
+    void deleteGearListing(ActionEvent event) {
+        Gear selectedGear = gearsTable.getSelectionModel().getSelectedItem();
 
-        for (Gear gear : gearsTable.getItems()) {
-            if (gear.isSelected()) {
-                itemsToDelete.add(gear);
-                gearIds.add(gear);
-            }
-        }
-
-        if (itemsToDelete.isEmpty()) {
-            showErrorDialog("Empty Selection", "No items selected for deletion.\n[Use checkbox/es]");
+        if (selectedGear == null) {
+            showErrorDialog("Empty Selection", "No item selected for deletion.\n[Select a row]");
             return;
         }
 
-        boolean confirm = confirmDeletion(itemsToDelete.size());
+        boolean confirm = confirmDeletion();
+
         if (!confirm) {
             return;
         }
 
         try {
-            adminService.deleteGearListings(new AdminModel(adminService), gearIds); // idk what listener to pass here
+            adminService.deleteGearListings(new AdminModel(adminService), selectedGear);
+            gearsTable.getItems().remove(selectedGear);
         } catch (IOException ioe) {
             showErrorDialog("IO Error", ioe.getMessage() + " Please try again later.");
-            return;
+            ioe.printStackTrace();
         }
-
-        gearsTable.getItems().removeAll(itemsToDelete);
     }
 
     /**
      * Displays a confirmation dialog for gear deletion.
      *
-     * @param numberOfItems the number of items to be deleted
      * @return true if the deletion is confirmed, false otherwise
      */
-    private boolean confirmDeletion(int numberOfItems) {
+    private boolean confirmDeletion() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirm Deletion");
-        if (numberOfItems == 1) {
-            alert.setHeaderText("Are you sure you want to delete this gear?");
-        } else {
-            alert.setHeaderText("Are you sure you want to delete " + numberOfItems + " gears?");
-        }
+        alert.setHeaderText("Are you sure you want to delete this gear?");
         alert.setContentText("This action cannot be undone.");
 
         Optional<ButtonType> result = alert.showAndWait();

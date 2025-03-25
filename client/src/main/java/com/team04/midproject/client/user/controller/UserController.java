@@ -1,5 +1,7 @@
 package com.team04.midproject.client.user.controller;
 
+import com.team04.midproject.client.admin.controller.AdminLoginController;
+import com.team04.midproject.client.admin.view.AdminView;
 import com.team04.midproject.client.user.view.UserView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -19,9 +21,13 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import service.AdminService;
 
 
 import java.io.IOException;
+import java.rmi.NotBoundException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.util.Objects;
 
 
@@ -217,17 +223,23 @@ public class UserController {
     }
     private void toAdminLogin(ActionEvent event) {
         try {
-            Parent loginView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/AdminLoginView.fxml")));
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminLoginView.fxml")));
+            Parent loginView = loader.load();
+            AdminLoginController controller = loader.getController();
+
+            Registry registry = LocateRegistry.getRegistry(UserView.getServerAddress(), 1234);
+            AdminService adminService = (AdminService) registry.lookup("adminservice");
+            controller.setAdminService(adminService);
+
             Scene scene = new Scene(loginView);
             Stage stage = new Stage();
             stage.setScene(scene);
             stage.setTitle("Admin Login");
             stage.show();
 
-            // Close the current login window
             Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             loginStage.close();
-        } catch (IOException ioe) {
+        } catch (IOException | NotBoundException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText(null);

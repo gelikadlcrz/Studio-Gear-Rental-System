@@ -2,25 +2,26 @@ package com.team04.midproject.client.admin.view;
 
 import com.team04.midproject.client.admin.AdminServiceClient;
 import com.team04.midproject.client.admin.controller.AdminViewController;
-import com.team04.midproject.client.admin.model.AdminModel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import model.Gear;
 import service.AdminService;
+import model.Admin; // Make sure to import the Admin model
 
 import java.io.IOException;
 import java.util.Objects;
 
 public class AdminView extends Stage {
 
-    public AdminView(AdminServiceClient adminServiceClient) {
+    private AdminViewController controller;
+
+    public AdminView(AdminServiceClient adminServiceClient, Admin adminLoggedIn) {
         try {
             AdminService adminService = adminServiceClient.getAdminService();
 
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
 
-            AdminViewController controller = new AdminViewController();
+            controller = new AdminViewController();
             controller.setAdminService(adminService);
             fxmlLoader.setController(controller);
 
@@ -33,9 +34,15 @@ public class AdminView extends Stage {
             this.setMinHeight(600);
             this.setResizable(false);
             this.centerOnScreen();
+
+            controller.initData(adminLoggedIn); // Initialize the controller with admin data
             this.show();
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
         }
+    }
+    public AdminViewController getController() {
+        return controller;
     }
 }

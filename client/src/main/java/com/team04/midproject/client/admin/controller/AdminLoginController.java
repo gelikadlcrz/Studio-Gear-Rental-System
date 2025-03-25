@@ -1,7 +1,6 @@
 package com.team04.midproject.client.admin.controller;
 
 import com.team04.midproject.client.admin.AdminServiceClient;
-import com.team04.midproject.client.admin.model.AdminModel;
 import com.team04.midproject.client.admin.view.AdminView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -44,19 +43,29 @@ public class AdminLoginController {
 
     private void handleKeyPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.ENTER) {
-            String email = adminEmail.getText();
-            String password = adminPassword.getText();
-
-            if (email.isEmpty()) {
-                highlightField(adminEmail);
-            } else if (!isValidEmail(email)) {
-                highlightField(adminEmail);
-            } else if (password.isEmpty()) {
-                highlightField(adminPassword);
-            } else {
+            if (validateFields()) {
                 adminLogin(event);
             }
         }
+    }
+
+    private boolean validateFields() {
+        boolean isValid = true;
+
+        if (adminEmail.getText().isEmpty()) {
+            highlightField(adminEmail);
+            isValid = false;
+        } else if (!isValidEmail(adminEmail.getText())) {
+            highlightField(adminEmail);
+            isValid = false;
+        }
+
+        if (adminPassword.getText().isEmpty()) {
+            highlightField(adminPassword);
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     private static boolean isValidEmail(String email) {
@@ -71,31 +80,25 @@ public class AdminLoginController {
 
     @FXML
     public void adminLogin(Event event) {
-        String email = adminEmail.getText();
-        String password = adminPassword.getText();
+        if (validateFields()) {
+            try {
+                adminLoginButton.setDisable(true);
+                Admin adminLoggedIn = adminService.login(adminEmail.getText().trim(), adminPassword.getText().trim());
 
-        try {
-            adminLoginButton.setDisable(true); // Disable button during login
-
-            Admin admin = adminService.login(email, password);
-
-            if (admin == null) {
-                AdminViewController.showErrorDialog("Login Error", "User not found. Please try again.");
-            } else {
-                AdminModel adminModel = new AdminModel();
-                adminModel.setAdmin(admin);
-                AdminView adminView = new AdminView(new AdminServiceClient());
-                adminView.show();
-
-                Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                loginStage.close();
+                if (adminLoggedIn == null) {
+                    AdminViewController.showErrorDialog("Login Error", "User  not found. Please try again.");
+                } else {
+                    AdminView adminView = new AdminView(new AdminServiceClient(), adminLoggedIn);
+                    Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                    loginStage.close();
+                }
+            } catch (RemoteException e) {
+                AdminViewController.showErrorDialog("Remote Error", "An error occurred while communicating with the server.\n" + e.getMessage());
+            } catch (NotBoundException e) {
+                throw new RuntimeException(e);
+            } finally {
+                adminLoginButton.setDisable(false);
             }
-        } catch (RemoteException e) {
-            AdminViewController.showErrorDialog("Remote Error", "An error occurred while communicating with the server.\n" + e.getMessage());
-        } catch (NotBoundException e) {
-            throw new RuntimeException(e);
-        } finally {
-            adminLoginButton.setDisable(false);
         }
     }
 }

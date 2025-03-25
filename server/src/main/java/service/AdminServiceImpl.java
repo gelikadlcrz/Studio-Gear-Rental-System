@@ -2,7 +2,6 @@ package service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import javafx.scene.control.Alert;
 import model.Admin;
 import model.Gear;
 import model.Rental;
@@ -44,9 +43,8 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
     }
 
-    @Override
-    public void deleteGearListings(DataListener listener, List<Gear> gearListingIDs) throws RemoteException {
-        File inputFile = new File("data/gear-listings.json");
+    public void deleteGearListings(DataListener listener, Gear gearListing) throws RemoteException {
+        File inputFile = new File("server/src/main/resources/gear-listings.json");
         ObjectMapper objectMapper = new ObjectMapper();
 
         try {
@@ -54,12 +52,13 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
             List<Map<String, Object>> updatedGearList = new ArrayList<>();
             boolean gearFound = false;
 
-            for (Map<String, Object> gear : gearList) {
-                String id = (String) gear.get("id");
+            String gearIdToDelete = gearListing.getGearID();
 
-                boolean found = gearListingIDs.stream().anyMatch(gearItem -> gearItem.getGearID().equals(id));
-                if (!found) {
-                    updatedGearList.add(gear);
+            for (Map<String, Object> gearMap : gearList) {
+                String id = (String) gearMap.get("gearID");
+
+                if (!id.equals(gearIdToDelete)) {
+                    updatedGearList.add(gearMap);
                 } else {
                     gearFound = true;
                 }
@@ -67,21 +66,10 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             if (gearFound) {
                 objectMapper.writerWithDefaultPrettyPrinter().writeValue(inputFile, updatedGearList);
-                if (gearListingIDs.size() == 1) {
-                    onSuccess("Gear listing deleted successfully.");
-                } else {
-                    onSuccess("Gear listings deleted successfully.");
-                }
-            } else {
-                onFailure("No gear listings were found for deletion.");
             }
 
         } catch (Exception e) {
-            if (gearListingIDs.size() == 1) {
-                throw new RemoteException("Failed to delete gear listing.", e);
-            } else {
-                throw new RemoteException("Failed to delete gear listings.", e);
-            }
+            throw new RemoteException("Failed to delete gear listing.", e);
         }
     }
 
@@ -92,28 +80,26 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
     @Override
     public void markAsActive(DataListener listener, Gear selectedGear) throws RemoteException {
-        String filePath = "data/gear-listings.json";
+        String filePath = "server/src/main/resources/gear-listings.json";
         File jsonFile = new File(filePath);
         ObjectMapper objectMapper = new ObjectMapper();
 
         try {
             if (!jsonFile.exists() || jsonFile.length() == 0) {
-                onFailure("JSON file not found or is empty: " + filePath);
-                return; // Exit the method if the file is missing or empty
+                return;
             }
 
             List<Map<String, Object>> gearList = objectMapper.readValue(jsonFile, new TypeReference<>() {});
             String gearIdToUpdate = selectedGear.getGearID();
             boolean gearFound = false;
 
-            for (int i = 0; i < gearList.size(); i++) {
-                Map<String, Object> existingGear = gearList.get(i);
-                String gearId = (String) existingGear.get("id");
+            for (Map<String, Object> existingGear : gearList) {
+                String gearId = (String) existingGear.get("gearID");
 
                 if (gearId.equals(gearIdToUpdate)) {
                     // Toggle the 'isActive' status
-                    boolean currentIsActive = (Boolean) existingGear.get("isactive");
-                    existingGear.put("isactive", !currentIsActive);
+                    boolean currentIsActive = (Boolean) existingGear.get("active");
+                    existingGear.put("active", !currentIsActive);
                     gearFound = true;
                     break;
                 }
@@ -123,15 +109,11 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
                 try (FileOutputStream output = new FileOutputStream(filePath)) {
                     objectMapper.writerWithDefaultPrettyPrinter().writeValue(output, gearList);
                 }
-                onSuccess("Gear active status updated successfully.");
-            } else {
-                onFailure("Gear not found in the JSON file.");
             }
-
         } catch (RemoteException re) {
             throw new RemoteException("Remote exception occurred while updating gear status.", re);
-        } catch (IOException e) {
-            onFailure("Error processing the JSON file: " + e.getMessage());
+        } catch (IOException ioe) {
+            throw new RemoteException("IO exception occurred while updating gear status.", ioe);
         }
     }
 
@@ -143,21 +125,33 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     @Override
     public Admin login(String email, String password) throws RemoteException {
         ObjectMapper objectMapper = new ObjectMapper();
-        //📌TODO: Update file name if necessary
-        File adminFile = new File("data/admins.json");
+        File adminFile = new File("server/src/main/resources/admins.json");
 
         try {
-            List<Map<String, Object>> adminMaps = objectMapper.readValue(adminFile, new TypeReference<>() {});
+            Map<String, Object> jsonMap = objectMapper.readValue(adminFile, new TypeReference<>() {});
+            List<Map<String, Object>> adminMaps = (List<Map<String, Object>>) jsonMap.get("admins");
+
+            if (adminMaps == null) {
+                System.out.println("admins array in JSON is null.");
+                return null;
+            }
 
             for (Map<String, Object> adminMap : adminMaps) {
                 Admin admin = JSONService.createAdminFromMap(adminMap);
+
                 if (admin != null && admin.getEmail().equals(email) && admin.getPassword().equals(password)) {
+                    System.out.println("Login successful for email: " + email);
+                    System.out.println("Returned admin object: " + admin); // Print the returned Admin object
                     return admin;
                 }
             }
-            return null; // Admin not found or incorrect credentials
+            return null; // no matching Admin account matches
+        } catch (IOException e) {
+            System.err.println("Error reading admins.json: " + e.getMessage());
+            return null;
         } catch (Exception e) {
-            return null; // Return null in case of an error
+            System.err.println("An unexpected error occurred during login: " + e.getMessage());
+            return null;
         }
     }
 
@@ -169,22 +163,5 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     @Override
     public void broadcastToAllUsers() throws RemoteException {
 
-    }
-
-    //could move to adminController
-    void onSuccess(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Success");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    void onFailure(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Failure");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 }

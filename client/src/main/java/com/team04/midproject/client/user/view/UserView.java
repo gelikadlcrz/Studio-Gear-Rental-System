@@ -35,6 +35,10 @@ public class UserView extends Application {
 
     }
 
+    public static String getServerAddress() {
+        return SERVER_ADDRESS;
+    }
+
     @Override
         public void start(Stage stage) throws IOException {
 

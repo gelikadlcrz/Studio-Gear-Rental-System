@@ -7,7 +7,6 @@ import model.Rental;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Methods responsible for admin client functionalities
@@ -52,10 +51,10 @@ public interface AdminService extends Remote {
      * Method used for deleting one or many gear listings
      *
      * @param listener
-     * @param gearListingIDs list of IDs of the gear objects to be deleted
+     * @param gearListings list of IDs of the gear objects to be deleted
      * @throws RemoteException
      */
-    void deleteGearListings(DataListener listener, List<Gear> gearListingIDs) throws RemoteException;
+    void deleteGearListings(DataListener listener, Gear gearListings) throws RemoteException;
 
     /**
      * Method used for marking a gear listing available for the user

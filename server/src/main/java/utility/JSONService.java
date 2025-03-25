@@ -104,23 +104,42 @@ public class JSONService {
     }
 
     public static Admin createAdminFromMap(Map<String, Object> adminMap) {
+        if (adminMap == null) {
+            return null; // Handle null map
+        }
+
         try {
             Admin admin = new Admin();
-            admin.setUsername((String) adminMap.get("username"));
-            admin.setEmail((String) adminMap.get("email"));
-            admin.setPassword((String) adminMap.get("password"));
-            admin.setBase64ImageString((String) adminMap.get("base64ImageString"));
+
+            Object usernameObj = adminMap.get("username");
+            Object emailObj = adminMap.get("email");
+            Object passwordObj = adminMap.get("password");
+            Object base64ImageStringObj = adminMap.get("base64ImageString");
+
+            admin.setUsername(usernameObj instanceof String ? (String) usernameObj : null);
+            admin.setEmail(emailObj instanceof String ? (String) emailObj : null);
+            admin.setPassword(passwordObj instanceof String ? (String) passwordObj : null);
+            admin.setBase64ImageString(base64ImageStringObj instanceof String ? (String) base64ImageStringObj : null);
 
             String base64ImageString = admin.getBase64ImageString();
 
             if (base64ImageString != null && !base64ImageString.isEmpty()) {
-                byte[] imageBytes = Base64.getDecoder().decode(base64ImageString);
-                Image image = new Image(new ByteArrayInputStream(imageBytes));
-                admin.setAdminImage(image);
+                try {
+                    byte[] imageBytes = Base64.getDecoder().decode(base64ImageString);
+                    Image image = new Image(new ByteArrayInputStream(imageBytes));
+                    admin.setAdminImage(image);
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Invalid Base64 image string: " + e.getMessage());
+                    admin.setAdminImage(null);
+                } catch (Exception imageException) {
+                    System.err.println("Error creating image: "+imageException.getMessage());
+                    admin.setAdminImage(null);
+                }
             }
 
             return admin;
         } catch (Exception e) {
+            System.err.println("Error creating Admin from map: " + e.getMessage());
             return null;
         }
     }

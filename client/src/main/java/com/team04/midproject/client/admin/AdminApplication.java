@@ -1,50 +1,49 @@
 package com.team04.midproject.client.admin;
 
-import com.team04.midproject.client.admin.view.AdminView;
+import com.team04.midproject.client.admin.controller.AdminLoginController;
 import javafx.application.Application;
-import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+import service.AdminService;
 
+import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+import java.util.Objects;
 
 public class AdminApplication extends Application {
 
-    private static boolean isApplicationLaunched = false;
+    @Override
+    public void start(Stage primaryStage) {
+        try {
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminLoginView.fxml")));
+            Parent loginView = loader.load();
+            AdminLoginController controller = loader.getController();
 
-    public void run() throws NotBoundException, RemoteException {
-        AdminServiceClient adminServiceClient = new AdminServiceClient();
+            Registry registry = LocateRegistry.getRegistry("localhost", 1234); // Use localhost for testing
+            AdminService adminService = (AdminService) registry.lookup("adminservice");
+            controller.setAdminService(adminService);
 
-        if (isApplicationLaunched) { // Launching from AdminLoginController
-            Platform.runLater(() -> {
-                AdminView adminView = new AdminView(adminServiceClient);
-                adminView.show();
-            });
-        } else {
-            isApplicationLaunched = true;
+            Scene scene = new Scene(loginView);
+            primaryStage.setScene(scene); // Use primaryStage here
+            primaryStage.setTitle("Admin Login");
+            primaryStage.show();
 
-            if (Platform.isFxApplicationThread()) {
-                AdminView adminView = new AdminView(adminServiceClient);
-                adminView.show();
-            } else {
-                launch();
-            }
+        } catch (IOException | NotBoundException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Cannot display Admin Login Screen. Please try again later. Error: " + e.getMessage());
+            alert.showAndWait();
+            e.printStackTrace(); // Print the stack trace for debugging
         }
     }
 
     public static void main(String[] args) {
-        AdminApplication adminApplication = new AdminApplication();
-
-        try {
-            adminApplication.run();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void start(Stage stage) throws NotBoundException, RemoteException {
-        AdminView adminView = new AdminView(new AdminServiceClient());
-        adminView.show();
+        launch(args); // This will call the start method
     }
 }
