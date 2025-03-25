@@ -6,7 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import service.AdminService;
-import model.Admin; // Make sure to import the Admin model
+import model.Admin;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -35,7 +35,7 @@ public class AdminView extends Stage {
             this.setResizable(false);
             this.centerOnScreen();
 
-            controller.initData(adminLoggedIn); // Initialize the controller with admin data
+            controller.initData(adminLoggedIn);
             this.show();
 
         } catch (IOException ioe) {

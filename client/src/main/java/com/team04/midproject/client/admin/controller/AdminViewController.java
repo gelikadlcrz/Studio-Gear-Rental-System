@@ -8,8 +8,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -17,11 +15,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.stage.Window;
 import model.Admin;
 import model.Gear;
 import service.AdminService;
@@ -29,7 +24,6 @@ import service.AdminService;
 import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -38,10 +32,14 @@ public class AdminViewController {
     // FXML UI components
     @FXML private Button logoButton;
     @FXML private StackPane mainPane;
+    @FXML private Label adminUsername;
+    @FXML private Label adminEmail;
     @FXML private ImageView adminImage;
+    @FXML private Button addNewAdminButton;
+    @FXML private Button editAdminProfileButton;
+    @FXML private Button logoutButton;
     @FXML private TextField searchBarTextField;
     @FXML private Button searchButton;
-    @FXML private Button adminProfileButton;
     @FXML private Button rentalRecordsButton;
     @FXML private TableView<Gear> gearsTable;
     @FXML private Button addButton;
@@ -77,6 +75,9 @@ public class AdminViewController {
         this.adminLoggedIn = admin;
 
         if (adminLoggedIn != null) {
+            adminUsername.setText(adminLoggedIn.getUsername());
+            adminEmail.setText(adminLoggedIn.getEmail());
+
             adminImage.setPreserveRatio(true);
             adminImage.setSmooth(true);
             adminImage.setCache(true);
@@ -114,10 +115,10 @@ public class AdminViewController {
             e.printStackTrace();
         }
 
-        // TODO
-
         logoButton.setOnAction(this::toUserView);
-        adminProfileButton.setOnAction(this::displayAdminProfile);
+        addNewAdminButton.setOnAction(this::addNewAdmin);
+        editAdminProfileButton.setOnAction(this::editAdminProfile);
+        logoutButton.setOnAction(this::logoutAdmin);
         addButton.setOnAction(this::addGearListing);
         editButton.setOnAction(this::editGearListing);
         deleteButton.setOnAction(this::deleteGearListing);
@@ -236,80 +237,6 @@ public class AdminViewController {
         }
     }
 
-    private void displayAdminProfile(ActionEvent event) {
-        Label usernameLabel = new Label(adminLoggedIn.getUsername());
-        Label emailLabel = new Label(adminLoggedIn.getEmail());
-        usernameLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 18px;");
-        emailLabel.setStyle("-fx-font-size: 14px;");
-
-        ImageView profileImageView = new ImageView(adminLoggedIn.getAdminImage());
-        profileImageView.setFitHeight(50);
-        profileImageView.setFitWidth(50);
-
-        // Create buttons
-        Button addNewAdminButton = createButtonWithImage("/com/team04/midproject/client/admin/images/add_admin.png");
-        Button editAdminProfileButton = createButtonWithImage("/com/team04/midproject/client/admin/images/edit_admin_profile.png");
-        Button logoutButton = createButtonWithImage("/com/team04/midproject/client/admin/images/logout.png");
-
-        // Layouts for the profile and buttons
-        HBox buttonHBox = new HBox(10, addNewAdminButton, editAdminProfileButton, logoutButton);
-        buttonHBox.setAlignment(Pos.CENTER_RIGHT);
-        buttonHBox.setPadding(new Insets(10));
-
-        VBox userInfoVBox = new VBox(5, emailLabel, usernameLabel);
-        userInfoVBox.setAlignment(Pos.TOP_RIGHT);
-        userInfoVBox.setPadding(new Insets(10));
-
-        HBox profileHBox = new HBox(10, profileImageView, userInfoVBox);
-        profileHBox.setAlignment(Pos.CENTER_LEFT);
-        profileHBox.setPadding(new Insets(10));
-
-        VBox adminProfileVBox = new VBox(10, profileHBox, buttonHBox);
-        adminProfileVBox.setStyle("-fx-background-color: #c8c8c8; -fx-padding: 10; -fx-border-radius: 10;");
-        adminProfileVBox.setPrefWidth(300);
-
-        StackPane stackPane = new StackPane();
-        stackPane.getChildren().add(adminProfileVBox);
-
-        Scene adminProfileScene = new Scene(stackPane, 320, 250);
-        Stage adminProfileStage = new Stage();
-        adminProfileStage.setScene(adminProfileScene);
-
-        adminProfileStage.show();
-
-        Node sourceNode = (Node) event.getSource();
-        Window parentWindow = sourceNode.getScene().getWindow();
-
-        adminProfileStage.setX(parentWindow.getX() + parentWindow.getWidth() / 2 - adminProfileStage.getWidth() / 2);
-        adminProfileStage.setY(parentWindow.getY() - adminProfileStage.getHeight() - 10);
-
-        logoutButton.setOnAction(e -> {
-            if (confirmLogout(adminLoggedIn)) {
-                adminLoggedIn = null;
-                toUserView(event);
-                adminProfileStage.close();
-            }
-        });
-
-        addNewAdminButton.setOnAction(e -> {
-            // Action for adding a new admin
-        });
-
-        editAdminProfileButton.setOnAction(e -> {
-            // Action for editing the profile
-        });
-    }
-
-    private Button createButtonWithImage(String imagePath) {
-        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream(imagePath)));
-        ImageView imageView = new ImageView(image);
-        imageView.setFitHeight(40);
-        imageView.setFitWidth(40);
-        Button button = new Button();
-        button.setGraphic(imageView);
-        return button;
-    }
-
     private void handleCategorySelection(RadioMenuItem selectedItem) {
         if (selectedItem.isSelected()) {
             audio.setSelected(selectedItem != audio);
@@ -320,6 +247,25 @@ public class AdminViewController {
             rigs.setSelected(selectedItem != rigs);
         }
         filterGears();
+    }
+
+    private void addNewAdmin(ActionEvent event) {
+
+    }
+
+    private void editAdminProfile(ActionEvent event) {
+
+    }
+
+    private void logoutAdmin(ActionEvent event) {
+        if (confirmLogout(adminLoggedIn)) {
+            adminLoggedIn = null;
+
+            Stage adminStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            adminStage.close();
+
+            toUserView(event);
+        }
     }
 
     private boolean confirmLogout(Admin adminLoggedIn) {
