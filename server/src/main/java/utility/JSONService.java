@@ -102,7 +102,7 @@ public class JSONService {
             System.err.println("Error writing user data: " + e.getMessage());
         }
     }
-    public void updateUserInFile(User updatedUser) {
+    public void updateUserInFile(User updatedUser) throws IOException {
         Gson gson = new Gson();
         List<User> users = getUsersFromFile();
 
@@ -115,8 +115,14 @@ public class JSONService {
 
         try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
             gson.toJson(users, writer);
-        } catch (IOException e) {
-            System.err.println("Error updating user data: " + e.getMessage());
+        }
+    }
+    public void deleteUserFromFile(int userId) throws IOException {
+        List<User> users = getUsersFromFile();
+        users.removeIf(user -> user.getUserID() == userId);
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
+            new Gson().toJson(users, writer);
         }
     }
 

@@ -3,8 +3,14 @@ package com.team04.midproject.client.user.controller;
 import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 import model.User;
+
+import java.io.IOException;
 
 
 public class UserProfileController {
@@ -17,9 +23,9 @@ public class UserProfileController {
     @FXML private TextField phoneNumber;
     @FXML private Button editProfileButton;
     @FXML private Button saveChangesButton;
-
+    @FXML private Button LogOutButton;
+    @FXML private Button delAccButton;
     private User currentUser;
-    private UserModel userModel;
 
 
     public void initialize() {
@@ -68,6 +74,60 @@ public class UserProfileController {
                 makeFieldsEditable(false);
                 saveChangesButton.setOpacity(0);
                 editProfileButton.setDisable(false);
+            }
+        });
+    }
+    @FXML
+    private void handleLogout() {
+        // Clear login credentials
+        LoginController.setAuthenticatedUser(null);
+        LoginController.setUserId(0);
+        LoginController.setFirstName(null);
+        LoginController.setLastName(null);
+        LoginController.setHomeAddress(null);
+        LoginController.setPhoneNumber(0);
+        LoginController.setLoggedIn(false);
+
+        // Close the profile window
+        Stage stage = (Stage) LogOutButton.getScene().getWindow();
+        stage.close();
+
+        // Show login screen
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
+            Parent root = loader.load();
+            Stage loginStage = new Stage();
+            loginStage.setScene(new Scene(root));
+            loginStage.show();
+        } catch (IOException e) {
+            showAlert("Error", "Failed to load login screen");
+        }
+    }
+
+    @FXML
+    private void handleDeleteAccount() {
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Delete Account");
+        confirmation.setHeaderText("Are you sure you want to delete your account?");
+        confirmation.setContentText("This action cannot be undone!");
+
+        confirmation.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                try {
+                    // Delete from server
+                    UserView.userService.deleteUser(currentUser.getUserID());
+
+                    // Clear local session
+                    handleLogout();
+
+                    // Close profile window
+                    Stage stage = (Stage) delAccButton.getScene().getWindow();
+                    stage.close();
+
+                    showAlert("Success", "Account deleted successfully");
+                } catch (Exception e) {
+                    showAlert("Error", "Failed to delete account: " + e.getMessage());
+                }
             }
         });
     }

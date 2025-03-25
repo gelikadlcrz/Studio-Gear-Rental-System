@@ -201,4 +201,7 @@ public class LoginController {
     public static void setAuthenticatedUser(User authenticatedUser){
         LoginController.authenticatedUser = authenticatedUser;
     }
+    public static void setLoggedIn(boolean loggedIn) {
+        isLoggedIn = loggedIn;
+    }
 }

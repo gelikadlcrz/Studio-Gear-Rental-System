@@ -9,13 +9,14 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.EditUserProfileController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.UserProfileController">
    <children>
       <HBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0">
          <children>
-            <VBox alignment="CENTER" prefHeight="402.0" prefWidth="297.0" spacing="3.0" style="-fx-background-color: #242424;">
+            <VBox alignment="CENTER" prefHeight="402.0" prefWidth="297.0" spacing="10.0" style="-fx-background-color: #242424;">
                <children>
                   <ImageView fitHeight="134.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -38,18 +39,26 @@
                         <Insets left="40.0" right="40.0" />
                      </VBox.margin>
                   </VBox>
-                  <Button fx:id="editProfileButton" mnemonicParsing="false" onAction="#handleEditProfile" text="Edit Profile">
-                     <VBox.margin>
-                        <Insets top="40.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="saveChangesButton" mnemonicParsing="false" onAction="#handleSaveChanges" opacity="0.0" text="Save Changes" />
+                  <VBox alignment="BOTTOM_CENTER" prefHeight="92.0" prefWidth="284.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="LogOutButton" mnemonicParsing="false" onAction="#handleLogout" text="Log Out">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="delAccButton" mnemonicParsing="false" onAction="#handleDeleteAccount" text="Delete Account">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </VBox>
                </children>
                <HBox.margin>
                   <Insets />
                </HBox.margin>
             </VBox>
-            <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="400.0" prefWidth="330.0">
+            <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="400.0" prefWidth="330.0" spacing="10.0">
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="237.0" prefWidth="317.0" spacing="10.0">
                      <children>
@@ -88,6 +97,15 @@
                         <Insets left="50.0" right="50.0" />
                      </padding>
                   </VBox>
+                  <HBox alignment="CENTER" prefHeight="41.0" prefWidth="317.0" spacing="60.0">
+                     <children>
+                        <Button fx:id="saveChangesButton" mnemonicParsing="false" onAction="#handleSaveChanges" opacity="0.0" text="Save Changes" />
+                        <Button fx:id="editProfileButton" mnemonicParsing="false" onAction="#handleEditProfile" text="Edit Profile" />
+                     </children>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </HBox>
                </children>
             </VBox>
          </children>
