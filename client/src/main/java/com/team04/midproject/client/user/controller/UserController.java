@@ -184,7 +184,6 @@ public class UserController {
         searchController.updateSearchResults(searchQuery);
     }
 
-    //TODO: fix user info view showing up after log in
     public void showRentals() throws IOException {
         if (LoginController.isUserLoggedIn()) {
             // User is already logged in - show rentals directly
@@ -211,17 +210,27 @@ public class UserController {
 
         }
     }
-    //TODO: fix user info view showing up after log in
-    public void showEditUserProfile() throws IOException{
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EditUserProfile.fxml"));
-        Parent editUserProfile = loader.load();
+    public void showEditUserProfile() throws IOException {
+        if (LoginController.isUserLoggedIn()) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EditUserProfile.fxml"));
+            Parent editUserProfile = loader.load();
+            Stage userProfileStage = new Stage();
+            userProfileStage.setScene(new Scene(editUserProfile));
+            userProfileStage.setTitle("User Profile");
+            userProfileStage.show();
+        } else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SignUpView.fxml"));
+            Parent signUpView = loader.load();
 
-        EditUserProfileController editUserProfileController = loader.getController();
+            SignUpController signUpController = loader.getController();
+            signUpController.setTarget("editProfile");
+            signUpController.setUserController(this);
 
-        Stage userProfileStage = new Stage();
-        userProfileStage.setScene(new Scene(editUserProfile));
-        userProfileStage.setTitle("User Profile");
-        userProfileStage.show();
+            Stage signUpStage = new Stage();
+            signUpStage.setScene(new Scene(signUpView));
+            signUpStage.setTitle("Sign Up");
+            signUpStage.show();
+        }
     }
 
     private void disableScrollBars() {

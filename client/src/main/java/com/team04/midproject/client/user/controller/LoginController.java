@@ -59,14 +59,18 @@ public class LoginController {
 
     public void userLogin(ActionEvent event) throws Exception {
         if (isLoggedIn) {
-            showUserInformationView(event);
+            if ("userInfo".equals(postLoginTarget)) {
+                showUserInformationView(event);
+            } else if ("rentals".equals(postLoginTarget)) {
+                navigateToRentals(event);
+            } else if ("editProfile".equals(postLoginTarget)) {
+                navigateToEditProfile(event);
+            }
         } else {
             checkLogin(event);
         }
     }
-    /**
-     * Handles login by verifying credentials with the AuthServer.
-     */
+
     public void checkLogin(ActionEvent event) throws Exception {
         String userEmail = email.getText().trim();
         String userPassword = password.getText().trim();
@@ -91,21 +95,25 @@ public class LoginController {
             phoneNumber = authenticatedUser.getPhoneNumber();
             isLoggedIn = true;
 
-            showUserInformationView(event);
-
-//            userModel.setUser(authenticatedUser); // Set user in the model
             if ("userInfo".equals(postLoginTarget)) {
                 showUserInformationView(event);
             } else if ("rentals".equals(postLoginTarget)) {
                 navigateToRentals(event);
+            } else if ("editProfile".equals(postLoginTarget)) {
+                navigateToEditProfile(event);
             }
 
-//            userModel.setUser(authenticatedUser);
         } catch (RemoteException e) {
             updateLoginStatus("Login Failed: Incorrect Credentials");
         } catch (NotBoundException e) {
             updateLoginStatus("Service not found.");
         }
+    }
+    private void navigateToEditProfile(ActionEvent event) throws IOException {
+        Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        loginStage.close();
+
+        userController.showEditUserProfile();
     }
 
     public static User getAuthenticatedUser() {
