@@ -1,8 +1,6 @@
 package com.team04.midproject.client.user.controller;
 
-import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,16 +13,13 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.Gear;
 import model.User;
-import service.UserService;
 
 
 import java.io.IOException;
-import java.rmi.Naming;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 
 import static com.team04.midproject.client.user.view.UserView.userModel;
-import static com.team04.midproject.client.user.view.UserView.userService;
 
 public class LoginController {
     @FXML
@@ -44,6 +39,7 @@ public class LoginController {
 
     private UserController userController;
     private String postLoginTarget;
+    private static User authenticatedUser;
 
 
     public LoginController() {
@@ -86,7 +82,7 @@ public class LoginController {
             return;
         }
         try {
-            User authenticatedUser = UserView.userService.userLogin(userModel, userEmail, userPassword);
+            authenticatedUser = UserView.userService.userLogin(userModel, userEmail, userPassword);
             // Update user details
             userId = authenticatedUser.getUserID();
             firstName = authenticatedUser.getFirstName();
@@ -97,19 +93,23 @@ public class LoginController {
 
             showUserInformationView(event);
 
-            userModel.setUser(authenticatedUser); // Set user in the model
+//            userModel.setUser(authenticatedUser); // Set user in the model
             if ("userInfo".equals(postLoginTarget)) {
                 showUserInformationView(event);
             } else if ("rentals".equals(postLoginTarget)) {
                 navigateToRentals(event);
             }
 
-            userModel.setUser(authenticatedUser);
+//            userModel.setUser(authenticatedUser);
         } catch (RemoteException e) {
             updateLoginStatus("Login Failed: Incorrect Credentials");
         } catch (NotBoundException e) {
             updateLoginStatus("Service not found.");
         }
+    }
+
+    public static User getAuthenticatedUser() {
+        return authenticatedUser;
     }
 
     public void updateLoginStatus(String message) {

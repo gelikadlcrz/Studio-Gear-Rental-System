@@ -66,7 +66,7 @@
                      <Insets left="50.0" />
                   </FlowPane.margin>
                </Button>
-               <ImageView fx:id="userProfile" fitHeight="36.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="userProfile" fitHeight="36.0" fitWidth="38.0" onMouseClicked="#showEditUserProfile" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../images/user.png" />
                   </image>

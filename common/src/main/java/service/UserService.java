@@ -22,5 +22,6 @@ public interface UserService extends Remote {
     public User userLogin(DataListener listener, String email, String password) throws RemoteException;
     public void broadcastToAllUsers() throws RemoteException;
     public void signUp(User newUser) throws RemoteException;
+    public void updateUser(User updatedUser) throws RemoteException;
 
 }

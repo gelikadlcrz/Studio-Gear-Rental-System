@@ -102,6 +102,23 @@ public class JSONService {
             System.err.println("Error writing user data: " + e.getMessage());
         }
     }
+    public void updateUserInFile(User updatedUser) {
+        Gson gson = new Gson();
+        List<User> users = getUsersFromFile();
+
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getUserID() == updatedUser.getUserID()) {
+                users.set(i, updatedUser);
+                break;
+            }
+        }
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
+            gson.toJson(users, writer);
+        } catch (IOException e) {
+            System.err.println("Error updating user data: " + e.getMessage());
+        }
+    }
 
     public static Admin createAdminFromMap(Map<String, Object> adminMap) {
         try {

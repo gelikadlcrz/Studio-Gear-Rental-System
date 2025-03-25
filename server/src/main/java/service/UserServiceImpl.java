@@ -77,6 +77,26 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
         users.add(newUser);
         service.addUserToFile(newUser);
     }
+
+    @Override
+    public void updateUser(User updatedUser) throws RemoteException {
+        JSONService jsonService = new JSONService();
+        ArrayList<User> users = jsonService.getUsersFromFile();
+
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getUserID() == updatedUser.getUserID()) {
+                users.set(i, updatedUser);
+                break;
+            }
+        }
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
+            new Gson().toJson(users, writer);
+        } catch (IOException e) {
+            throw new RemoteException("Failed to update user data");
+        }
+    }
+
     //broadcasts changes to all users
     @Override
     public void broadcastToAllUsers() throws RemoteException {
