@@ -1,8 +1,10 @@
 module com.team04.midproject.client {
-    requires javafx.graphics;
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires javafx.swing;
+    requires javafx.media;
+    requires javafx.graphics;
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
@@ -12,9 +14,11 @@ module com.team04.midproject.client {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
     requires java.rmi;
+    requires com.google.gson;
 
     requires com.team04.midproject.common;
 
+    // UI Components
     opens com.team04.midproject.client.user.view to javafx.fxml;
     exports com.team04.midproject.client.user.view;
 

@@ -1,5 +1,6 @@
 package service;
 
+import javafx.scene.control.Alert;
 import model.User;
 
 import java.rmi.Remote;
@@ -21,5 +22,4 @@ public interface DataListener extends Remote {
     void rentalDataUpdated() throws RemoteException;
 
     void gearListingDataUpdated() throws RemoteException;
-
 }

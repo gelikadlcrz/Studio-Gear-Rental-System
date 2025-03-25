@@ -67,28 +67,30 @@ public class ListingTileController {
         gears = userModel.getGearListings();
 
         for (Gear gear : gears) {
-            FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
-            VBox listingTile = fxmlLoader.load();
-            ListingTileController controller = fxmlLoader.getController();
+            if (gear.isActive()) {
+                FXMLLoader fxmlLoader = new FXMLLoader();
+                fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
+                VBox listingTile = fxmlLoader.load();
+                ListingTileController controller = fxmlLoader.getController();
 
-            controller.gearNameLabel.setText(gear.getGearName());
-            controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " /day");
+                controller.gearNameLabel.setText(gear.getGearName());
+                controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " /day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
-            controller.gearImage.setImage(image);
+                Image image = gear.decodeBase64Image(gear.getImageString());
+                controller.gearImage.setImage(image);
 
-            controller.currentGear = gear;
+                controller.currentGear = gear;
 
-            controller.detailedViewButton.setOnAction(event -> {
-                try {
-                    controller.showGearDetails(event);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            });
+                controller.detailedViewButton.setOnAction(event -> {
+                    try {
+                        controller.showGearDetails(event);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
 
-            landingTilePane.getChildren().add(listingTile);
+                landingTilePane.getChildren().add(listingTile);
+            }
         }
 
         isDataLoaded = true;
@@ -100,35 +102,40 @@ public class ListingTileController {
         if (isDataLoaded) {
             return;
         }
+
         UserModel userModel = new UserModel();
         gears = userModel.getGearListings();
+
         List<Gear> searchGears = gears.stream()
                 .filter(gear -> gear.getGearName().toLowerCase().contains(searchQuery))
                 .toList();
+
         for (Gear gear : searchGears) {
-            FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
-            VBox listingTile = fxmlLoader.load();
-            ListingTileController controller = fxmlLoader.getController();
+            if (gear.isActive()) {
+                FXMLLoader fxmlLoader = new FXMLLoader();
+                fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
+                VBox listingTile = fxmlLoader.load();
+                ListingTileController controller = fxmlLoader.getController();
 
-            controller.gearNameLabel.setText(gear.getGearName());
-            controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
+                controller.gearNameLabel.setText(gear.getGearName());
+                controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
-            controller.gearImage.setImage(image);
+                Image image = gear.decodeBase64Image(gear.getImageString());
+                controller.gearImage.setImage(image);
 
-            controller.currentGear = gear;
-            controller.detailedViewButton.setOnAction(event -> {
-                try {
-                    controller.showGearDetails(event);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            });
+                controller.currentGear = gear;
+                controller.detailedViewButton.setOnAction(event -> {
+                    try {
+                        controller.showGearDetails(event);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
 
-            controller.detailedViewButton.setOnAction(event -> controller.showGearDetails(event));
-            listingTile.setUserData(controller);
-            searchTilePane.getChildren().add(listingTile);
+                controller.detailedViewButton.setOnAction(event -> controller.showGearDetails(event));
+                listingTile.setUserData(controller);
+                searchTilePane.getChildren().add(listingTile);
+            }
         }
         isDataLoaded = true;
     }
@@ -150,29 +157,31 @@ public class ListingTileController {
                 .filter(gear -> gear.getType().equalsIgnoreCase(searchQuery))
                 .toList();
         for (Gear gear : searchGears) {
-            FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
-            VBox listingTile = fxmlLoader.load();
-            ListingTileController controller = fxmlLoader.getController();
+            if (gear.isActive()) {
+                FXMLLoader fxmlLoader = new FXMLLoader();
+                fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
+                VBox listingTile = fxmlLoader.load();
+                ListingTileController controller = fxmlLoader.getController();
 
-            controller.gearNameLabel.setText(gear.getGearName());
-            controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
+                controller.gearNameLabel.setText(gear.getGearName());
+                controller.gearPriceLabel.setText("PHP " + gear.getRentalRate() + " per day");
 
-            Image image = gear.decodeBase64Image(gear.getImage());
-            controller.gearImage.setImage(image);
+                Image image = gear.decodeBase64Image(gear.getImageString());
+                controller.gearImage.setImage(image);
 
-            controller.currentGear = gear;
-            controller.detailedViewButton.setOnAction(event -> controller.showGearDetails(event));
-            listingTile.setUserData(controller);
-            controller.detailedViewButton.setOnAction(event -> {
-                try {
-                    controller.showGearDetails(event);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            });
+                controller.currentGear = gear;
+                controller.detailedViewButton.setOnAction(event -> controller.showGearDetails(event));
+                listingTile.setUserData(controller);
+                controller.detailedViewButton.setOnAction(event -> {
+                    try {
+                        controller.showGearDetails(event);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
 
-            searchTilePane.getChildren().add(listingTile);
+                searchTilePane.getChildren().add(listingTile);
+            }
         }
     }
 

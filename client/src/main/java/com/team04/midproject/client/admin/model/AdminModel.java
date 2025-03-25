@@ -1,11 +1,13 @@
 package com.team04.midproject.client.admin.model;
 
+import model.Admin;
 import model.Gear;
 import model.Rental;
 import model.User;
 import service.AdminService;
 import service.DataListener;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -13,11 +15,13 @@ import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
+import java.util.List;
 
 // TODO Populate TableView (currently uncommented) with data using adminService (refer to data flow from user-side)
 public class AdminModel extends UnicastRemoteObject implements DataListener, Serializable {
 
     AdminService adminService;
+    Admin admin;
 
     public AdminModel(AdminService adminService) throws RemoteException {
         super();
@@ -26,6 +30,19 @@ public class AdminModel extends UnicastRemoteObject implements DataListener, Ser
 
     public AdminModel() throws RemoteException {
 
+    }
+
+    public void setAdmin(Admin admin) {
+        this.admin = admin;
+    }
+
+    public Admin getAdmin() {
+        return admin;
+    }
+
+
+    public Admin login(String email, String password) throws RemoteException {
+        return adminService.login(email, password);
     }
 
     @Override
