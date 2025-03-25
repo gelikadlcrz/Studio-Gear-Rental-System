@@ -216,6 +216,28 @@ public class UserController {
 
         }
     }
+    public void showEditUserProfile() throws IOException {
+        if (LoginController.isUserLoggedIn()) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserProfileView.fxml"));
+            Parent editUserProfile = loader.load();
+            Stage userProfileStage = new Stage();
+            userProfileStage.setScene(new Scene(editUserProfile));
+            userProfileStage.setTitle("User Profile");
+            userProfileStage.show();
+        } else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/SignUpView.fxml"));
+            Parent signUpView = loader.load();
+
+            SignUpController signUpController = loader.getController();
+            signUpController.setTarget("editProfile");
+            signUpController.setUserController(this);
+
+            Stage signUpStage = new Stage();
+            signUpStage.setScene(new Scene(signUpView));
+            signUpStage.setTitle("Sign Up");
+            signUpStage.show();
+        }
+    }
 
     private void disableScrollBars() {
         scrollPaneLanding.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);

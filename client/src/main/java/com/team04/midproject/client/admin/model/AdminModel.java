@@ -45,6 +45,7 @@ public class AdminModel extends UnicastRemoteObject implements DataListener, Ser
         return adminService.login(email, password);
     }
 
+
     @Override
     public User getClient() throws RemoteException {
         return null;
@@ -73,7 +74,7 @@ public class AdminModel extends UnicastRemoteObject implements DataListener, Ser
 
             AdminModel adminModel = new AdminModel();
 
-            ArrayList<Rental> rentals = adminService.fetchRentals(adminModel);
+            ArrayList<Rental> rentals = adminService.fetchRentals();
             ArrayList<Gear> gearListings = adminService.fetchGearListings(adminModel);
 
             for (Gear gear : gearListings) {

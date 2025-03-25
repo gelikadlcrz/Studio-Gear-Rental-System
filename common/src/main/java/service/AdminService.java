@@ -29,7 +29,7 @@ public interface AdminService extends Remote {
      * @return ArrayList of rentals made by the user
      * @throws RemoteException
      */
-    ArrayList<Rental> fetchRentals(DataListener listener) throws RemoteException;
+    ArrayList<Rental> fetchRentals() throws RemoteException;
 
     /**
      * Method used for uploading a new gear listing
@@ -77,11 +77,10 @@ public interface AdminService extends Remote {
     /**
      * Method used for managing rentals made by the user
      *
-     * @param listener
-     * @param selectedRental rental object to be updated
+     * @param rentalId rental object to be updated
      * @throws RemoteException
      */
-    void manageRentalStatus(DataListener listener, Rental selectedRental) throws RemoteException;
+    void manageRentalStatus(int rentalId, String newStatus) throws RemoteException;
 
     /**
      * Prompt the user to login credentials to access admin dashboard

@@ -417,9 +417,19 @@ public class AdminViewController {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
-    @FXML void toRentalRecords(ActionEvent event) {
+    @FXML
+    void toRentalRecords(ActionEvent event) {
         try {
-            Parent rentals = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/admin/fxml/AdminManageRentals.fxml")));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminManageRentals.fxml"));
+            Parent rentals = loader.load();
+
+            // Get the controller from the loader
+            AdminRentalController rentalController = loader.getController();
+
+            // Pass necessary data
+            rentalController.initialize(adminService);
+
+            // Set up the scene
             Scene scene = new Scene(rentals);
             Stage stage = new Stage();
             stage.setScene(scene);
@@ -428,15 +438,17 @@ public class AdminViewController {
             stage.centerOnScreen();
             stage.show();
 
-            // Close the current login window
+            // Close the current window
             Stage adminStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             adminStage.close();
-        } catch (IOException ioe) {
+
+        } catch (Exception e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText(null);
             alert.setContentText("Cannot display Manage Rentals Screen. Please try again later.");
             alert.showAndWait();
+            e.printStackTrace();
         }
     }
 

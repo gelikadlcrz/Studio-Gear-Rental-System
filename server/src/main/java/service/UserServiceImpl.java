@@ -77,6 +77,25 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
         users.add(newUser);
         service.addUserToFile(newUser);
     }
+
+    @Override
+    public void updateUser(User updatedUser) throws RemoteException {
+        try {
+            service.updateUserInFile(updatedUser);
+        } catch (IOException e) {
+            throw new RemoteException("Failed to update user data", e);
+        }
+    }
+
+    @Override
+    public void deleteUser(int userId) throws RemoteException {
+        try {
+            service.deleteUserFromFile(userId);
+        } catch (IOException e) {
+            throw new RemoteException("Failed to delete user data", e);
+        }
+    }
+
     //broadcasts changes to all users
     @Override
     public void broadcastToAllUsers() throws RemoteException {

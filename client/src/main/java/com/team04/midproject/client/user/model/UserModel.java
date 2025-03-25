@@ -76,6 +76,9 @@ public class UserModel extends UnicastRemoteObject implements DataListener, Seri
     public void setUser(User user) {
         this.user = user;
     }
+    public User getUser() {
+        return user;
+    }
 
 
 //testing

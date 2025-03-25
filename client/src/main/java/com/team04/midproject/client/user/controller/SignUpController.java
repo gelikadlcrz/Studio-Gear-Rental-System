@@ -70,7 +70,8 @@ public class SignUpController {
             Parent root = loader.load();
 
             LoginController loginController = loader.getController();
-            loginController.setSelectedGear(selectedGear);
+            loginController.setPostLoginTarget(postLoginTarget);
+            loginController.setUserController(userController);
 
             Stage loginStage = new Stage();
             loginStage.setScene(new Scene(root));

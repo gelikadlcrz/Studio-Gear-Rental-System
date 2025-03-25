@@ -1,8 +1,6 @@
 package com.team04.midproject.client.user.controller;
 
-import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,16 +13,13 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.Gear;
 import model.User;
-import service.UserService;
 
 
 import java.io.IOException;
-import java.rmi.Naming;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 
 import static com.team04.midproject.client.user.view.UserView.userModel;
-import static com.team04.midproject.client.user.view.UserView.userService;
 
 public class LoginController {
     @FXML
@@ -44,6 +39,7 @@ public class LoginController {
 
     private UserController userController;
     private String postLoginTarget;
+    private static User authenticatedUser;
 
 
     public LoginController() {
@@ -63,14 +59,18 @@ public class LoginController {
 
     public void userLogin(ActionEvent event) throws Exception {
         if (isLoggedIn) {
-            showUserInformationView(event);
+            if ("userInfo".equals(postLoginTarget)) {
+                showUserInformationView(event);
+            } else if ("rentals".equals(postLoginTarget)) {
+                navigateToRentals(event);
+            } else if ("editProfile".equals(postLoginTarget)) {
+                navigateToEditProfile(event);
+            }
         } else {
             checkLogin(event);
         }
     }
-    /**
-     * Handles login by verifying credentials with the AuthServer.
-     */
+
     public void checkLogin(ActionEvent event) throws Exception {
         String userEmail = email.getText().trim();
         String userPassword = password.getText().trim();
@@ -86,7 +86,7 @@ public class LoginController {
             return;
         }
         try {
-            User authenticatedUser = UserView.userService.userLogin(userModel, userEmail, userPassword);
+            authenticatedUser = UserView.userService.userLogin(userModel, userEmail, userPassword);
             // Update user details
             userId = authenticatedUser.getUserID();
             firstName = authenticatedUser.getFirstName();
@@ -95,21 +95,29 @@ public class LoginController {
             phoneNumber = authenticatedUser.getPhoneNumber();
             isLoggedIn = true;
 
-            showUserInformationView(event);
-
-            userModel.setUser(authenticatedUser); // Set user in the model
             if ("userInfo".equals(postLoginTarget)) {
                 showUserInformationView(event);
             } else if ("rentals".equals(postLoginTarget)) {
                 navigateToRentals(event);
+            } else if ("editProfile".equals(postLoginTarget)) {
+                navigateToEditProfile(event);
             }
 
-            userModel.setUser(authenticatedUser);
         } catch (RemoteException e) {
             updateLoginStatus("Login Failed: Incorrect Credentials");
         } catch (NotBoundException e) {
             updateLoginStatus("Service not found.");
         }
+    }
+    private void navigateToEditProfile(ActionEvent event) throws IOException {
+        Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        loginStage.close();
+
+        userController.showEditUserProfile();
+    }
+
+    public static User getAuthenticatedUser() {
+        return authenticatedUser;
     }
 
     public void updateLoginStatus(String message) {
@@ -169,5 +177,31 @@ public class LoginController {
 
     public static boolean isUserLoggedIn() {
         return isLoggedIn;
+    }
+
+    public static void setUserId(int userId) {
+        LoginController.userId = userId;
+    }
+
+    public static void setFirstName(String firstName) {
+        LoginController.firstName = firstName;
+    }
+
+    public static void setLastName(String lastName) {
+        LoginController.lastName = lastName;
+    }
+
+    public static void setHomeAddress(String homeAddress) {
+        LoginController.homeAddress = homeAddress;
+    }
+
+    public static void setPhoneNumber(int phoneNumber) {
+        LoginController.phoneNumber = phoneNumber;
+    }
+    public static void setAuthenticatedUser(User authenticatedUser){
+        LoginController.authenticatedUser = authenticatedUser;
+    }
+    public static void setLoggedIn(boolean loggedIn) {
+        isLoggedIn = loggedIn;
     }
 }
