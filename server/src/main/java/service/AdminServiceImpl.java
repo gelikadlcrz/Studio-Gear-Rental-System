@@ -30,7 +30,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     }
 
     @Override
-    public ArrayList<Rental> fetchRentals(DataListener listener) throws RemoteException {
+    public ArrayList<Rental> fetchRentals() throws RemoteException {
         return service.getRentalsFromFile();
     }
 
@@ -136,8 +136,8 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     }
 
     @Override
-    public void manageRentalStatus(DataListener listener, Rental selectedRental) throws RemoteException {
-
+    public void manageRentalStatus(int rentalID, String new_stat) throws RemoteException {
+        service.changeRentalStatus(rentalID, new_stat);
     }
 
     @Override

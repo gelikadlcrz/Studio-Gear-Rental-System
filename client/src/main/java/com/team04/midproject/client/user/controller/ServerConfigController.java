@@ -34,7 +34,7 @@ public class ServerConfigController extends Application {
     @FXML
     void enterServerIp(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/user/fxml/EnterServerAddress.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EnterServerAddress.fxml"));
             AnchorPane enterIpPane = loader.load();
             parentContainer.getChildren().setAll(enterIpPane);
         } catch (IOException e) {

@@ -11,7 +11,7 @@ import java.rmi.registry.Registry;
 
 public class AdminServiceClient {
 
-    private AdminService adminService;
+    public static AdminService adminService;
 
     public AdminServiceClient() throws RemoteException, NotBoundException {
         Registry registry = LocateRegistry.getRegistry("localhost", 1234);
