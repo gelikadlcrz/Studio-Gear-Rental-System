@@ -15,6 +15,7 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public class AdminServiceImpl extends UnicastRemoteObject implements AdminService {
     JSONService service = new JSONService();
@@ -35,7 +36,20 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
     @Override
     public void addGearListing(DataListener listener, Gear gearToAdd) throws RemoteException {
+        try {
+            ArrayList<Gear> gearList = service.getGearListingsFromFile();
 
+            String newId = UUID.randomUUID().toString();
+
+            gearToAdd.setGearID(newId);
+            gearList.add(gearToAdd);
+
+            service.addGearListingToFile(gearList);
+            broadcastToAllUsers(); // Notify all clients about the update
+
+        } catch (Exception e) {
+            throw new RemoteException("Failed to add gear listing: " + e.getMessage(), e);
+        }
     }
 
     @Override

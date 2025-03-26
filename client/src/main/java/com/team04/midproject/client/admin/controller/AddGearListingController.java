@@ -19,17 +19,23 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.Admin;
+import model.Gear;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import com.team04.midproject.client.admin.view.AdminView;
 import com.team04.midproject.client.admin.model.AdminModel;
 import service.AdminService;
+import service.DataListener;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.*;
+import java.rmi.RemoteException;
 import java.util.*;
+
+import static com.team04.midproject.client.admin.controller.AdminViewController.adminModel;
 
 public class AddGearListingController {
 
@@ -45,18 +51,17 @@ public class AddGearListingController {
     @FXML private ImageView idLogo;
     private static String imageBase64;
     private final Gson gson = new GsonBuilder().create();
-    private AdminService adminService;
+    private AdminService adminService = AdminViewController.adminService;
+    private DataListener DataListener;
 
-    public void setAdminService(AdminService adminService) {
-        this.adminService = adminService;
-    }
+
     @FXML
     public void initialize() {
         try {
             // Initialize logo image
             if (idLogo != null) {
                 Image logoImage = new Image(Objects.requireNonNull(
-                        getClass().getResourceAsStream("/user/images/gearRentalTextImg.png")));
+                        getClass().getResource("/com/team04/midproject/client/admin/images/gearRentalTextImg.png")).toExternalForm());
                 idLogo.setImage(logoImage);
             }
 
@@ -94,46 +99,48 @@ public class AddGearListingController {
 
     public void addGearListing(ActionEvent actionEvent) {
         try {
-            // Validate inputs
+            // Validate required fields
             if (inputGearName.getText().isEmpty() ||
                     gearTypeChoiceBox.getValue() == null ||
-                    inputRatePerDay.getText().isEmpty()) {
-                showAlert("Error", "Please fill all required fields");
+                    inputRatePerDay.getText().isEmpty() ||
+                    inputGearDescription.getText().isEmpty()) {
+
+                showAlert("Missing Fields", "Please fill all required fields");
                 return;
             }
 
-            // Create JSON data using Map
-            Map<String, Object> gearData = new HashMap<>();
-            gearData.put("name", inputGearName.getText());
-            gearData.put("type", gearTypeChoiceBox.getValue());
-            gearData.put("rate", Double.parseDouble(inputRatePerDay.getText()));
-            gearData.put("description", inputGearDescription.getText());
-            gearData.put("available", markAsAvailable.isSelected());
-            gearData.put("image", imageBase64 != null ? imageBase64 : "");
-            gearData.put("isActive", markAsActive.isSelected());
+            // Validate rate format
+            double rate;
+            try {
+                rate = Double.parseDouble(inputRatePerDay.getText());
+            } catch (NumberFormatException e) {
+                showAlert("Invalid Rate", "Please enter a valid rental rate");
+                return;
+            }
 
-            // Convert to JSON string using Gson
-            String gearJson = gson.toJson(gearData);
+            // Create new Gear object
+            Gear newGear = new Gear();
+            newGear.setGearName(inputGearName.getText());
+            newGear.setType(gearTypeChoiceBox.getValue());
+            newGear.setRentalRate(rate);
+            newGear.setDescription(inputGearDescription.getText());
+//            newGear.setAvailable(markAsAvailable.isSelected());
+//            newGear.setActive(markAsActive.isSelected());
+            newGear.setImageString(imageBase64);
 
-            // Call the service
-            String serverResponse = AdminModel.addGearToServer(gearJson);
+            // Call service
+           adminService.addGearListing(adminModel, newGear);
 
-            // Handle response
-            Platform.runLater(() -> {
-                Alert alert = new Alert(serverResponse.startsWith("Success") ?
-                        Alert.AlertType.INFORMATION : Alert.AlertType.ERROR);
-                alert.setTitle("Add Gear");
-                alert.setContentText(serverResponse);
-                alert.showAndWait();
+            // Clear form and show success
+            clearForm();
+            showAlert("Success", "Gear listing added successfully!");
 
-                if (serverResponse.startsWith("Success")) {
-                    clearForm();
-                }
-            });
+            // Return to admin view
+            toAdminView(actionEvent);
 
-        } catch (NumberFormatException e) {
-            showAlert("Error", "Please enter a valid rate");
-        } catch (Exception e) {
+        } catch (RemoteException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
             showAlert("Error", "Failed to add gear: " + e.getMessage());
         }
     }
@@ -148,83 +155,7 @@ public class AddGearListingController {
         imageContainer.getChildren().clear();
         imageBase64 = null;
     }
-    private Document createGearDocument() throws ParserConfigurationException {
-        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
-        DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
-        Document document = documentBuilder.newDocument();
 
-        try {
-            String gearUUID = UUID.randomUUID().toString();
-            String gearName = inputGearName.getText();
-            String rateText = inputRatePerDay.getText();
-            boolean gearAvailability = markAsAvailable.isSelected();
-            String gearDescription = inputGearDescription.getText();
-            String gearType = gearTypeChoiceBox.getSelectionModel().getSelectedItem();
-            boolean isGearActive = markAsActive.isSelected();
-
-            if (gearName.isEmpty() || rateText.isEmpty() || gearDescription.isEmpty() || gearType == null) {
-                showAlert("Error", "Please fill in all required fields.");
-                return null;
-            }
-
-            double gearRate;
-            try {
-                gearRate = Double.parseDouble(rateText);
-                if (gearRate <= 0) {
-                    showAlert("Error", "Rate per day must be a positive number.");
-                    return null;
-                }
-            } catch (NumberFormatException e) {
-                showAlert("Error", "Please enter a valid numeric rate.");
-                return null;
-            }
-
-            Element root = document.createElement("equipment");
-            document.appendChild(root);
-
-            Element gear = document.createElement("gear");
-            root.appendChild(gear);
-            gear.setAttribute("type", gearType);
-
-            Element id = document.createElement("id");
-            id.appendChild(document.createTextNode(gearUUID));
-
-            Element name = document.createElement("name");
-            name.appendChild(document.createTextNode(gearName));
-
-            Element rate = document.createElement("rate");
-            rate.appendChild(document.createTextNode(String.valueOf(gearRate)));
-
-            Element description = document.createElement("description");
-            description.appendChild(document.createTextNode(gearDescription));
-
-            Element available = document.createElement("available");
-            available.appendChild(document.createTextNode(String.valueOf(gearAvailability)));
-
-            Element image = document.createElement("image");
-            if (imageBase64 != null && !imageBase64.isEmpty()) {
-                image.appendChild(document.createTextNode(imageBase64));
-            } else {
-                image.appendChild(document.createTextNode("null"));
-            }
-
-            Element isActive = document.createElement("isactive");
-            isActive.appendChild(document.createTextNode(String.valueOf(isGearActive)));
-
-            gear.appendChild(id);
-            gear.appendChild(name);
-            gear.appendChild(rate);
-            gear.appendChild(description);
-            gear.appendChild(available);
-            gear.appendChild(image);
-            gear.appendChild(isActive);
-
-            return document;
-        } catch (Exception e) {
-            showAlert("Error", "An unexpected error occurred. Please try again.");
-            return null;
-        }
-    }
     private void toAdminView(ActionEvent event) {
         try {
             // Load the AdminView FXML

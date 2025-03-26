@@ -166,6 +166,16 @@ public class JSONService {
             return null;
         }
     }
+    public void addGearListingToFile(List<Gear> gearList) throws IOException {
+        Gson gson = new GsonBuilder()
+                .excludeFieldsWithoutExposeAnnotation()
+                .setPrettyPrinting()
+                .create();
+
+        try (FileWriter writer = new FileWriter("server/src/main/resources/gear-listings.json")) {
+            gson.toJson(gearList, writer);
+        }
+    }
 
     // for debugging
     public static void main(String[] args) {

@@ -1,6 +1,7 @@
 package com.team04.midproject.client.admin.controller;
 
 import com.team04.midproject.client.admin.model.AdminModel;
+import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
@@ -61,7 +62,9 @@ public class AdminViewController {
     @FXML private TableColumn<Gear, String> statusColumn;
     @FXML private TableColumn<Gear, SwitchButton> activeColumn;
 
-    private AdminService adminService;
+    public static AdminService adminService;
+    public static AdminModel adminModel;
+
     private Admin adminLoggedIn;
     ArrayList<Gear> gearListings;
 
