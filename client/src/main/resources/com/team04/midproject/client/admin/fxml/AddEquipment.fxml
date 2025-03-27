@@ -106,13 +106,11 @@
                <HBox.margin>
                   <Insets left="30.0" top="35.0"/>
                </HBox.margin>
-               <!-- UNCOMMENT LATER-->
-<!--               <Button onAction="#openFileChooser" prefHeight="160.0"
-                       prefWidth="323.0">
+               <Button onAction="#openFileChooser" prefHeight="179.0" prefWidth="335.0" text="Import Image">
                   <graphic>
-                     <ImageView fitHeight="150.0" fitWidth="306.0" preserveRatio="true"/>
+                     <ImageView fitHeight="137.0" fitWidth="307.0" preserveRatio="true" />
                   </graphic>
-               </Button>-->
+               </Button>
                <Label text="Add Image">
                </Label>
             </StackPane>
@@ -165,6 +163,12 @@
                      <Insets left="10.0" right="10.0"/>
                   </HBox.margin>
                </Button>-->
+               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity"
+                       minHeight="-Infinity" minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0"
+                       prefWidth="110.0" text="Cancel"/>
+               <HBox.margin>
+                  <Insets left="10.0" right="10.0"/>
+               </HBox.margin>
                <Button fx:id="addEquipmentButton" maxHeight="-Infinity" maxWidth="-Infinity"
                        minHeight="-Infinity" minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0"
                        prefWidth="110.0" text="Add Equipment">

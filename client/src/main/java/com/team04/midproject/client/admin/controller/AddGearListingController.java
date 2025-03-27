@@ -72,7 +72,7 @@ public class AddGearListingController {
 
             // Initialize buttons
             if (cancelButton != null) {
-                cancelButton.setOnAction(this::toAdminView);
+                cancelButton.setOnAction(this::backToAdminPage);
             }
             if (addEquipmentButton != null) {
                 addEquipmentButton.setOnAction(this::addGearListing);
@@ -103,9 +103,10 @@ public class AddGearListingController {
             if (inputGearName.getText().isEmpty() ||
                     gearTypeChoiceBox.getValue() == null ||
                     inputRatePerDay.getText().isEmpty() ||
-                    inputGearDescription.getText().isEmpty()) {
+                    inputGearDescription.getText().isEmpty() ||
+                    (imageBase64 == null || imageBase64.isEmpty())) {  // Require image
 
-                showAlert("Missing Fields", "Please fill all required fields");
+                showAlert("Missing Fields", "Please fill all required fields, including an image.");
                 return;
             }
 
@@ -114,7 +115,7 @@ public class AddGearListingController {
             try {
                 rate = Double.parseDouble(inputRatePerDay.getText());
             } catch (NumberFormatException e) {
-                showAlert("Invalid Rate", "Please enter a valid rental rate");
+                showAlert("Invalid Rate", "Please enter a valid rental rate.");
                 return;
             }
 
@@ -124,19 +125,19 @@ public class AddGearListingController {
             newGear.setType(gearTypeChoiceBox.getValue());
             newGear.setRentalRate(rate);
             newGear.setDescription(inputGearDescription.getText());
-//            newGear.setAvailable(markAsAvailable.isSelected());
-//            newGear.setActive(markAsActive.isSelected());
+            newGear.setAvailable(markAsAvailable.isSelected());
+
+            // Ensure image is set
             newGear.setImageString(imageBase64);
 
             // Call service
-           adminService.addGearListing(adminModel, newGear);
+            adminService.addGearListing(adminModel, newGear);
 
-            // Clear form and show success
+            // Clear form
             clearForm();
-            showAlert("Success", "Gear listing added successfully!");
 
-            // Return to admin view
-            toAdminView(actionEvent);
+            // Automatically go back to admin page
+            backToAdminPage(actionEvent);
 
         } catch (RemoteException e) {
             System.out.println(e.getMessage());
@@ -144,6 +145,7 @@ public class AddGearListingController {
             showAlert("Error", "Failed to add gear: " + e.getMessage());
         }
     }
+
 
     private void clearForm() {
         inputGearName.clear();
@@ -155,27 +157,55 @@ public class AddGearListingController {
         imageContainer.getChildren().clear();
         imageBase64 = null;
     }
+    @FXML
+    void backToAdminPage(ActionEvent event) {
+        try {
+
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
+
+            AdminViewController controller = new AdminViewController();
+            controller.setAdminService(adminService);
+            fxmlLoader.setController(controller);
+
+            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
+
+            // Set up the stage
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.setResizable(false);
+            stage.centerOnScreen();
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     private void toAdminView(ActionEvent event) {
         try {
-            // Load the AdminView FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
-            Parent root = loader.load();
+            Parent root = loader.load(); // Load FXML first
 
-            // Get the current stage
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            // Set up the AdminViewController
             AdminViewController controller = loader.getController();
-            controller.setAdminService(adminService); // Make sure you have adminService available
+            if (controller == null) {
+                throw new NullPointerException("AdminViewController is NULL after loading FXML!");
+            }
 
-            // Create new scene and show
-            Scene scene = new Scene(root);
-            currentStage.setScene(scene);
+            controller.setAdminService(adminService);
+
+            // Switch scene
+            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            currentStage.setScene(new Scene(root));
             currentStage.show();
 
         } catch (IOException e) {
             showAlert("Error", "Unable to load the Admin View: " + e.getMessage());
+            e.printStackTrace();
+        } catch (NullPointerException e) {
+            showAlert("Error", "Controller is null! Check if fx:controller is set in AdminView.fxml.");
             e.printStackTrace();
         }
     }

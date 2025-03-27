@@ -51,11 +51,40 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
             throw new RemoteException("Failed to add gear listing: " + e.getMessage(), e);
         }
     }
+        @Override
+        public void editGearListing(DataListener listener, Gear gearToEdit) throws RemoteException {
+            try {
+                ArrayList<Gear> gearList = service.getGearListingsFromFile();
 
-    @Override
-    public void editGearListing(DataListener listener, String gearID) throws RemoteException {
+                if (gearToEdit == null || gearToEdit.getGearID() == null) {
+                    throw new RemoteException("Invalid gear data: Gear or GearID is null.");
+                }
 
-    }
+                boolean found = false;
+
+                // Iterate through the gear list to find and update the gear item
+                for (int i = 0; i < gearList.size(); i++) {
+                    if (gearList.get(i).getGearID().equals(gearToEdit.getGearID())) {
+                        // Update the existing gear entry with new values
+                        gearList.set(i, gearToEdit);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    throw new RemoteException("Gear with ID " + gearToEdit.getGearID() + " not found.");
+                }
+
+                // Save the updated list back to file
+                service.addGearListingToFile(gearList);
+                broadcastToAllUsers(); // Notify all clients about the update
+
+            } catch (Exception e) {
+                throw new RemoteException("Failed to edit gear listing: " + e.getMessage(), e);
+            }
+        }
+
 
     public void deleteGearListings(DataListener listener, Gear gearListing) throws RemoteException {
         File inputFile = new File("server/src/main/resources/gear-listings.json");

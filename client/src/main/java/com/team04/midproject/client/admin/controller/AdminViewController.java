@@ -22,6 +22,7 @@ import model.Admin;
 import model.Gear;
 import service.AdminService;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -260,6 +261,7 @@ public class AdminViewController {
 
     }
 
+
     private void logoutAdmin(ActionEvent event) {
         if (confirmLogout(adminLoggedIn)) {
             adminLoggedIn = null;
@@ -301,11 +303,22 @@ public class AdminViewController {
     }
 
     private void editGearListing(ActionEvent event) {
+        Gear selectedGear = gearsTable.getSelectionModel().getSelectedItem();
 
-        // SELECTED GEAR FUNCTIONALITY HERE
+        if (selectedGear == null) {
+            showErrorDialog("Empty Selection", "No item selected for editing.\n[Select a row]");
+            return;
+        }
 
         try {
-            Parent editGear = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/fxml/EditEquipment.fxml")));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/EditEquipment.fxml"));
+            Parent editGear = loader.load();
+
+            // Get the controller and pass the selected gear
+            EditGearListingController controller = loader.getController();
+            controller.setGearToEdit(selectedGear); // Pass the selected gear
+
+            // Open the new edit window
             Scene scene = new Scene(editGear);
             Stage stage = new Stage();
             stage.setScene(scene);
@@ -314,13 +327,17 @@ public class AdminViewController {
             stage.centerOnScreen();
             stage.show();
 
-            // Close the current login window
+            // Close the admin window
             Stage adminStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             adminStage.close();
+
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+            throw new RuntimeException("Failed to load EditEquipment.fxml", e);
         }
     }
+
+
 
     /**
      * Deletes the selected gears from the table and the server.

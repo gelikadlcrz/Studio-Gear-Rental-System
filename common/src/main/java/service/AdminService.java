@@ -42,10 +42,10 @@ public interface AdminService extends Remote {
      * Method used for editing a gear listing
      *
      * @param listener
-     * @param gearID   ID of gear object to be edited
+     * @param gearToEdit
      * @throws RemoteException
      */
-    void editGearListing(DataListener listener, String gearID) throws RemoteException;
+    void editGearListing(DataListener listener, Gear gearToEdit) throws RemoteException;
 
     /**
      * Method used for deleting one or many gear listings

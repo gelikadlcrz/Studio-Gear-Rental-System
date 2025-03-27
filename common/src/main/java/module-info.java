@@ -3,5 +3,6 @@ module com.team04.midproject.common {
     exports model;
     requires java.rmi;
     requires com.google.gson;
+    opens model to com.google.gson;
     requires javafx.controls;
 }

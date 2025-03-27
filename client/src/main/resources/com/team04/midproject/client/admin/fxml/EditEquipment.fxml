@@ -124,8 +124,11 @@
                <Insets left="20.0" />
             </HBox.margin>
               </CheckBox>
+
          <Region prefHeight="39.0" prefWidth="294.0" />
-             <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelChanges" prefHeight="30.0" prefWidth="63.0" text="Cancel" />
+          <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity"
+                  minHeight="-Infinity" minWidth="-Infinity" onAction="#backToAdminPage" prefHeight="30.0"
+                  prefWidth="110.0" text="Cancel"/>
          <Region prefHeight="39.0" prefWidth="13.0" />
              <Button fx:id="saveChangesButton" prefHeight="30.0" prefWidth="110.0" text="Edit Equipment" />
       </children>
