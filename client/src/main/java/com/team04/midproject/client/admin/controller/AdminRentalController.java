@@ -1,8 +1,5 @@
 package com.team04.midproject.client.admin.controller;
 
-import com.team04.midproject.client.admin.AdminServiceClient;
-import com.team04.midproject.client.admin.model.AdminModel;
-import com.team04.midproject.client.admin.view.AdminView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +14,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
+import model.Admin;
 import model.Rental;
 import service.AdminService;
 
@@ -42,6 +40,7 @@ public class AdminRentalController {
     private ScrollPane scrollPane = new ScrollPane();
 
     AdminService adminService = null;
+    Admin loggedInAdmin;
 
     private ArrayList<Rental> rentals = new ArrayList<>();
 
@@ -56,6 +55,14 @@ public class AdminRentalController {
         adminService = adService;
         loadData();
         displayRentalsByStatus("pending");
+    }
+
+    public void setAdminService(AdminService service) {
+        this.adminService = service;
+    }
+
+    public void setLoggedInAdmin(Admin admin) {
+        this.loggedInAdmin = admin;
     }
 
     private void loadData() {
@@ -156,14 +163,13 @@ public class AdminRentalController {
     @FXML
     void backToAdminPage(ActionEvent event) {
         try {
-
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
-
-            AdminViewController controller = new AdminViewController();
+            Parent adminView = fxmlLoader.load();
+            AdminViewController controller = fxmlLoader.getController();
+            controller.initData(loggedInAdmin);
             controller.setAdminService(adminService);
-            fxmlLoader.setController(controller);
 
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+            Scene scene = new Scene(adminView, 900, 600);
             scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
 
             // Set up the stage

@@ -1,12 +1,12 @@
 package com.team04.midproject.client.admin.controller;
 
-import com.team04.midproject.client.admin.AdminServiceClient;
-import com.team04.midproject.client.admin.view.AdminView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -17,7 +17,7 @@ import javafx.util.Duration;
 import model.Admin;
 import service.AdminService;
 
-import java.rmi.NotBoundException;
+import java.io.IOException;
 import java.rmi.RemoteException;
 
 public class AdminLoginController {
@@ -86,16 +86,31 @@ public class AdminLoginController {
                 Admin adminLoggedIn = adminService.login(adminEmail.getText().trim(), adminPassword.getText().trim());
 
                 if (adminLoggedIn == null) {
-                    AdminViewController.showErrorDialog("Login Error", "User  not found. Please try again.");
+                    AdminViewController.showErrorDialog("Login Error", "User not found. Please try again.");
                 } else {
-                    AdminView adminView = new AdminView(new AdminServiceClient(), adminLoggedIn);
-                    Stage loginStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                    loginStage.close();
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
+                    Parent adminView = loader.load();
+                    AdminViewController adminViewController = loader.getController();
+                    adminViewController.setAdminService(adminService); // Pass the service
+                    adminViewController.initData(adminLoggedIn);     // Pass the logged-in admin
+
+                    Scene scene = new Scene(adminView, 900, 600);
+                    Stage stage = new Stage();
+                    stage.setScene(scene);
+                    stage.setTitle("Gear Rental System (Admin View)");
+                    stage.setMinWidth(900);
+                    stage.setMinHeight(600);
+                    stage.setResizable(false);
+                    stage.centerOnScreen();
+                    stage.show();
+
+                    // Close the login stage
+                    ((Stage) adminLoginButton.getScene().getWindow()).close();
                 }
             } catch (RemoteException e) {
                 AdminViewController.showErrorDialog("Remote Error", "An error occurred while communicating with the server.\n" + e.getMessage());
-            } catch (NotBoundException e) {
-                throw new RuntimeException(e);
+            } catch (IOException e) {
+                AdminViewController.showErrorDialog("Load Error", "Could not load Admin View.");
             } finally {
                 adminLoginButton.setDisable(false);
             }

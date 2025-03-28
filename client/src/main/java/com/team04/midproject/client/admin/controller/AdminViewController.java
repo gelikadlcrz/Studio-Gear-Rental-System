@@ -1,7 +1,6 @@
 package com.team04.midproject.client.admin.controller;
 
 import com.team04.midproject.client.admin.model.AdminModel;
-import com.team04.midproject.client.user.model.UserModel;
 import com.team04.midproject.client.user.view.UserView;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
@@ -22,7 +21,6 @@ import model.Admin;
 import model.Gear;
 import service.AdminService;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -33,7 +31,6 @@ public class AdminViewController {
 
     // FXML UI components
     @FXML private Button logoButton;
-    @FXML private StackPane mainPane;
     @FXML private Label adminUsername;
     @FXML private Label adminEmail;
     @FXML private ImageView adminImage;
@@ -388,12 +385,9 @@ public class AdminViewController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminManageRentals.fxml"));
             Parent rentals = loader.load();
-
-            // Get the controller from the loader
             AdminRentalController rentalController = loader.getController();
-
-            // Pass necessary data
-            rentalController.initialize(adminService);
+            rentalController.setLoggedInAdmin(adminLoggedIn);
+            rentalController.setAdminService(adminService);
 
             // Set up the scene
             Scene scene = new Scene(rentals);
