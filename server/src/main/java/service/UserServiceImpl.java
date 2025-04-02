@@ -54,6 +54,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
         for (User user : users) {
             if (user.getEmail().equals(email) && user.getPassword().equals(password)) {
                 this.users.put(user.getUserID(), listener);
+                JSONService.logActivity(user.getEmail(), "User logged in", user.getFirstName());
                 return user;
             }
         }
@@ -76,6 +77,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
 
         users.add(newUser);
         service.addUserToFile(newUser);
+        JSONService.logActivity(newUser.getEmail(), "New account signed up", newUser.getFirstName());
     }
 
     @Override
@@ -91,6 +93,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     public void deleteUser(int userId) throws RemoteException {
         try {
             service.deleteUserFromFile(userId);
+            JSONService.logActivity("User","delete", "user");
         } catch (IOException e) {
             throw new RemoteException("Failed to delete user data", e);
         }

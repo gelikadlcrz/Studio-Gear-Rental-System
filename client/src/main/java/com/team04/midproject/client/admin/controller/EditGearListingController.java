@@ -201,6 +201,7 @@ public class EditGearListingController {
             Scene scene = new Scene(root);
             currentStage.setScene(scene);
             currentStage.show();
+
         } catch (IOException e) {
             showAlert("Error", "Unable to load the Admin View: " + e.getMessage());
             e.printStackTrace();

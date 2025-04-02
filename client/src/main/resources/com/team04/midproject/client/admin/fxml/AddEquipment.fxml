@@ -147,22 +147,16 @@
                      <Insets left="20.0" right="10.0"/>
                   </HBox.margin>
                </CheckBox>
-               <CheckBox fx:id="markAsActive" mnemonicParsing="false" prefHeight="18.0" prefWidth="102.0"
-                         text="Is Active">
-                  <HBox.margin>
-                     <Insets left="10.0" right="10.0"/>
-                  </HBox.margin>
-               </CheckBox>
                <Region maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity"
                        minWidth="-Infinity" prefHeight="50.0" prefWidth="120.0"/>
                <!-- UNCOMMENT LATER -->
-<!--               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-                       minWidth="-Infinity" mnemonicParsing="false" onAction="#toAdminView" prefHeight="30.0"
-                       prefWidth="60.0" text="Cancel">
-                  <HBox.margin>
-                     <Insets left="10.0" right="10.0"/>
-                  </HBox.margin>
-               </Button>-->
+               <!--               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                                      minWidth="-Infinity" mnemonicParsing="false" onAction="#toAdminView" prefHeight="30.0"
+                                      prefWidth="60.0" text="Cancel">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0"/>
+                                 </HBox.margin>
+                              </Button>-->
                <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity"
                        minHeight="-Infinity" minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0"
                        prefWidth="110.0" text="Cancel"/>
