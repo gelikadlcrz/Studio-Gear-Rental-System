@@ -37,7 +37,7 @@ public class LoginController {
     private static String homeAddress;
     private static int phoneNumber;
 
-    private UserController userController;
+    private UserViewController userController;
     private String postLoginTarget;
     private static User authenticatedUser;
 
@@ -46,7 +46,7 @@ public class LoginController {
 
     }
 
-    public void setUserController(UserController userController) {
+    public void setUserController(UserViewController userController) {
         this.userController = userController;
     }
 

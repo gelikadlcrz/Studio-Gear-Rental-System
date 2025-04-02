@@ -28,7 +28,7 @@ public class SignUpController {
 
     private Gear selectedGear;
     private String postLoginTarget;
-    private UserController userController;
+    private UserViewController userController;
     public void setSelectedGear(Gear gear) {
         this.selectedGear = gear;
     }
@@ -90,7 +90,7 @@ public class SignUpController {
     public void setTarget(String target){
         postLoginTarget = target;
     }
-    public void setUserController(UserController userController) {
+    public void setUserController(UserViewController userController) {
         this.userController = userController;
     }
 
