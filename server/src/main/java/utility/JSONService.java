@@ -56,7 +56,7 @@ public class JSONService {
                 gearList = new ArrayList<>();
             }
 
-            logActivity("Admin", "Get gear listing", "Retrieved " + gearList.size() + " gears");
+            logActivity("System", "Get gear listing", "Retrieved " + gearList.size() + " gears");
             return new ArrayList<>(gearList); // Return as ArrayList
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
