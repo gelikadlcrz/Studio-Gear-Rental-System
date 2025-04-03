@@ -59,7 +59,7 @@ public class UserView extends Application {
         try {
             System.out.println("Attempting to connect to RMI registry...");
 
-            Registry reg = LocateRegistry.getRegistry("localhost", 1234); // lowercase "localhost"
+            Registry reg = LocateRegistry.getRegistry(SERVER_ADDRESS, 1234); // lowercase "localhost"
             System.out.println("RMI registry located successfully.");
 
             userService = (UserService) reg.lookup("userservice");

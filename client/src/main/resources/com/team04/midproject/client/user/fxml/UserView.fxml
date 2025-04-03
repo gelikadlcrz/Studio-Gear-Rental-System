@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="mainContainer" alignment="TOP_CENTER" maxHeight="600.0" maxWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.UserController">
+<VBox fx:id="mainContainer" alignment="TOP_CENTER" maxHeight="600.0" maxWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.UserViewController">
    <VBox> <!-- This Vbox has all the top parts-->
       <children>
          <FlowPane fx:id="flowPaneSearchBar" alignment="CENTER" minHeight="100.0" prefHeight="80.0" prefWidth="900.0" prefWrapLength="500.0" style="-fx-background-color: #242424;">
