@@ -1,29 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckMenuItem?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.RadioMenuItem?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<StackPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../../../../../../style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.controller.AdminViewController">
+<StackPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../../../../../../style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.controller.AdminViewController">
 
     <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="900.0" styleClass="anchorPane" StackPane.alignment="CENTER">
         <VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0">
@@ -38,73 +21,66 @@
                         <Insets bottom="10.0" left="20.0" />
                     </HBox.margin>
                 </Button>
-                <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="240.0" HBox.hgrow="ALWAYS" />
+                <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="493.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="viewDashboardButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0" text="View Dashboard">
+               <HBox.margin>
+                  <Insets bottom="5.0" />
+               </HBox.margin>
+            </Button>
                 <VBox alignment="TOP_RIGHT" prefHeight="200.0" prefWidth="100.0">
                     <HBox.margin>
-                        <Insets right="5.0"/>
+                        <Insets right="5.0" />
                     </HBox.margin>
-                    <Label fx:id="adminUsername" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-                           minWidth="-Infinity" style="-fx-font-size: 20px;" text="Username" textFill="#858585">
+                    <Label fx:id="adminUsername" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" style="-fx-font-size: 20px;" text="Username" textFill="#858585">
                         <VBox.margin>
-                            <Insets top="20.0"/>
+                            <Insets top="20.0" />
                         </VBox.margin>
                         <font>
-                            <Font size="36.0"/>
+                            <Font size="36.0" />
                         </font>
                     </Label>
-                    <Label fx:id="adminEmail" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity"
-                           minHeight="-Infinity" minWidth="-Infinity" style="-fx-font-size: 10px;" text="email"
-                           textFill="#c8c8c8"/>
+                    <Label fx:id="adminEmail" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" style="-fx-font-size: 10px;" text="email" textFill="#c8c8c8" />
                     <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0">
                         <VBox.margin>
-                            <Insets bottom="6.0"/>
+                            <Insets bottom="6.0" />
                         </VBox.margin>
-                        <Button fx:id="addNewAdminButton" maxHeight="-Infinity" maxWidth="-Infinity"
-                                minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="20.0"
-                                prefWidth="20.0">
+                        <Button fx:id="addNewAdminButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="20.0" prefWidth="20.0">
                             <HBox.margin>
-                                <Insets left="10.0"/>
+                                <Insets left="10.0" />
                             </HBox.margin>
                             <graphic>
-                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true"
-                                           preserveRatio="true">
-                                    <Image url="@../images/add_admin.png"/>
+                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                    <Image url="@../images/add_admin.png" />
                                 </ImageView>
                             </graphic>
                         </Button>
-                        <Button fx:id="editAdminProfileButton" maxHeight="-Infinity" maxWidth="-Infinity"
-                                minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="20.0"
-                                prefWidth="20.0">
+                        <Button fx:id="editAdminProfileButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="20.0" prefWidth="20.0">
                             <graphic>
-                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true"
-                                           preserveRatio="true">
-                                    <Image url="@../images/edit_admin_profile.png"/>
+                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                    <Image url="@../images/edit_admin_profile.png" />
                                 </ImageView>
                             </graphic>
                             <HBox.margin>
-                                <Insets left="10.0"/>
+                                <Insets left="10.0" />
                             </HBox.margin>
                         </Button>
-                        <Button fx:id="logoutButton" layoutX="40.0" layoutY="10.0" maxHeight="-Infinity"
-                                maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-                                mnemonicParsing="false" prefHeight="20.0" prefWidth="20.0">
+                        <Button fx:id="logoutButton" layoutX="40.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="20.0" prefWidth="20.0">
                             <graphic>
-                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true"
-                                           preserveRatio="true">
-                                    <Image url="@../images/logout.png"/>
+                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                    <Image url="@../images/logout.png" />
                                 </ImageView>
                             </graphic>
                             <HBox.margin>
-                                <Insets left="10.0"/>
+                                <Insets left="10.0" />
                             </HBox.margin>
                         </Button>
                     </HBox>
                 </VBox>
                 <ImageView fx:id="adminImage" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                     <HBox.margin>
-                        <Insets bottom="10.0" right="10.0"/>
+                        <Insets bottom="10.0" right="10.0" />
                     </HBox.margin>
-                    <Image url="@../images/admin_icon.png"/>
+                    <Image url="@../images/admin_icon.png" />
                 </ImageView>
             </HBox>
             <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="900.0" styleClass="vbox">
@@ -201,7 +177,7 @@
                             </font>
                             <graphic>
                                 <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                                    <Image url="@../images/records.png"/>
+                                    <Image url="@../images/records.png" />
                                 </ImageView>
                             </graphic>
                             <HBox.margin>

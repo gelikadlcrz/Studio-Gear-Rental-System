@@ -44,6 +44,7 @@ public class AdminViewController {
     @FXML private Button addButton;
     @FXML private Button editButton;
     @FXML private Button deleteButton;
+    @FXML private Button viewDashboardButton;
     @FXML private RadioMenuItem isAvailable;
     @FXML private RadioMenuItem isRented;
     @FXML private CheckMenuItem isActive;
@@ -122,6 +123,7 @@ public class AdminViewController {
         logoutButton.setOnAction(this::logoutAdmin);
         addButton.setOnAction(this::addGearListing);
         editButton.setOnAction(this::editGearListing);
+        viewDashboardButton.setOnAction(this::toAdminDashboard);
         deleteButton.setOnAction(this::deleteGearListing);
         rentalRecordsButton.setOnAction(this::toRentalRecords);
         searchButton.setOnAction(event -> filterGears());
@@ -235,6 +237,33 @@ public class AdminViewController {
             adminStage.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private void toAdminDashboard(ActionEvent event){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminDashboardView.fxml"));
+            Parent dashboard = loader.load();
+            AdminDashboardViewController dashboardViewController = loader.getController();
+            dashboardViewController.setLoggedInAdmin(adminLoggedIn);
+            dashboardViewController.setAdminService(adminService);
+            Scene scene = new Scene(dashboard);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.setTitle("Admin Dashboard");
+            stage.setResizable(false);
+            stage.centerOnScreen();
+            stage.show();
+            Stage adminStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            adminStage.close();
+
+        } catch (Exception e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Cannot display Dashboard. Please try again later.");
+            alert.showAndWait();
+            e.printStackTrace();
         }
     }
 
