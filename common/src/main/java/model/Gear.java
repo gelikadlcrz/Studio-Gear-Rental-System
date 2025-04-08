@@ -27,23 +27,27 @@ public class Gear implements Serializable {
     double rentalRate;
     @Expose
     String image;
+    @Expose
+    boolean active;
 
     // TODO Find way to implement these fields outside this reference class as it leads to serialization issues on the client side
     transient Image decodedImageString;
-    transient BooleanProperty isActive;
+    transient BooleanProperty isActive = new SimpleBooleanProperty(true);
     transient BooleanProperty isSelected = new SimpleBooleanProperty(false);
 
     public Gear() {
 
     }
 
-    public Gear(String gearID, String gearName, String description, String type, boolean available, double rentalRate) {
+    public Gear(String gearID, String gearName, String description, String type, boolean available, double rentalRate, boolean active) {
         this.gearID = gearID;
         this.gearName = gearName;
         this.description = description;
         this.type = type;
         this.available = available;
         this.rentalRate = rentalRate;
+        this.active = active;
+        setIsActive(active);
     }
 
     public String getGearID() {
@@ -108,11 +112,19 @@ public class Gear implements Serializable {
 
     public void setImage(Image image) {this.decodedImageString = image;}
 
-    public boolean isActive() {
-        return available;
+    public boolean getActive() {
+        return active;
     }
 
-    public void setActive(boolean active) {isActive.set(active);}
+    public void setActive(boolean active) {this.active = active;}
+
+    public void setIsActive(boolean active) {
+        this.isActive.set(active);
+    }
+
+    public BooleanProperty getIsActive() {
+        return isActive;
+    }
 
     public boolean isSelected() {return isSelected.get();}
 
@@ -128,7 +140,8 @@ public class Gear implements Serializable {
                 "\tType: " + type + "\n" +
                 "\tAvailable: " + available + "\n" +
                 "\tRental Rate (per day): " + rentalRate + "\n" +
-                "\tImage string: " + image.substring(0, 10) + "\n";
+                "\tImage string: " + image.substring(0, 10) + "\n" +
+                "\tActive state: " + active;
     }
 
     // UTILITY

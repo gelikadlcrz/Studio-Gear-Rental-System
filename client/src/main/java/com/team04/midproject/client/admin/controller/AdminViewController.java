@@ -167,7 +167,7 @@ public class AdminViewController {
         ObservableList<Gear> observableGearListings = FXCollections.observableList(gearListings);
         gearsTable.setItems(observableGearListings);
 
-        if (observableGearListings == null || observableGearListings.isEmpty()) {
+        if (observableGearListings.isEmpty()) {
             return;
         }
 
@@ -198,7 +198,7 @@ public class AdminViewController {
         activeColumn.setCellValueFactory(param -> {
             Gear gear = param.getValue();
             SwitchButton switchButton = new SwitchButton(gear, adminService, this::filterGears);
-            switchButton.setInitialState(gear.isActive());
+            switchButton.setInitialState(gear.getActive());
             return new SimpleObjectProperty<>(switchButton);
         });
 
@@ -311,8 +311,14 @@ public class AdminViewController {
 
     private void addGearListing(ActionEvent event) {
         try {
-            Parent addGear = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/fxml/AddEquipment.fxml")));
-            Scene scene = new Scene(addGear);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AddEquipment.fxml"));
+            Parent rentals = loader.load();
+            AddGearListingController addController = loader.getController();
+            addController.setLoggedInAdmin(adminLoggedIn);
+            addController.setAdminService(adminService);
+
+            // Set up the scene
+            Scene scene = new Scene(rentals);
             Stage stage = new Stage();
             stage.setScene(scene);
             stage.setTitle("Add Equipment");
@@ -320,11 +326,17 @@ public class AdminViewController {
             stage.centerOnScreen();
             stage.show();
 
-            // Close the current login window
+            // Close the current window
             Stage adminStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             adminStage.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+
+        } catch (Exception e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Cannot display Add Equipment Screen. Please try again later.");
+            alert.showAndWait();
+            e.printStackTrace();
         }
     }
 
@@ -339,10 +351,10 @@ public class AdminViewController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/EditEquipment.fxml"));
             Parent editGear = loader.load();
-
-            // Get the controller and pass the selected gear
-            EditGearListingController controller = loader.getController();
-            controller.setGearToEdit(selectedGear); // Pass the selected gear
+            EditGearListingController editController = loader.getController();
+            editController.setLoggedInAdmin(adminLoggedIn);
+            editController.setAdminService(adminService);
+            editController.setGearToEdit(selectedGear); // Pass the selected gear
 
             // Open the new edit window
             Scene scene = new Scene(editGear);
@@ -476,7 +488,7 @@ public class AdminViewController {
             }
 
             // Filter by Active Status
-            if (activeSelected && !gear.isActive()) {
+            if (activeSelected && !gear.getActive()) {
                 matches = false;
             }
 

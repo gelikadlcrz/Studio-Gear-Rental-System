@@ -35,7 +35,7 @@
                <FlowPane.margin>
                   <Insets/>
                </FlowPane.margin>
-               <Image url="@img/gearRentalTextImg.png"/>
+               <Image url="@../images/gearRentalTextImg.png"/>
             </ImageView>
          </FlowPane>
       </VBox>
@@ -130,7 +130,7 @@
                </VBox.margin>
             </Label>
 
-            <TextField fx:id="inputGearDescription" alignment="TOP_LEFT" prefHeight="202.0" prefWidth="598.0"
+            <TextField fx:id="inputGearDescription" alignment="TOP_LEFT" prefHeight="202.0" prefWidth="603.0"
                        promptText="Specifications"
                        style="-fx-border-color: gray; -fx-background-radius: 6; -fx-border-radius: 6;">
                <HBox.margin>
@@ -140,41 +140,33 @@
                   <Insets left="20.0" right="20.0"/>
                </VBox.margin>
             </TextField>
-            <HBox alignment="CENTER" prefHeight="26.0" prefWidth="638.0">
-               <CheckBox fx:id="markAsAvailable" mnemonicParsing="false" prefHeight="18.0" prefWidth="140.0"
-                         text="Mark as available">
+            <HBox layoutX="-1.0" layoutY="515.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
+                  minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="638.0">
+               <CheckBox fx:id="markAsAvailable" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                         minWidth="-Infinity" prefHeight="39.0" prefWidth="120.0" text="Mark as available">
                   <HBox.margin>
-                     <Insets left="20.0" right="10.0"/>
+                     <Insets left="20.0"/>
                   </HBox.margin>
                </CheckBox>
-               <Region maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity"
-                       minWidth="-Infinity" prefHeight="50.0" prefWidth="120.0"/>
-               <!-- UNCOMMENT LATER -->
-               <!--               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-                                      minWidth="-Infinity" mnemonicParsing="false" onAction="#toAdminView" prefHeight="30.0"
-                                      prefWidth="60.0" text="Cancel">
-                                 <HBox.margin>
-                                    <Insets left="10.0" right="10.0"/>
-                                 </HBox.margin>
-                              </Button>-->
-               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity"
-                       minHeight="-Infinity" minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0"
-                       prefWidth="110.0" text="Cancel"/>
-               <HBox.margin>
-                  <Insets left="10.0" right="10.0"/>
-               </HBox.margin>
-               <Button fx:id="addEquipmentButton" maxHeight="-Infinity" maxWidth="-Infinity"
-                       minHeight="-Infinity" minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0"
-                       prefWidth="110.0" text="Add Equipment">
+
+               <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="50.0"
+                       prefWidth="500.0"/>
+               <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                       minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0" prefWidth="100.0"
+                       text="Cancel">
                   <HBox.margin>
-                     <Insets left="10.0" right="20.0"/>
+                     <Insets right="25.0"/>
+                  </HBox.margin>
+               </Button>
+               <Button fx:id="addEquipmentButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                       minWidth="-Infinity" onAction="#addGearListing" prefHeight="30.0" prefWidth="160.0"
+                       text="Add Equipment">
+                  <HBox.margin>
+                     <Insets right="15.0"/>
                   </HBox.margin>
                </Button>
             </HBox>
          </VBox>
-
       </VBox>
-
    </VBox>
-
 </AnchorPane>

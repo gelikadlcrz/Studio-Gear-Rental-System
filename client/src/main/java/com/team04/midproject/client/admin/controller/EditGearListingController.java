@@ -13,6 +13,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Admin;
@@ -23,7 +24,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.util.Base64;
 import java.util.Objects;
 
@@ -39,16 +39,16 @@ public class EditGearListingController {
     @FXML public Button cancelButton;
     @FXML public Button saveChangesButton;
     @FXML public ImageView idLogo;
+    public Text gearTypeText;
+    private AdminService adminService;
+    private Admin loggedInAdmin;
+    private Gear gearToEdit;
 
     private static String imageBase64;
     private final Gson gson = new GsonBuilder()
             .serializeNulls()
             .setPrettyPrinting()
             .create();
-
-
-    private AdminService adminService = AdminViewController.adminService;
-    private Gear gearToEdit;
 
     public void setGearToEdit(Gear gear) {
         this.gearToEdit = gear;
@@ -74,6 +74,14 @@ public class EditGearListingController {
             System.err.println("Initialization error: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public void setAdminService(AdminService service) {
+        this.adminService = service;
+    }
+
+    public void setLoggedInAdmin(Admin admin) {
+        this.loggedInAdmin = admin;
     }
 
     private void populateFormWithGearData() {
@@ -149,6 +157,7 @@ public class EditGearListingController {
             showAlert("Error", "Failed to update gear: " + e.getMessage());
         }
     }
+
     @FXML
     void backToAdminPage(ActionEvent event) {
         try {
@@ -195,20 +204,28 @@ public class EditGearListingController {
 
     private void toAdminView(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
-            Parent root = loader.load();
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            currentStage.setScene(scene);
-            currentStage.show();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
+            Parent adminView = fxmlLoader.load();
+            AdminViewController controller = fxmlLoader.getController();
+            controller.initData(loggedInAdmin);
+            controller.setAdminService(adminService);
+
+            Scene scene = new Scene(adminView, 900, 600);
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
+
+            // Set up the stage
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.setResizable(false);
+            stage.centerOnScreen();
+            stage.show();
 
         } catch (IOException e) {
-            showAlert("Error", "Unable to load the Admin View: " + e.getMessage());
             e.printStackTrace();
         }
     }
-
-
 
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -257,5 +274,4 @@ public class EditGearListingController {
         imageView.setPreserveRatio(true);
         return imageView;
     }
-
 }

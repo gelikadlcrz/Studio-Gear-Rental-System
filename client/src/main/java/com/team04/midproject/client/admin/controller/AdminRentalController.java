@@ -18,7 +18,6 @@ import model.Admin;
 import model.Rental;
 import service.AdminService;
 
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

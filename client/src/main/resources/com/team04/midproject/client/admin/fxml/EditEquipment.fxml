@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="555.0" prefWidth="638.0" xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.controller.EditGearListingController">
+<AnchorPane prefHeight="555.0" prefWidth="638.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.admin.controller.EditGearListingController">
     <VBox alignment="TOP_CENTER" maxHeight="600.0" maxWidth="-Infinity" prefHeight="567.0" prefWidth="638.0">
         <VBox> <!-- This VBox has all the top parts -->
             <FlowPane minHeight="75.0" prefHeight="75.0" prefWidth="900.0" style="-fx-background-color: #242424;">
@@ -55,10 +55,13 @@
                             <Insets left="20.0" top="8.0" />
                         </VBox.margin>
                     </Text>
-                    <Text fx:id="gearTypeText" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 18;">
+                    <Text fx:id="gearTypeText" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 18;" text="Equipment Type">
                         <VBox.margin>
                             <Insets left="20.0" top="10.0" />
                         </VBox.margin>
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font>
                     </Text>
                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Rental Rate">
                         <font>
@@ -83,13 +86,13 @@
                         <VBox.margin>
                             <Insets top="10.0" />
                         </VBox.margin>
-                        <StackPane fx:id="imageContainer" prefHeight="181.0" prefWidth="345.0" style="-fx-border-color: gray; -fx-border-radius: 10; background-radius: 6; background-color: #c8c8c8;">
+                        <StackPane fx:id="imageContainer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="180.0" prefWidth="370.0" style="-fx-border-color: gray; -fx-border-radius: 10; background-radius: 6; background-color: #c8c8c8;">
                             <HBox.margin>
                                 <Insets left="30.0" top="35.0" />
                             </HBox.margin>
-                            <Button onAction="#openFileChooser" prefHeight="179.0" prefWidth="335.0" text="Import Image">
+                            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#openFileChooser" prefHeight="180.0" prefWidth="370.0">
                                 <graphic>
-                                    <ImageView fitHeight="137.0" fitWidth="307.0" preserveRatio="true" />
+                                    <ImageView fitHeight="180.0" fitWidth="370.0" preserveRatio="true" />
                                 </graphic>
                             </Button>
                             <Label text="Click to add image" />
@@ -117,20 +120,23 @@
             </HBox>
         </VBox>
     </VBox>
-   <HBox layoutX="-1.0" layoutY="515.0" prefHeight="44.0" prefWidth="638.0">
+   <HBox layoutX="-1.0" layoutY="515.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="638.0">
       <children>
-              <CheckBox fx:id="available" prefHeight="39.0" prefWidth="124.0" text="Mark as available">
+              <CheckBox fx:id="available" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="39.0" prefWidth="120.0" text="Mark as available">
             <HBox.margin>
                <Insets left="20.0" />
             </HBox.margin>
               </CheckBox>
 
-         <Region prefHeight="39.0" prefWidth="294.0" />
-          <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity"
-                  minHeight="-Infinity" minWidth="-Infinity" onAction="#backToAdminPage" prefHeight="30.0"
-                  prefWidth="110.0" text="Cancel"/>
-         <Region prefHeight="39.0" prefWidth="13.0" />
-             <Button fx:id="saveChangesButton" prefHeight="30.0" prefWidth="110.0" text="Edit Equipment" />
+         <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="500.0" />
+          <Button fx:id="cancelButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#backToAdminPage" prefHeight="30.0" prefWidth="100.0" text="Cancel">
+            <HBox.margin>
+               <Insets right="25.0" />
+            </HBox.margin></Button>
+          <Button fx:id="saveChangesButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="160.0" text="Edit Equipment">
+            <HBox.margin>
+               <Insets right="15.0" />
+            </HBox.margin></Button>
       </children>
    </HBox>
 </AnchorPane>

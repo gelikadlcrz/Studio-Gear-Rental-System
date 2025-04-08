@@ -38,10 +38,10 @@ public class SwitchButton extends StackPane {
         this.adminService = adminService;
         this.onToggle = onToggle;
         init(); // Initialize the UI components
-        setInitialState(gear.isActive());
+        setInitialState(gear.getActive());
 
         // Set the click event handler
-        button.setOnMouseClicked(event -> toggleSwitch());
+        button.setOnMouseClicked(event -> toggleSwitch(gear));
     }
 
     /**
@@ -88,12 +88,13 @@ public class SwitchButton extends StackPane {
     /**
      * Toggles the state of the switch button between on and off.
      */
-    private void toggleSwitch() {
+    private void toggleSwitch(Gear gear) {
         state = !state; // Toggle the state
         setInitialState(state); // Update the visual state
         gear.setActive(state); // Set the new active status
         try {
-             adminService.markAsActive(new AdminModel(adminService), gear); // Call the method to update the status on the server
+            adminService.markAsActive(new AdminModel(adminService), gear); // Call the method to update the status on the server
+            System.out.println(gear.getGearName() + " active status updated to " + gear.getActive());
         } catch (IOException ioe) {
             AdminViewController.showErrorDialog("IO Error", ioe.getMessage() + " Please try again later.");
         }

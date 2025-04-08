@@ -67,7 +67,7 @@ public class ListingTileController {
         gears = userModel.getGearListings();
 
         for (Gear gear : gears) {
-            if (gear.isActive()) {
+            if (gear.getActive()) {
                 FXMLLoader fxmlLoader = new FXMLLoader();
                 fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
                 VBox listingTile = fxmlLoader.load();
@@ -111,7 +111,7 @@ public class ListingTileController {
                 .toList();
 
         for (Gear gear : searchGears) {
-            if (gear.isActive()) {
+            if (gear.getActive()) {
                 FXMLLoader fxmlLoader = new FXMLLoader();
                 fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
                 VBox listingTile = fxmlLoader.load();
@@ -157,7 +157,7 @@ public class ListingTileController {
                 .filter(gear -> gear.getType().equalsIgnoreCase(searchQuery))
                 .toList();
         for (Gear gear : searchGears) {
-            if (gear.isActive()) {
+            if (gear.getActive()) {
                 FXMLLoader fxmlLoader = new FXMLLoader();
                 fxmlLoader.setLocation(getClass().getResource("/com/team04/midproject/client/user/fxml/ListingTile.fxml"));
                 VBox listingTile = fxmlLoader.load();

@@ -1,8 +1,5 @@
 package com.team04.midproject.client.admin.controller;
 
-
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,16 +18,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Admin;
 import model.Gear;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import com.team04.midproject.client.admin.view.AdminView;
-import com.team04.midproject.client.admin.model.AdminModel;
 import service.AdminService;
-import service.DataListener;
-
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import java.io.*;
 import java.rmi.RemoteException;
 import java.util.*;
@@ -44,16 +32,13 @@ public class AddGearListingController {
     @FXML public TextField inputRatePerDay;
     @FXML public CheckBox markAsAvailable;
     @FXML public TextField inputGearDescription;
-    @FXML public CheckBox markAsActive;
     @FXML private ChoiceBox<String> gearTypeChoiceBox;
     @FXML private TextField inputGearName;
     @FXML private StackPane imageContainer;
     @FXML private ImageView idLogo;
     private static String imageBase64;
-    private final Gson gson = new GsonBuilder().create();
-    private AdminService adminService = AdminViewController.adminService;
-    private DataListener DataListener;
-    Admin loggedInAdmin;
+    private AdminService adminService;
+    private Admin loggedInAdmin;
 
     @FXML
     public void initialize() {
@@ -133,6 +118,7 @@ public class AddGearListingController {
             newGear.setRentalRate(rate);
             newGear.setDescription(inputGearDescription.getText());
             newGear.setAvailable(markAsAvailable.isSelected());
+            newGear.setActive(true);
 
             // Ensure image is set
             newGear.setImageString(imageBase64);
@@ -163,32 +149,7 @@ public class AddGearListingController {
         imageContainer.getChildren().clear();
         imageBase64 = null;
     }
-    @FXML
-    void backToAdminPage(ActionEvent event) {
-        try {
 
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/admin/fxml/AdminView.fxml"));
-
-            AdminViewController controller = new AdminViewController();
-            controller.setAdminService(adminService);
-            fxmlLoader.setController(controller);
-
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
-
-            // Set up the stage
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(scene);
-            stage.setMinWidth(900);
-            stage.setMinHeight(600);
-            stage.setResizable(false);
-            stage.centerOnScreen();
-            stage.show();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
     public void cancelChanges(ActionEvent event) {
         toAdminView(event);
     }
@@ -219,11 +180,7 @@ public class AddGearListingController {
     }
 
     private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        AdminViewController.showErrorDialog(title, message);
     }
 
     @FXML
