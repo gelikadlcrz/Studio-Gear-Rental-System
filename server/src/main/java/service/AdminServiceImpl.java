@@ -26,7 +26,7 @@ import java.util.UUID;
 import static utility.JSONService.logActivity;
 
 public class AdminServiceImpl extends UnicastRemoteObject implements AdminService {
-    private static final String ADMIN_FILE_PATH = "server/src/main/resources/admins.json";    JSONService service = new JSONService();
+    private static final String ADMIN_FILE_PATH = "server/src/main/resources/admins.json";
     JSONService service = new JSONService();
     public static Admin loggedInAdmin = new Admin();
 
@@ -212,11 +212,10 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
                 Admin admin = JSONService.createAdminFromMap(adminMap);
 
                 if (admin != null && admin.getEmail().equals(email) && admin.getPassword().equals(password)) {
-                    System.out.println("Login successful for email: " + email);
-                    System.out.println("Returned admin object: " + admin); // Print the returned Admin object
-                    logActivity(loggedInAdmin.getEmail(), "Admin logged in", loggedInAdmin.toString());
-
+//                    System.out.println("Login successful for email: " + email);
+//                    System.out.println("Returned admin object: " + admin); // Print the returned Admin object
                     setLoggedInAdmin(admin);
+                    logActivity(loggedInAdmin.getEmail(), "Admin logged in", loggedInAdmin.toString());
                     return admin;
                 }
             }
@@ -251,6 +250,8 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
             service.addAdminToFile(adminToAdd);
 
             broadcastToAllUsers();
+            logActivity(loggedInAdmin.getEmail(), "New Admin Account Sign Up", "New" + loggedInAdmin.toString());
+
 
         } catch (RemoteException e) {
             throw e;

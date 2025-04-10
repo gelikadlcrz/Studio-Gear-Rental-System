@@ -34,5 +34,59 @@
     "user": "gelika",
     "transaction": "Update User Information",
     "data": "Initial User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 39284102\n\nUpdated User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-10 23:35:08",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:35:08",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:35:16",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:36:28",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:36:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:39:08",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:39:08",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:39:19",
+    "user": "isa@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ord"
+  },
+  {
+    "timestamp": "2025-04-10 23:39:19",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
   }
 ]

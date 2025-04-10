@@ -104,6 +104,8 @@ public class JSONService {
             if (admins == null) {
                 admins = new ArrayList<>();
             }
+            logActivity("System", "Get admins", "Retrieved " + admins.size() + " admins");
+
         } catch (IOException e) {
             System.err.println("Error reading admin data: " + e.getMessage());
         } catch (JsonSyntaxException e) {
