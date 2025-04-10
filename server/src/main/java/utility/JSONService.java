@@ -224,7 +224,7 @@ public class JSONService {
         }
     }
     public void addUserToFile(User newUser) {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         List<User> users = getUsersFromFile();
         users.add(newUser);
 
@@ -236,7 +236,7 @@ public class JSONService {
         }
     }
     public void updateUserInFile(User updatedUser) throws IOException {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         List<User> users = getUsersFromFile();
 
         for (int i = 0; i < users.size(); i++) {
@@ -253,11 +253,12 @@ public class JSONService {
         }
     }
     public void deleteUserFromFile(User userToDelete) throws IOException {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         List<User> users = getUsersFromFile();
         users.removeIf(user -> user.getUserID() == userToDelete.getUserID());
         JSONService.logActivity(userToDelete.getEmail(),"Delete User Account", "Deleted " + userToDelete);
         try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
-            new Gson().toJson(users, writer);
+            gson.toJson(users, writer);
         }
     }
 

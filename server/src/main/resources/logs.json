@@ -88,5 +88,1175 @@
     "user": "System",
     "transaction": "Get gear listings",
     "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:51:49",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:51:49",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:00",
+    "user": "isa@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ord"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:00",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:05",
+    "user": "isa@admin.com",
+    "transaction": "Change Gear Active Status",
+    "data": "Updated gear hi status to: Inactive"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:06",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:06",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:44",
+    "user": "isa@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ord"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:48",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:48",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:53",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:52:53",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:53:13",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:53:13",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:53:33",
+    "user": "isa@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ord"
+  },
+  {
+    "timestamp": "2025-04-10 23:53:33",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:53:33",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:16",
+    "user": "isa@admin.com",
+    "transaction": "New Admin Account Sign Up",
+    "data": "NewAdmin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ord"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:22",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:22",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:51",
+    "user": "andrei@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: andrei\nEmail: andrei@admin.com\nPassword: ***rei"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:51",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:55:51",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-10 23:56:53",
+    "user": "andrei@admin.com",
+    "transaction": "Change Gear Active Status",
+    "data": "Updated gear hi status to: Active"
+  },
+  {
+    "timestamp": "2025-04-10 23:56:55",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-10 23:56:55",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:18",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:18",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:44",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:44",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:44",
+    "user": "123",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 8\nFirst Name: 123\nLast Name: 123\nEmail: 123\nHome Address: 123\nPhone Number: 123"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:46",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 00:03:46",
+    "user": "123",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 8\nFirst Name: 123\nLast Name: 123\nEmail: 123\nHome Address: 123\nPhone Number: 123"
+  },
+  {
+    "timestamp": "2025-04-11 00:04:11",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 00:04:11",
+    "user": "123",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 8\nFirst Name: 123\nLast Name: 123\nEmail: 123\nHome Address: 123\nPhone Number: 123\n\nUpdated User Details:\nUser ID: 8\nFirst Name: 123\nLast Name: 1341234\nEmail: 123\nHome Address: 123\nPhone Number: 123"
+  },
+  {
+    "timestamp": "2025-04-11 00:04:21",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 00:04:21",
+    "user": "123",
+    "transaction": "Delete User Account",
+    "data": "Deleted User Details:\nUser ID: 8\nFirst Name: 123\nLast Name: 1341234\nEmail: 123\nHome Address: 123\nPhone Number: 123"
+  },
+  {
+    "timestamp": "2025-04-11 00:58:35",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 00:58:35",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 00:59:32",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 00:59:32",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 00:59:50",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 00:59:50",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:01:20",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:01:20",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:01:49",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:01:49",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:02:03",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:02:03",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:02:03",
+    "user": "45",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:02:06",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:02:06",
+    "user": "45",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:03:41",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:03:41",
+    "user": "45",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45\n\nUpdated User Details:\nUser ID: 8\nFirst Name: asdf\nLast Name: sdfsdf\nEmail: 45\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:04:30",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:04:30",
+    "user": "taagawe",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 8\nFirst Name: asdf\nLast Name: sdfsdf\nEmail: 45\nHome Address: 45\nPhone Number: 45\n\nUpdated User Details:\nUser ID: 8\nFirst Name: asdf\nLast Name: sdfsdf\nEmail: taagawe\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:04:34",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:04:34",
+    "user": "taagawe",
+    "transaction": "Delete User Account",
+    "data": "Deleted User Details:\nUser ID: 8\nFirst Name: asdf\nLast Name: sdfsdf\nEmail: taagawe\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:04:59",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:09:55",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:09:55",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:08",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:09",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:35",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:35",
+    "user": "haha",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 7\nFirst Name: haha\nLast Name: hahahh\nEmail: haha\nHome Address: haha\nPhone Number: 123"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:41",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:10:41",
+    "user": "haha",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 7\nFirst Name: haha\nLast Name: hahahh\nEmail: haha\nHome Address: haha\nPhone Number: 123\n\nUpdated User Details:\nUser ID: 7\nFirst Name: haha\nLast Name: hahahh\nEmail: haha\nHome Address: haha\nPhone Number: 234234"
+  },
+  {
+    "timestamp": "2025-04-11 01:11:59",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:11:59",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:11",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:11",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:19",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:19",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 8 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:19",
+    "user": "45",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:21",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:21",
+    "user": "45",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:28",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:28",
+    "user": "45",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 45\n\nUpdated User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 12341234"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:59",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:13:59",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:14:08",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:14:08",
+    "user": "45",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 12341234"
+  },
+  {
+    "timestamp": "2025-04-11 01:14:14",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:14:14",
+    "user": "45",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: 45\nPhone Number: 12341234\n\nUpdated User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: Wsefwe\nPhone Number: 12341234"
+  },
+  {
+    "timestamp": "2025-04-11 01:16:05",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:16:05",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:17:31",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:17:31",
+    "user": "45",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 8\nFirst Name: 45\nLast Name: 45\nEmail: 45\nHome Address: Wsefwe\nPhone Number: 12341234"
+  },
+  {
+    "timestamp": "2025-04-11 01:37:26",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:37:26",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:22",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:22",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:41",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:41",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 9 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:41",
+    "user": "img",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:51",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 10 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:40:51",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 01:52:47",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:52:47",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:53:06",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 10 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:53:53",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 10 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:53:53",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 10 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:53:53",
+    "user": "testing",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 10\nFirst Name: test\nLast Name: test\nEmail: testing\nHome Address: test\nPhone Number: 234"
+  },
+  {
+    "timestamp": "2025-04-11 01:54:01",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:54:01",
+    "user": "testing",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 10\nFirst Name: test\nLast Name: test\nEmail: testing\nHome Address: test\nPhone Number: 234"
+  },
+  {
+    "timestamp": "2025-04-11 01:54:37",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:54:37",
+    "user": "testing",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 10\nFirst Name: test\nLast Name: test\nEmail: testing\nHome Address: test\nPhone Number: 234\n\nUpdated User Details:\nUser ID: 10\nFirst Name: test\nLast Name: test\nEmail: testing\nHome Address: test\nPhone Number: 234"
+  },
+  {
+    "timestamp": "2025-04-11 01:55:03",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:55:03",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 01:55:59",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:55:59",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:09",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:10",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:18",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:18",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:23",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:23",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:45",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:57:45",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 01:59:00",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 01:59:00",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 01:59:55",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 01:59:55",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:00:01",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:00:01",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 02:00:08",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:00:08",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 02:05:50",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:05:50",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:06:04",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:06:04",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345"
+  },
+  {
+    "timestamp": "2025-04-11 02:06:19",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:06:19",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 02:08:15",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:08:15",
+    "user": "gelika",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192\n\nUpdated User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192"
+  },
+  {
+    "timestamp": "2025-04-11 02:11:42",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:11:42",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:13",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:21",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:21",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:21",
+    "user": "tester",
+    "transaction": "New User Account Sign Up",
+    "data": "NewUser Details:\nUser ID: 11\nFirst Name: testt\nLast Name: test\nEmail: tester\nHome Address: testss\nPhone Number: 1234123"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:24",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 12 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:24",
+    "user": "tester",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 11\nFirst Name: testt\nLast Name: test\nEmail: tester\nHome Address: testss\nPhone Number: 1234123"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:39",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 12 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:12:39",
+    "user": "tester",
+    "transaction": "Update User Information",
+    "data": "Initial User Details:\nUser ID: 11\nFirst Name: testt\nLast Name: test\nEmail: tester\nHome Address: testss\nPhone Number: 1234123\n\nUpdated User Details:\nUser ID: 11\nFirst Name: testt\nLast Name: test\nEmail: tester\nHome Address: testss\nPhone Number: 1234123"
+  },
+  {
+    "timestamp": "2025-04-11 02:20:02",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:20:02",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:21:15",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 12 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:21:15",
+    "user": "img",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:21:21",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 12 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:21:21",
+    "user": "img",
+    "transaction": "Delete User Account",
+    "data": "Deleted User Details:\nUser ID: 9\nFirst Name: img\nLast Name: img\nEmail: img\nHome Address: img\nPhone Number: 345345Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:22:20",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:22:20",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:07",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:07",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:07",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:07",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:08",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:44",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:44",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:23:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:00",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:00",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:07",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:07",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:21",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:24:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:12",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:13",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:13",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:14",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:14",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:14",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:25:17",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:32:20",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:32:20",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:32:26",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:32:26",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:33:55",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:33:55",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:01",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:01",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:01",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:24",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:24",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:32",
+    "user": "isa@admin.com",
+    "transaction": "Admin logged in",
+    "data": "Admin Details:\nUsername: isa23\nEmail: isa@admin.com\nPassword: ******ordImage String: "
+  },
+  {
+    "timestamp": "2025-04-11 02:34:33",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:39",
+    "user": "isa@admin.com",
+    "transaction": "Change Gear Active Status",
+    "data": "Updated gear hi status to: Inactive"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:44",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:34:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
   }
 ]

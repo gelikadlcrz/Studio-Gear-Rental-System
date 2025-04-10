@@ -7,10 +7,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.User;
 
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.util.Base64;
 
 
 public class UserProfileController {
@@ -25,6 +33,12 @@ public class UserProfileController {
     @FXML private Button saveChangesButton;
     @FXML private Button LogOutButton;
     @FXML private Button delAccButton;
+    @FXML private ImageView profileImg;
+    @FXML private ImageView editProfileImgButton;
+    @FXML private PasswordField confirmPasswordField;
+    @FXML private PasswordField newPasswordField;
+    private String tempProfileImageBase64 = null;
+
     private User currentUser;
 
 
@@ -36,8 +50,42 @@ public class UserProfileController {
             setFieldValues(currentUser);
             setupFieldStyles(false);
             saveChangesButton.setOpacity(0);
+
+            loadProfileImage();
+
+            editProfileImgButton.setOnMouseClicked(event -> handleChangeProfileImage());
         }
     }
+    private void loadProfileImage() {
+        String base64Image = currentUser.getProfileImg(); // assuming you have this getter
+        if (base64Image != null && !base64Image.isEmpty()) {
+            byte[] imageBytes = Base64.getDecoder().decode(base64Image);
+            InputStream inputStream = new ByteArrayInputStream(imageBytes);
+            profileImg.setImage(new Image(inputStream));
+        }
+    }
+    private void handleChangeProfileImage() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose New Profile Image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        );
+
+        File file = fileChooser.showOpenDialog(profileImg.getScene().getWindow());
+        if (file != null) {
+            try {
+                byte[] imageBytes = Files.readAllBytes(file.toPath());
+                tempProfileImageBase64 = Base64.getEncoder().encodeToString(imageBytes);
+                profileImg.setImage(new Image(file.toURI().toString())); // Preview
+
+                // Show the save button
+                saveChangesButton.setOpacity(1);
+            } catch (IOException e) {
+                showAlert("Error", "Failed to load image: " + e.getMessage());
+            }
+        }
+    }
+
 
 
     private void setFieldValues(User user) {
@@ -91,17 +139,17 @@ public class UserProfileController {
         // Close the profile window
         Stage stage = (Stage) LogOutButton.getScene().getWindow();
         stage.close();
-
-        // Show login screen
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
-        } catch (IOException e) {
-            showAlert("Error", "Failed to load login screen");
-        }
+//
+//        // Show login screen
+//        try {
+//            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/LoginView.fxml"));
+//            Parent root = loader.load();
+//            Stage loginStage = new Stage();
+//            loginStage.setScene(new Scene(root));
+//            loginStage.show();
+//        } catch (IOException e) {
+//            showAlert("Error", "Failed to load login screen");
+//        }
     }
 
     @FXML
@@ -137,6 +185,15 @@ public class UserProfileController {
             showAlert("Invalid Input", "Phone number must contain only numbers");
             return false;
         }
+        String newPassword = newPasswordField.getText();
+        String confirmPassword = confirmPasswordField.getText();
+
+        if (!newPassword.isEmpty() || !confirmPassword.isEmpty()) {
+            if (!newPassword.equals(confirmPassword)) {
+                showAlert("Password Mismatch", "New password and confirmation do not match");
+                return false;
+            }
+        }
         return true;
     }
     private void updateUserDetails() {
@@ -150,6 +207,15 @@ public class UserProfileController {
                     Integer.parseInt(phoneNumber.getText()) : currentUser.getPhoneNumber());
         } catch (NumberFormatException e) {
             showAlert("Invalid Phone Number", "Please enter a valid phone number");
+        }
+
+        if (!newPasswordField.getText().isEmpty()) {
+            currentUser.setPassword(newPasswordField.getText());
+        }
+
+        if (tempProfileImageBase64 != null) {
+            currentUser.setProfileImg(tempProfileImageBase64);
+            tempProfileImageBase64 = null; // reset after saving
         }
     }
     private void updateStaticUserData() {
@@ -226,6 +292,8 @@ public class UserProfileController {
         email.setEditable(editable);
         address.setEditable(editable);
         phoneNumber.setEditable(editable);
+        confirmPasswordField.setEditable(editable);
+        newPasswordField.setEditable(editable);
     }
 
     private void showAlert(String title, String message) {

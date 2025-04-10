@@ -11,6 +11,8 @@ public class User implements Serializable {
     String password;
     String homeAddress;
     int phoneNumber;
+    String profileImg;
+
 
     public User() {
 
@@ -25,6 +27,8 @@ public class User implements Serializable {
         this.password = password;
         this.homeAddress = homeAddress;
         this.phoneNumber = phoneNumber;
+        this.profileImg = null;
+
     }
 
     public User(int userID) {
@@ -86,6 +90,13 @@ public class User implements Serializable {
     public void setPhoneNumber(int phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+    public String getProfileImg() {
+        return profileImg;
+    }
+
+    public void setProfileImg(String profileImg) {
+        this.profileImg = profileImg;
+    }
 
     @Override
     public String toString() {
@@ -95,7 +106,9 @@ public class User implements Serializable {
                 "Last Name: " + lastName + "\n" +
                 "Email: " + email + "\n" +
                 "Home Address: " + homeAddress + "\n" +
-                "Phone Number: " + phoneNumber;
+                "Phone Number: " + phoneNumber +
+                "Image String: " + (profileImg.length() >= 10 ? profileImg.substring(0, 10) + "..." : profileImg) + "\n";
+
     }
 
 }

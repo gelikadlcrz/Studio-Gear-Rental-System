@@ -64,6 +64,7 @@ public class Admin implements Serializable {
         return "Admin Details:\n" +
                 "Username: " + username + "\n" +
                 "Email: " + email + "\n" +
-                "Password: " + maskedPassword;
+                "Password: " + maskedPassword +
+                "Image String: " + (base64ImageString.length() >= 10 ? base64ImageString.substring(0, 10) + "..." : base64ImageString);
     }
 }

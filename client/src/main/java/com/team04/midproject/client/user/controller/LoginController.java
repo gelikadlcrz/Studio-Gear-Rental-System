@@ -94,7 +94,7 @@ public class LoginController {
             homeAddress = authenticatedUser.getHomeAddress();
             phoneNumber = authenticatedUser.getPhoneNumber();
             isLoggedIn = true;
-
+            userController.refresh();
             if ("userInfo".equals(postLoginTarget)) {
                 showUserInformationView(event);
             } else if ("rentals".equals(postLoginTarget)) {

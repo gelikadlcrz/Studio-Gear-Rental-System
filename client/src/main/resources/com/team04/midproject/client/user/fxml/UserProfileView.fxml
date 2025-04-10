@@ -3,11 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
@@ -16,51 +18,75 @@
    <children>
       <HBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0">
          <children>
-            <VBox alignment="CENTER" prefHeight="402.0" prefWidth="297.0" spacing="10.0" style="-fx-background-color: #242424;">
-               <children>
-                  <ImageView fitHeight="134.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../images/user.png" />
-                     </image>
-                     <VBox.margin>
-                        <Insets top="-10.0" />
-                     </VBox.margin>
-                  </ImageView>
-                  <VBox prefHeight="47.0" prefWidth="257.0" spacing="10.0">
-                     <children>
-                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
-                           <children>
-                              <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="User ID:" />
-                              <Label fx:id="userId" textFill="WHITE" />
-                           </children>
-                        </HBox>
-                     </children>
-                     <VBox.margin>
-                        <Insets left="40.0" right="40.0" />
-                     </VBox.margin>
-                  </VBox>
-                  <VBox alignment="BOTTOM_CENTER" prefHeight="92.0" prefWidth="284.0" spacing="10.0">
-                     <children>
-                        <Button fx:id="LogOutButton" mnemonicParsing="false" onAction="#handleLogout" text="Log Out">
-                           <font>
-                              <Font size="12.0" />
-                           </font>
-                        </Button>
-                        <Button fx:id="delAccButton" mnemonicParsing="false" onAction="#handleDeleteAccount" text="Delete Account">
-                           <font>
-                              <Font size="12.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </VBox>
-               </children>
+            <VBox style="-fx-background-color: #242424;">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <children>
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="User Profile" wrappingWidth="137.591796875">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" top="17.0" />
+                     </VBox.margin>
+                  </Text>
+                  <VBox alignment="CENTER" prefHeight="402.0" prefWidth="297.0" spacing="10.0" style="-fx-background-color: #242424;">
+                     <children>
+                        <StackPane prefHeight="150.0" prefWidth="200.0">
+                           <children>
+                              <ImageView fx:id="profileImg" fitHeight="134.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/user.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fx:id="editProfileImgButton" fitHeight="25.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/editing.png" />
+                                 </image>
+                                 <StackPane.margin>
+                                    <Insets left="90.0" top="100.0" />
+                                 </StackPane.margin>
+                              </ImageView>
+                           </children>
+                        </StackPane>
+                        <VBox prefHeight="47.0" prefWidth="257.0" spacing="10.0">
+                           <children>
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+                                 <children>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="User ID:" />
+                                    <Label fx:id="userId" textFill="WHITE" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets left="40.0" right="40.0" />
+                           </VBox.margin>
+                        </VBox>
+                        <VBox alignment="BOTTOM_CENTER" prefHeight="92.0" prefWidth="284.0" spacing="10.0">
+                           <children>
+                              <Button fx:id="LogOutButton" mnemonicParsing="false" onAction="#handleLogout" text="Log Out">
+                                 <font>
+                                    <Font size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="delAccButton" mnemonicParsing="false" onAction="#handleDeleteAccount" text="Delete Account">
+                                 <font>
+                                    <Font size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
             </VBox>
             <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="400.0" prefWidth="330.0" spacing="10.0">
                <children>
-                  <VBox alignment="CENTER_LEFT" prefHeight="237.0" prefWidth="317.0" spacing="10.0">
+                  <VBox alignment="CENTER_LEFT" prefHeight="237.0" prefWidth="317.0" spacing="3.0">
                      <children>
                         <VBox prefHeight="46.0" prefWidth="212.0" spacing="3.0">
                            <children>
@@ -92,10 +118,29 @@
                               <TextField fx:id="phoneNumber" editable="false" prefHeight="26.0" prefWidth="221.0" style="-fx-border-color: white;" />
                            </children>
                         </VBox>
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+                           <children>
+                              <VBox prefHeight="38.0" prefWidth="217.0" spacing="3.0">
+                                 <children>
+                                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Password" />
+                                    <PasswordField fx:id="confirmPasswordField" editable="false" style="-fx-border-color: white;" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="38.0" prefWidth="217.0" spacing="3.0">
+                                 <children>
+                                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="New Password" />
+                                    <PasswordField fx:id="newPasswordField" editable="false" style="-fx-border-color: white;" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
                      </children>
                      <padding>
-                        <Insets left="50.0" right="50.0" />
+                        <Insets left="40.0" right="40.0" />
                      </padding>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
                   </VBox>
                   <HBox alignment="CENTER" prefHeight="41.0" prefWidth="317.0" spacing="60.0">
                      <children>

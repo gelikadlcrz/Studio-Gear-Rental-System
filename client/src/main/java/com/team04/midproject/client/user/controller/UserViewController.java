@@ -15,18 +15,23 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import model.User;
 import service.AdminService;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.rmi.NotBoundException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.util.Base64;
 import java.util.Objects;
 
 public class UserViewController {
@@ -88,6 +93,9 @@ public class UserViewController {
     public ImageView footerLogoImage;
 
     @FXML
+    private ImageView userProfile;
+
+    @FXML
     public void initialize() throws IOException {
         autoSwitch();
         setupDragGesture();
@@ -97,6 +105,19 @@ public class UserViewController {
         listingTileController.loadListingData();
         categoryOnClick();
         adminButton.setOnAction(this::toAdminLogin);
+
+        if (LoginController.isUserLoggedIn()) {
+            User loggedInUser = LoginController.getAuthenticatedUser();
+            String base64Image = loggedInUser.getProfileImg();
+
+            if (base64Image != null && !base64Image.isEmpty()) {
+                byte[] imageBytes = Base64.getDecoder().decode(base64Image);
+                InputStream imageStream = new ByteArrayInputStream(imageBytes);
+                Image image = new Image(imageStream);
+                userProfile.setImage(image);
+            }
+        }
+
     }
 
     private int currentIndex = 0;
@@ -133,7 +154,7 @@ public class UserViewController {
         });
     }
 
-    private void homeButtonClick() {
+    public void homeButtonClick() {
         logoImageView.setOnMousePressed(event -> {
             try {
                 Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/UserView.fxml")));
@@ -143,6 +164,15 @@ public class UserViewController {
                 throw new RuntimeException(e);
             }
         });
+    }
+    public void refresh(){
+        try {
+            Parent home = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/user/fxml/UserView.fxml")));
+            mainContainer.getChildren().clear();
+            mainContainer.getChildren().setAll(home);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void categoryOnClick() throws IOException {
