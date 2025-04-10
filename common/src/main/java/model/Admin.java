@@ -55,14 +55,14 @@ public class Admin implements Serializable {
 
     public void setAdminImage(Image adminImage) {this.adminImage = adminImage;}
 
+    @Override
     public String toString() {
         String maskedPassword = "*".repeat(password.length() - 3)
                 + password.substring(password.length() - 3);
 
-        return "Admin{" +
-                "\nUsername: " + username +
-                "\nEmail: " + email +
-                "\nPassword: " + maskedPassword +
-                "\n}";
+        return "Admin Details:\n" +
+                "Username: " + username + "\n" +
+                "Email: " + email + "\n" +
+                "Password: " + maskedPassword;
     }
 }

@@ -44,7 +44,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     @Override
     public void changeRentalStatus(DataListener listener, int rentalId, String status) throws RemoteException {
 //        int userId = listener.getUser().getUserID();
-        service.changeRentalStatus(rentalId, status);
+        service.changeRentalStatus(rentalId, status, "user");
         System.out.println("rental: "+ rentalId);
     }
 

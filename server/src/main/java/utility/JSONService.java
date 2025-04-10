@@ -8,6 +8,7 @@ import model.Rental;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import model.User;
+import service.AdminServiceImpl;
 
 import java.io.ByteArrayInputStream;
 import java.io.FileReader;
@@ -94,14 +95,19 @@ public class JSONService {
         }
     }
 
-    public void changeRentalStatus(int rentalId, String new_status){
+    public void changeRentalStatus(int rentalId, String new_status, String userType){
         Gson gson = new Gson();
         List<Rental> rentals = getRentalsFromFile();
 
         for(Rental rental: rentals){
             if(rental.getRentalId() == rentalId){
                 rental.setStatus(new_status);
-                logActivity("?", "Change Rental Status", "Rental ID: " + rentalId + ", New Status: " + new_status); //TBE
+                if(userType.equals("user")){
+                    logActivity(String.valueOf(rental.getUserId()), "Change Rental Status", "Rental ID: " + rentalId + ", New Status: " + new_status);
+                }else if(userType.equals("admin")){
+                    logActivity(AdminServiceImpl.loggedInAdmin.getEmail(), "Change Rental Status", "Rental ID: " + rentalId + ", New Status: " + new_status);
+
+                }
             }
         }
 
@@ -132,7 +138,7 @@ public class JSONService {
             if (users.get(i).getUserID() == updatedUser.getUserID()) {
                 User initUser = users.get(i);
                 users.set(i, updatedUser);
-                logActivity(updatedUser.getEmail(), "Update User Information", "Initial " + initUser + "\nUpdated " + updatedUser);
+                logActivity(updatedUser.getEmail(), "Update User Information", "Initial " + initUser + "\n\nUpdated " + updatedUser);
                 break;
             }
         }

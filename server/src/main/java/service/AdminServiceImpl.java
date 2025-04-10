@@ -23,6 +23,11 @@ import static utility.JSONService.logActivity;
 
 public class AdminServiceImpl extends UnicastRemoteObject implements AdminService {
     JSONService service = new JSONService();
+    public static Admin loggedInAdmin = new Admin();
+
+    public static void setLoggedInAdmin(Admin admin) {
+        loggedInAdmin = admin;
+    }
 
     public AdminServiceImpl() throws RemoteException {
 
@@ -51,7 +56,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             service.addGearListingToFile(gearList);
             broadcastToAllUsers(); // Notify all clients about the update
-            logActivity("admin", "Add gear", "New " + gearToAdd); //update
+            logActivity(loggedInAdmin.getEmail(), "Add gear", "New " + gearToAdd);
 
         } catch (Exception e) {
             throw new RemoteException("Failed to add gear listing: " + e.getMessage(), e);
@@ -86,7 +91,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             // Save the updated list back to file
             service.editGearListingToFile(gearList);
-            logActivity("admin", "Edit Gear Listing", "Initial " + initGear + "\n\nEdited " + gearToEdit); //update
+            logActivity(loggedInAdmin.getEmail(), "Edit Gear Listing", "Initial " + initGear + "\n\nEdited " + gearToEdit);
 
             broadcastToAllUsers(); // Notify all clients about the update
 
@@ -119,7 +124,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             if (gearFound) {
                 objectMapper.writerWithDefaultPrettyPrinter().writeValue(inputFile, updatedGearList);
-                logActivity("admin", "Deleted gear listing", "Deleted " + gearListing); //update
+                logActivity(loggedInAdmin.getEmail(), "Deleted gear listing", "Deleted " + gearListing);
             }
 
         } catch (Exception e) {
@@ -146,14 +151,18 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
             List<Map<String, Object>> gearList = objectMapper.readValue(jsonFile, new TypeReference<>() {});
             String gearIdToUpdate = selectedGear.getGearID();
             boolean gearFound = false;
+            boolean newStatus = false; // to store updated status for logging
 
+            Gear currGear = new Gear();
             for (Map<String, Object> existingGear : gearList) {
                 String gearId = (String) existingGear.get("gearID");
 
                 if (gearId.equals(gearIdToUpdate)) {
                     // Toggle the 'isActive' status
+
                     boolean currentIsActive = (Boolean) existingGear.get("active");
                     existingGear.put("active", !currentIsActive);
+                    newStatus = !currentIsActive;
                     gearFound = true;
                     break;
                 }
@@ -162,6 +171,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
             if (gearFound) {
                 try (FileOutputStream output = new FileOutputStream(filePath)) {
                     objectMapper.writerWithDefaultPrettyPrinter().writeValue(output, gearList);
+                    logActivity(loggedInAdmin.getEmail(),"Change Gear Active Status" , "Updated gear " + selectedGear.getGearName() + " status to: " + (newStatus ? "Active" : "Inactive"));
                 }
             }
         } catch (RemoteException re) {
@@ -173,7 +183,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
     @Override
     public void manageRentalStatus(int rentalID, String new_stat) throws RemoteException {
-        service.changeRentalStatus(rentalID, new_stat);
+        service.changeRentalStatus(rentalID, new_stat, "admin");
     }
 
     @Override
@@ -196,6 +206,9 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
                 if (admin != null && admin.getEmail().equals(email) && admin.getPassword().equals(password)) {
                     System.out.println("Login successful for email: " + email);
                     System.out.println("Returned admin object: " + admin); // Print the returned Admin object
+                    logActivity(loggedInAdmin.getEmail(), "Admin logged in", loggedInAdmin.toString());
+
+                    setLoggedInAdmin(admin);
                     return admin;
                 }
             }

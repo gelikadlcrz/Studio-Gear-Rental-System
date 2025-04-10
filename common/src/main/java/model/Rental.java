@@ -117,6 +117,7 @@ public class Rental implements Serializable {
                 "Return Date: " + returnDate + "\n" +
                 "Rate: " + rate + "\n" +
                 "Total Rate: " + totalRate + "\n" +
+                "Image String: " + (img.length() >= 10 ? img.substring(0, 10) + "..." : img) + "\n" +
                 "Status: " + status + "\n";
     }
 
