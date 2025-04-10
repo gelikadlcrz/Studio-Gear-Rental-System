@@ -44,7 +44,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     @Override
     public void changeRentalStatus(DataListener listener, int rentalId, String status) throws RemoteException {
 //        int userId = listener.getUser().getUserID();
-        service.changeRentalStatus(rentalId, status);
+        service.changeRentalStatus(rentalId, status, "user");
         System.out.println("rental: "+ rentalId);
     }
 
@@ -54,7 +54,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
         for (User user : users) {
             if (user.getEmail().equals(email) && user.getPassword().equals(password)) {
                 this.users.put(user.getUserID(), listener);
-                JSONService.logActivity(user.getEmail(), "User logged in", user.getFirstName());
+                JSONService.logActivity(user.getEmail(), "User logged in", user.toString());
                 return user;
             }
         }
@@ -77,7 +77,6 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
 
         users.add(newUser);
         service.addUserToFile(newUser);
-        JSONService.logActivity(newUser.getEmail(), "New account signed up", newUser.getFirstName());
     }
 
     @Override
@@ -90,11 +89,11 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService,
     }
 
     @Override
-    public void deleteUser(int userId) throws RemoteException {
+    public void deleteUser(User userToDelete) throws RemoteException {
         try {
-            service.deleteUserFromFile(userId);
-            JSONService.logActivity("User","delete", "user");
+            service.deleteUserFromFile(userToDelete);
         } catch (IOException e) {
+            e.printStackTrace();
             throw new RemoteException("Failed to delete user data", e);
         }
     }

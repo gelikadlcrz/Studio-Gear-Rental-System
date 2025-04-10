@@ -106,4 +106,19 @@ public class Rental implements Serializable {
     public void setGearName(String gearName) {
         this.gearName = gearName;
     }
+    @Override
+    public String toString() {
+        return "Rental Details:\n" +
+                "Rental ID: " + rentalId + "\n" +
+                "Gear ID: " + gearId + "\n" +
+                "User ID: " + userId + "\n" +
+                "Gear Name: " + gearName + "\n" +
+                "Pick-Up Date: " + pickUpDate + "\n" +
+                "Return Date: " + returnDate + "\n" +
+                "Rate: " + rate + "\n" +
+                "Total Rate: " + totalRate + "\n" +
+                "Image String: " + (img.length() >= 10 ? img.substring(0, 10) + "..." : img) + "\n" +
+                "Status: " + status + "\n";
+    }
+
 }

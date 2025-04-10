@@ -115,7 +115,7 @@ public class UserProfileController {
             if (response == ButtonType.OK) {
                 try {
                     // Delete from server
-                    UserView.userService.deleteUser(currentUser.getUserID());
+                    UserView.userService.deleteUser(currentUser);
 
                     // Clear local session
                     handleLogout();

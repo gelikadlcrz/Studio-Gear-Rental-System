@@ -134,14 +134,15 @@ public class Gear implements Serializable {
 
     @Override
     public String toString() {
-        return  "\tGear ID: " + gearID + "\n" +
-                "\tName: " + gearName + "\n" +
-                "\tDescription: " + description + "\n" +
-                "\tType: " + type + "\n" +
-                "\tAvailable: " + available + "\n" +
-                "\tRental Rate (per day): " + rentalRate + "\n" +
-                "\tImage string: " + image.substring(0, 10) + "\n" +
-                "\tActive state: " + active;
+        return "Gear Details:\n" +
+                "Gear ID: " + gearID + "\n" +
+                "Name: " + gearName + "\n" +
+                "Description: " + description + "\n" +
+                "Type: " + type + "\n" +
+                "Available: " + available + "\n" +
+                "Rental Rate (per day): " + rentalRate + "\n" +
+                "Image String: " + (image.length() >= 10 ? image.substring(0, 10) + "..." : image) + "\n" +
+                "Active State: " + active;
     }
 
     // UTILITY

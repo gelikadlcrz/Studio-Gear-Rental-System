@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="253.0" prefWidth="367.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.team04.midproject.client.user.controller.SelectDatesController">
+    <children>
+          <VBox alignment="CENTER" layoutX="18.0" layoutY="15.0" prefHeight="224.0" prefWidth="332.0" spacing="10.0">
+              <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Dates" textAlignment="CENTER">
+                      <font>
+                          <Font size="19.0" />
+                      </font>
+                  </Text>
+            <VBox alignment="CENTER" prefHeight="0.0" prefWidth="342.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Pick-up" wrappingWidth="186.64462280273438">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Text>
+
+                   <!-- Start of rental date -->
+                  <DatePicker fx:id="rentalStartDate" />
+
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="0.0" prefWidth="342.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Drop-off" wrappingWidth="186.64462280273438">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Text>
+
+                        <!-- Rental due date-->
+                        <DatePicker fx:id="rentalDueDate" />
+
+               </children>
+            </VBox>
+                  <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#confirmBooking" text="Confirm Booking">
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Button>
+              </children>
+          </VBox>
+    </children>
+</AnchorPane>
