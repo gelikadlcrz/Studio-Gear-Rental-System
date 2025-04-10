@@ -40,7 +40,15 @@ public class UserProfileController {
     private String tempProfileImageBase64 = null;
 
     private User currentUser;
+    private UserViewController userViewController;
 
+    public UserViewController getUserViewController() {
+        return userViewController;
+    }
+
+    public void setUserViewController(UserViewController userViewController) {
+        this.userViewController = userViewController;
+    }
 
     public void initialize() {
         // Initialize with current user data
@@ -127,6 +135,7 @@ public class UserProfileController {
     }
     @FXML
     private void handleLogout() {
+
         // Clear login credentials
         LoginController.setAuthenticatedUser(null);
         LoginController.setUserId(0);
@@ -135,6 +144,7 @@ public class UserProfileController {
         LoginController.setHomeAddress(null);
         LoginController.setPhoneNumber(0);
         LoginController.setLoggedIn(false);
+        userViewController.refresh();
 
         // Close the profile window
         Stage stage = (Stage) LogOutButton.getScene().getWindow();

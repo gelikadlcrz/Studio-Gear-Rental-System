@@ -239,6 +239,8 @@ public class UserViewController {
         if (LoginController.isUserLoggedIn()) {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/UserProfileView.fxml"));
             Parent editUserProfile = loader.load();
+            UserProfileController userProfileController = loader.getController();
+            userProfileController.setUserViewController(this);
             Stage userProfileStage = new Stage();
             userProfileStage.setScene(new Scene(editUserProfile));
             userProfileStage.setTitle("User Profile");

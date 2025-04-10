@@ -1288,5 +1288,197 @@
     "user": "System",
     "transaction": "Get gear listings",
     "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:08",
+    "user": "System",
+    "transaction": "Start Server",
+    "data": "Admin and User services bound"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:07:15",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 03:07:15",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 03:07:16",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:21",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:24",
+    "user": "System",
+    "transaction": "Start Server",
+    "data": "Admin and User services bound"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:33",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:33",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:33",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:39",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:39",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:39",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:09:43",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:23",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:25",
+    "user": "System",
+    "transaction": "Start Server",
+    "data": "Admin and User services bound"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:37",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:37",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:37",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:44",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:44",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:44",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:11:51",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:26",
+    "user": "System",
+    "transaction": "Start Server",
+    "data": "Admin and User services bound"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:32",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:32",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:32",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:39",
+    "user": "System",
+    "transaction": "Get users",
+    "data": "Retrieved 11 users"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:39",
+    "user": "gelika",
+    "transaction": "User logged in",
+    "data": "User Details:\nUser ID: 2\nFirst Name: feroqwjetrero\nLast Name: testing\nEmail: gelika\nHome Address: addressedited\nPhone Number: 912340192Image String: iVBORw0KGg...\n"
+  },
+  {
+    "timestamp": "2025-04-11 03:12:39",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
   }
 ]
