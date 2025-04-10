@@ -9,6 +9,8 @@ import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 
+import static utility.JSONService.logActivity;
+
 /**
  * Integrates RMI server logic and a Swing-based control panel.
  */
@@ -114,7 +116,7 @@ public class Server {
 
             registry.rebind("adminservice", adminService);
             registry.rebind("userservice", userService);
-
+            logActivity("System", "Start Server", "Admin and User services bound");
             System.out.println("Admin and User services bound.");
             isRunning = true;
             return true;
@@ -132,6 +134,7 @@ public class Server {
 
         try {
             UnicastRemoteObject.unexportObject(registry, true);
+            logActivity("System", "Stop Server", "RMI registry stopped");
             System.out.println("RMI registry stopped.");
             isRunning = false;
             return true;

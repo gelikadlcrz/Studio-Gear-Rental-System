@@ -1258,5 +1258,59 @@
     "user": "System",
     "transaction": "Get gear listings",
     "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 02:54:07",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 02:54:07",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:04:49",
+    "user": "User",
+    "transaction": "User Connets",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:04:49",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:04:50",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:08",
+    "user": "System",
+    "transaction": "Start Server",
+    "data": "Admin and User services bound"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "User",
+    "transaction": "User Connection",
+    "data": "User connected via localhost"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "System",
+    "transaction": "Get rentals",
+    "data": "Retrieved 13 rentals"
+  },
+  {
+    "timestamp": "2025-04-11 03:05:28",
+    "user": "System",
+    "transaction": "Get gear listings",
+    "data": "Retrieved 10 gears"
   }
 ]

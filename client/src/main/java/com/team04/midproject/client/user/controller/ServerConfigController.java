@@ -14,6 +14,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Objects;
 
+import static model.LogEntry.logAct;
+
 public class ServerConfigController extends Application {
     @FXML
     private VBox parentContainer;
@@ -37,6 +39,8 @@ public class ServerConfigController extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/team04/midproject/client/user/fxml/EnterServerAddress.fxml"));
             AnchorPane enterIpPane = loader.load();
             parentContainer.getChildren().setAll(enterIpPane);
+            logAct("User", "User Connection", "User connected via IP address");
+
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -49,6 +53,7 @@ public class ServerConfigController extends Application {
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
+        logAct("User", "User Connection", "User connected via localhost");
 
         startUserView();
     }
