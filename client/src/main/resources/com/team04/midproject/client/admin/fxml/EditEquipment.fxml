@@ -86,16 +86,9 @@
                         <VBox.margin>
                             <Insets top="10.0" />
                         </VBox.margin>
-                        <StackPane fx:id="imageContainer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="180.0" prefWidth="370.0" style="-fx-border-color: gray; -fx-border-radius: 10; background-radius: 6; background-color: #c8c8c8;">
-                            <HBox.margin>
-                                <Insets left="30.0" top="35.0" />
-                            </HBox.margin>
-                            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#openFileChooser" prefHeight="180.0" prefWidth="370.0">
-                                <graphic>
-                                    <ImageView fitHeight="180.0" fitWidth="370.0" preserveRatio="true" />
-                                </graphic>
-                            </Button>
-                            <Label text="Click to add image" />
+                        <StackPane fx:id="imageContainer" onMouseClicked="#openFileChooser">
+                            <!-- Default content when no image is selected -->
+                            <Text text="Click to upload image" style="-fx-fill: white;"/>
                         </StackPane>
                     </VBox>
                 </VBox>

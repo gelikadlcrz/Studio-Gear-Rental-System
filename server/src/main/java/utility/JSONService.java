@@ -1,19 +1,19 @@
 package utility;
 
-import com.google.gson.GsonBuilder;
+import com.google.gson.*;
 import javafx.scene.image.Image;
 import model.Admin;
 import model.Gear;
 import model.Rental;
-import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import model.User;
 
-import java.io.ByteArrayInputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.lang.reflect.Type;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 public class JSONService {
-
+    private static final String ADMIN_FILE_PATH = "server/src/main/resources/admins.json";
     public static void logActivity(String user, String transaction, String data) {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         String logEntry = String.format("[%s] User: %s | Transaction: %s | Data: %s%n", timestamp, user, transaction, data);
@@ -61,6 +61,79 @@ public class JSONService {
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
             return new ArrayList<>();
+        }
+    }
+    public List<Admin> getAdminFromFile() {
+        Gson gson = new Gson();
+        List<Admin> admins = new ArrayList<>();
+
+        try (FileReader reader = new FileReader(ADMIN_FILE_PATH)) {
+            Type adminListType = new TypeToken<List<Admin>>() {}.getType();
+            admins = gson.fromJson(reader, adminListType);
+            if (admins == null) {
+                admins = new ArrayList<>();
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading admin data: " + e.getMessage());
+        } catch (JsonSyntaxException e) {
+            System.err.println("Invalid JSON format in admin file: " + e.getMessage());
+        }
+
+        return admins;
+    }
+
+
+    public boolean addAdminToFile(Admin newAdmin) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        // Read the existing JSON file
+        JsonObject root = new JsonObject();
+        try (FileReader reader = new FileReader(ADMIN_FILE_PATH)) {
+            root = gson.fromJson(reader, JsonObject.class);
+        } catch (IOException e) {
+            System.err.println("Error reading admin data: " + e.getMessage());
+        }
+
+        // Get the existing admins array or create a new one if it doesn't exist
+        JsonArray adminsArray;
+        if (root != null && root.has("admins")) {
+            adminsArray = root.getAsJsonArray("admins");
+
+            // Check if admin with same username or email already exists
+            for (JsonElement element : adminsArray) {
+                JsonObject adminObj = element.getAsJsonObject();
+                String existingUsername = adminObj.get("username").getAsString();
+                String existingEmail = adminObj.get("email").getAsString();
+
+                if (existingUsername.equalsIgnoreCase(newAdmin.getUsername())) {
+                    System.err.println("Admin with this username already exists");
+                    return false;
+                }
+
+                if (existingEmail.equalsIgnoreCase(newAdmin.getEmail())) {
+                    System.err.println("Admin with this email already exists");
+                    return false;
+                }
+            }
+        } else {
+            root = new JsonObject();
+            adminsArray = new JsonArray();
+        }
+
+        // Convert the new admin to JsonElement and add to the array
+        JsonElement newAdminJson = gson.toJsonTree(newAdmin);
+        adminsArray.add(newAdminJson);
+
+        // Update the root object with the modified array
+        root.add("admins", adminsArray);
+
+        // Write back to file
+        try (FileWriter writer = new FileWriter(ADMIN_FILE_PATH)) {
+            gson.toJson(root, writer);
+            return true;
+        } catch (IOException e) {
+            System.err.println("Error writing admin data: " + e.getMessage());
+            return false;
         }
     }
 

@@ -94,5 +94,8 @@ public interface AdminService extends Remote {
     void adminLogin(DataListener listener, String email, String password) throws RemoteException;
 
     public void broadcastToAllUsers() throws RemoteException;
-
+    void addAdmin(DataListener listener, Admin adminToAdd) throws RemoteException;
+    ArrayList<Admin> getAdmins() throws RemoteException;
+    boolean adminExists(Admin checkAdmin) throws RemoteException;
 }
+

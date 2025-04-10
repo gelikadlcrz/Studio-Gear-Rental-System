@@ -2,6 +2,7 @@ package com.team04.midproject.client.admin.view;
 
 import com.team04.midproject.client.admin.AdminServiceClient;
 import com.team04.midproject.client.admin.controller.AdminViewController;
+import com.team04.midproject.client.admin.model.AdminModel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -14,6 +15,8 @@ import java.util.Objects;
 public class AdminView extends Stage {
 
     private AdminViewController controller;
+    public static AdminService adminService = null;
+    public static AdminModel adminModel = null;
 
     public AdminView(AdminServiceClient adminServiceClient, Admin adminLoggedIn) {
         try {

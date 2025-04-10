@@ -21,9 +21,11 @@ import model.Admin;
 import model.Gear;
 import service.AdminService;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -66,6 +68,7 @@ public class AdminViewController {
 
     private Admin adminLoggedIn;
     ArrayList<Gear> gearListings;
+    private Admin currentAdmin;
 
     public AdminViewController() throws RemoteException {}
 
@@ -83,21 +86,37 @@ public class AdminViewController {
             adminImage.setPreserveRatio(true);
             adminImage.setSmooth(true);
             adminImage.setCache(true);
-            if (adminLoggedIn.getAdminImage() != null) {
-                adminImage.setImage(adminLoggedIn.getAdminImage());
-            } else {
+            if (adminLoggedIn.getBase64ImageString() != null && !adminLoggedIn.getBase64ImageString().isEmpty()) {
                 try {
-                    Image defaultProfile = new Image(Objects.requireNonNull(getClass().getResource("/com/team04/midproject/client/admin/images/default_profile.png")).toExternalForm());
-                    adminImage.setImage(defaultProfile);
-                } catch (Exception e) {
-                    System.err.println("Error loading default profile image.");
+                    byte[] imageData = Base64.getDecoder().decode(adminLoggedIn.getBase64ImageString());
+                    Image profileImage = new Image(new ByteArrayInputStream(imageData));
+                    adminImage.setImage(profileImage);
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Invalid Base64 image data: " + e.getMessage());
+                    loadDefaultImage();
                 }
+            }
+            // Fallback to transient image if base64 not available
+            else if (adminLoggedIn.getAdminImage() != null) {
+                adminImage.setImage(adminLoggedIn.getAdminImage());
+            }
+            // Load default image if no image is set
+            else {
+                loadDefaultImage();
             }
         }
 
         initialize();
     }
-
+    private void loadDefaultImage() {
+        try {
+            Image defaultProfile = new Image(Objects.requireNonNull(
+                    getClass().getResource("/com/team04/midproject/client/admin/images/default_profile.png")).toExternalForm());
+            adminImage.setImage(defaultProfile);
+        } catch (Exception e) {
+            System.err.println("Error loading default profile image: " + e.getMessage());
+        }
+    }
     @FXML
     public void initialize() {
         gearsTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
@@ -279,8 +298,46 @@ public class AdminViewController {
         filterGears();
     }
 
-    private void addNewAdmin(ActionEvent event) {
 
+
+    @FXML
+    private void addNewAdmin(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/team04/midproject/client/admin/fxml/AddAdmin.fxml"));  // Make sure path matches your FXML
+
+            Parent root = loader.load();
+
+            // Get the controller instance
+            AddAdminController controller = loader.getController();
+
+            // Inject dependencies through setter methods
+            controller.setLoggedInAdmin(adminLoggedIn);
+            controller.setAdminService(adminService);
+
+            // Debug output
+            System.out.println("Opening Add Admin window with:");
+            System.out.println("AdminService: " + this.adminService);
+            System.out.println("CurrentAdmin: " + this.adminLoggedIn);
+
+            Stage stage = new Stage();
+            stage.setTitle("Add New Admin");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error",
+                    "Failed to open Add Admin window: " + e.getMessage());
+        }
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 
     private void editAdminProfile(ActionEvent event) {

@@ -9,7 +9,7 @@ public class Admin implements Serializable {
     String email;
     String password;
     String base64ImageString;
-    Image adminImage;
+    transient Image adminImage;
 
     public Admin() {}
 
@@ -17,6 +17,7 @@ public class Admin implements Serializable {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.base64ImageString = null;
     }
 
     public String getUsername() {

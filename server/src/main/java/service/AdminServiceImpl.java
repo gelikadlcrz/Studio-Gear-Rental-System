@@ -2,6 +2,10 @@ package service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import model.Admin;
 import model.Gear;
 import model.Rental;
@@ -9,9 +13,7 @@ import service.AdminService;
 import service.DataListener;
 import utility.JSONService;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
@@ -19,8 +21,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+
+
 public class AdminServiceImpl extends UnicastRemoteObject implements AdminService {
-    JSONService service = new JSONService();
+    private static final String ADMIN_FILE_PATH = "server/src/main/resources/admins.json";    JSONService service = new JSONService();
 
     public AdminServiceImpl() throws RemoteException {
 
@@ -36,7 +40,10 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     public ArrayList<Rental> fetchRentals() throws RemoteException {
         return service.getRentalsFromFile();
     }
-
+    @Override
+    public ArrayList<Admin> getAdmins() throws RemoteException {
+        return (ArrayList<Admin>) service.getAdminFromFile();
+    }
     @Override
     public void addGearListing(DataListener listener, Gear gearToAdd) throws RemoteException {
         try {
@@ -211,4 +218,52 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
     public void broadcastToAllUsers() throws RemoteException {
 
     }
+    @Override
+    public synchronized void addAdmin(DataListener listener, Admin adminToAdd) throws RemoteException {
+        // Validate input
+        if (adminToAdd == null || adminToAdd.getEmail() == null) {
+            throw new RemoteException("Invalid admin data provided");
+        }
+
+        try {
+
+            service.addAdminToFile(adminToAdd);
+
+            broadcastToAllUsers();
+
+        } catch (RemoteException e) {
+            throw e;
+        }  catch (Exception e) {
+            throw new RemoteException("Unexpected error adding admin", e);
+        }
+    }
+
+    public boolean adminExists(Admin checkAdmin) {
+        Gson gson = new Gson();
+        try (FileReader reader = new FileReader(ADMIN_FILE_PATH)) {
+            JsonObject root = gson.fromJson(reader, JsonObject.class);
+            if (root != null && root.has("admins")) {
+                JsonArray adminsArray = root.getAsJsonArray("admins");
+                for (JsonElement element : adminsArray) {
+                    JsonObject adminObj = element.getAsJsonObject();
+                    String existingUsername = adminObj.get("username").getAsString();
+                    String existingEmail = adminObj.get("email").getAsString();
+
+                    if (existingUsername.equalsIgnoreCase(checkAdmin.getUsername())) {
+                        return true;
+                    }
+
+                    if (existingEmail.equalsIgnoreCase(checkAdmin.getEmail())) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }

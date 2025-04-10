@@ -16,6 +16,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 import model.Admin;
 import model.Gear;
 import service.AdminService;
@@ -24,6 +25,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Base64;
 import java.util.Objects;
 
@@ -70,6 +72,11 @@ public class EditGearListingController {
             if (saveChangesButton != null) {
                 saveChangesButton.setOnAction(this::updateGearListing);
             }
+            imageContainer.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 1) {
+                    openFileChooser();
+                }
+            });
         } catch (Exception e) {
             System.err.println("Initialization error: " + e.getMessage());
             e.printStackTrace();
@@ -95,6 +102,10 @@ public class EditGearListingController {
                 if (gearToEdit.getImageString() != null && !gearToEdit.getImageString().isEmpty()) {
                     imageBase64 = gearToEdit.getImageString();
                     displayImageFromBase64(gearToEdit.getImageString());
+                } else {
+                    // Show placeholder if no image exists
+                    imageContainer.getChildren().clear();
+                    imageContainer.getChildren().add(new Text("Click to upload image"));
                 }
             });
         }
@@ -237,28 +248,34 @@ public class EditGearListingController {
     @FXML
     private void openFileChooser() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        fileChooser.setTitle("Select Gear Image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif")
         );
-        File file = fileChooser.showOpenDialog(null);
 
-        if (file != null) {
-            Platform.runLater(() -> {
-                ImageView imageView = createImageView(file);
+        // Get the current window
+        Window window = imageContainer.getScene().getWindow();
+        File selectedFile = fileChooser.showOpenDialog(window);
+
+        if (selectedFile != null) {
+            try {
+                // Display the new image
+                Image newImage = new Image(selectedFile.toURI().toString());
+                ImageView imageView = new ImageView(newImage);
+                imageView.setFitWidth(180);
+                imageView.setFitHeight(130);
+                imageView.setPreserveRatio(true);
+
                 imageContainer.getChildren().clear();
                 imageContainer.getChildren().add(imageView);
 
-                try {
-                    imageBase64 = encodeFileToBase64(file);
-                    System.out.println("Base64 string: " + imageBase64.substring(0, 255));
-                } catch (IOException e) {
-                    System.err.println("Error converting image to Base64: " + e.getMessage());
-                    imageBase64 = null;
-                }
-            });
+                // Convert to Base64 and store
+                imageBase64 = encodeFileToBase64(selectedFile);
+            } catch (Exception e) {
+                showAlert("Error", "Could not load image: " + e.getMessage());
+            }
         }
     }
-
     private String encodeFileToBase64(File file) throws IOException {
         FileInputStream fileInputStream = new FileInputStream(file);
         byte[] bytes = new byte[(int) file.length()];
