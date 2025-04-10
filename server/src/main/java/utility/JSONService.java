@@ -2,12 +2,9 @@ package utility;
 
 import com.google.gson.GsonBuilder;
 import javafx.scene.image.Image;
-import model.Admin;
-import model.Gear;
-import model.Rental;
+import model.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import model.User;
 import service.AdminServiceImpl;
 
 import java.io.ByteArrayInputStream;
@@ -26,9 +23,38 @@ public class JSONService {
 
     public static void logActivity(String user, String transaction, String data) {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-        String logEntry = String.format("[%s] User: %s | Transaction: %s | Data: %s%n", timestamp, user, transaction, data);
-        System.out.println(logEntry);
+        String logEntryText = String.format("[%s] User: %s | Transaction: %s | Data: %s%n", timestamp, user, transaction, data);
+        System.out.println(logEntryText);
+
+        LogEntry logEntry = new LogEntry(timestamp, user, transaction, data);
+        writeLogToFile(logEntry);
     }
+    private static void writeLogToFile(LogEntry newLog) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        List<LogEntry> logs = new ArrayList<>();
+
+        String path = "server/src/main/resources/logs.json";
+
+        try (FileReader reader = new FileReader(path)) {
+            Type logListType = new TypeToken<List<LogEntry>>(){}.getType();
+            logs = gson.fromJson(reader, logListType);
+            if (logs == null) {
+                logs = new ArrayList<>();
+            }
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+
+        logs.add(newLog);
+
+        try (FileWriter writer = new FileWriter(path)) {
+            gson.toJson(logs, writer);
+        } catch (IOException e) {
+            System.err.println("Failed to write log to file: " + e.getMessage());
+        }
+    }
+
+
 
     // Reads JSON file and returns a list of Rental objects
     public ArrayList<Rental> getRentalsFromFile() {
