@@ -89,14 +89,13 @@ public class User implements Serializable {
 
     @Override
     public String toString() {
-        return "User{" +
-                "userID=" + userID +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", email='" + email + '\'' +
-                ", homeAddress='" + homeAddress + '\'' +
-                ", phoneNumber=" + phoneNumber +
-                '}';
+        return "User Details:\n" +
+                "User ID: " + userID + "\n" +
+                "First Name: " + firstName + "\n" +
+                "Last Name: " + lastName + "\n" +
+                "Email: " + email + "\n" +
+                "Home Address: " + homeAddress + "\n" +
+                "Phone Number: " + phoneNumber;
     }
 
 }

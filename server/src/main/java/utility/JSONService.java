@@ -36,7 +36,7 @@ public class JSONService {
         try (FileReader reader = new FileReader("server/src/main/resources/rental.json")) {
             Type rentalListType = new TypeToken<List<Rental>>(){}.getType();
             List<Rental> rentals = gson.fromJson(reader, rentalListType);
-            logActivity("System", "Get Rentals", "Retrieved " + rentals.size() + " rentals");
+            logActivity("System", "Get rentals", "Retrieved " + rentals.size() + " rentals");
             return new ArrayList<>(rentals);
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
@@ -56,7 +56,7 @@ public class JSONService {
                 gearList = new ArrayList<>();
             }
 
-            logActivity("System", "Get gear listing", "Retrieved " + gearList.size() + " gears");
+            logActivity("System", "Get gear listings", "Retrieved " + gearList.size() + " gears");
             return new ArrayList<>(gearList); // Return as ArrayList
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
@@ -70,7 +70,7 @@ public class JSONService {
         try (FileReader reader = new FileReader("server/src/main/resources/users.json")) {
             Type gearListType = new TypeToken<List<User>>(){}.getType();
             List<User> userList = gson.fromJson(reader, gearListType);
-            logActivity("Admin", "Get users", "Retrieved " + userList.size() + " users");
+            logActivity("System", "Get users", "Retrieved " + userList.size() + " users");
             return new ArrayList<>(userList);
         } catch (IOException e) {
             System.err.println("Error reading JSON file: " + e.getMessage());
@@ -86,7 +86,7 @@ public class JSONService {
         try (FileWriter writer = new FileWriter("server/src/main/resources/rental.json")) {
             gson.toJson(rentals, writer); // Write updated list to file
             System.out.println("Rental saved successfully!");
-            logActivity(String.valueOf(newRental.getUserId()), "Rental Added", newRental.getGearId());
+            logActivity(String.valueOf(newRental.getUserId()), "Add Rental", "New " + newRental);
 
 
         } catch (IOException e) {
@@ -101,7 +101,7 @@ public class JSONService {
         for(Rental rental: rentals){
             if(rental.getRentalId() == rentalId){
                 rental.setStatus(new_status);
-                logActivity("Admin", "Rental Status Changed", "Rental ID: " + rentalId + ", New Status: " + new_status);
+                logActivity("?", "Change Rental Status", "Rental ID: " + rentalId + ", New Status: " + new_status); //TBE
             }
         }
 
@@ -119,7 +119,7 @@ public class JSONService {
 
         try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
             gson.toJson(users, writer);
-            logActivity(newUser.getEmail(), "User Added", newUser.toString());
+            JSONService.logActivity(newUser.getEmail(), "New User Account Sign Up", "New" + newUser);
         } catch (IOException e) {
             System.err.println("Error writing user data: " + e.getMessage());
         }
@@ -130,8 +130,9 @@ public class JSONService {
 
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getUserID() == updatedUser.getUserID()) {
+                User initUser = users.get(i);
                 users.set(i, updatedUser);
-                logActivity(updatedUser.getEmail(), "User Updated", "User ID: " + updatedUser);
+                logActivity(updatedUser.getEmail(), "Update User Information", "Initial " + initUser + "\nUpdated " + updatedUser);
                 break;
             }
         }
@@ -140,15 +141,15 @@ public class JSONService {
             gson.toJson(users, writer);
         }
     }
-    public void deleteUserFromFile(int userId) throws IOException {
+    public void deleteUserFromFile(User userToDelete) throws IOException {
         List<User> users = getUsersFromFile();
-        users.removeIf(user -> user.getUserID() == userId);
-
+        users.removeIf(user -> user.getUserID() == userToDelete.getUserID());
+        JSONService.logActivity(userToDelete.getEmail(),"Delete User Account", "Deleted " + userToDelete);
         try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
             new Gson().toJson(users, writer);
-            logActivity("Admin", "User Deleted", "User ID: " + userId);
         }
     }
+
 
     public static Admin createAdminFromMap(Map<String, Object> adminMap) {
         if (adminMap == null) {
@@ -198,7 +199,6 @@ public class JSONService {
 
         try (FileWriter writer = new FileWriter("server/src/main/resources/gear-listings.json")) {
             gson.toJson(gearList, writer);
-            logActivity("Admin", "Adding a gear", "Updated " + gearList.size() + " gear items");
         }
     }
     public void editGearListingToFile(List<Gear> gearList) throws IOException {
@@ -209,12 +209,7 @@ public class JSONService {
 
         try (FileWriter writer = new FileWriter("server/src/main/resources/gear-listings.json")) {
             gson.toJson(gearList, writer);
-            if (!gearList.isEmpty()) {
-                Gear lastGear = gearList.get(gearList.size() - 1);
-                logActivity("Admin", "Gear Listing Edited", "Edited Gear ID: " + lastGear.getGearID() + ", Name: " + lastGear.getGearName());
-            } else {
-                logActivity("Admin", "Gear Listing Updated", "Empty gear list saved");
-            }        }
+        }
     }
 
 

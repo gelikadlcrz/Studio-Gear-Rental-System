@@ -19,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import static utility.JSONService.logActivity;
+
 public class AdminServiceImpl extends UnicastRemoteObject implements AdminService {
     JSONService service = new JSONService();
 
@@ -49,6 +51,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             service.addGearListingToFile(gearList);
             broadcastToAllUsers(); // Notify all clients about the update
+            logActivity("admin", "Add gear", "New " + gearToAdd); //update
 
         } catch (Exception e) {
             throw new RemoteException("Failed to add gear listing: " + e.getMessage(), e);
@@ -65,10 +68,12 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             boolean found = false;
 
+            Gear initGear = new Gear();
             // Iterate through the gear list to find and update the gear item
             for (int i = 0; i < gearList.size(); i++) {
                 if (gearList.get(i).getGearID().equals(gearToEdit.getGearID())) {
                     // Update the existing gear entry with new values
+                    initGear = gearList.get(i);
                     gearList.set(i, gearToEdit);
                     found = true;
                     break;
@@ -81,6 +86,8 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             // Save the updated list back to file
             service.editGearListingToFile(gearList);
+            logActivity("admin", "Edit Gear Listing", "Initial " + initGear + "\n\nEdited " + gearToEdit); //update
+
             broadcastToAllUsers(); // Notify all clients about the update
 
         } catch (Exception e) {
@@ -112,7 +119,7 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
 
             if (gearFound) {
                 objectMapper.writerWithDefaultPrettyPrinter().writeValue(inputFile, updatedGearList);
-                JSONService.logActivity("Admin", "Deleted gear listing", updatedGearList.size() + " gear listings");
+                logActivity("admin", "Deleted gear listing", "Deleted " + gearListing); //update
             }
 
         } catch (Exception e) {
