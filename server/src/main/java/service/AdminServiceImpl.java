@@ -288,4 +288,28 @@ public class AdminServiceImpl extends UnicastRemoteObject implements AdminServic
         }
     }
 
+    @Override
+    public void updateAdmin(Admin currentAdmin) throws RemoteException {
+        // Debugging output to ensure currentAdmin is correct
+        System.out.println("Updating Admin: " + currentAdmin.getUsername() + ", Email: " + currentAdmin.getEmail());
+
+        // Validate input
+        if (currentAdmin.getEmail() == null) {
+            throw new RemoteException("Invalid admin data provided");
+        }
+
+        try {
+            System.out.println("Updating admin: " + currentAdmin.getEmail()); // Debugging output
+
+            service.editAdminToFile(currentAdmin);
+            broadcastToAllUsers();
+            // Log the update activity
+            logActivity(loggedInAdmin.getEmail(), "Updated admin", "Updated admin data for: " + currentAdmin.getEmail());
+
+        } catch (RemoteException e) {
+            throw e;
+        }  catch (Exception e) {
+            throw new RemoteException("Unexpected error adding admin", e);
+        }
+    }
 }

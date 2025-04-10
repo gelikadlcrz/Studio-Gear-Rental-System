@@ -97,5 +97,7 @@ public interface AdminService extends Remote {
     void addAdmin(DataListener listener, Admin adminToAdd) throws RemoteException;
     ArrayList<Admin> getAdmins() throws RemoteException;
     boolean adminExists(Admin checkAdmin) throws RemoteException;
+
+    void updateAdmin(Admin currentAdmin) throws RemoteException;
 }
 
