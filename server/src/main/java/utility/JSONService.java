@@ -12,10 +12,6 @@ import service.AdminServiceImpl;
 
 import java.io.*;
 import java.lang.reflect.Type;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -170,6 +166,67 @@ public class JSONService {
         }
     }
 
+    public void editAdminToFile(Admin editAdmin) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        // Read the existing JSON file
+        JsonObject root = new JsonObject();
+        try (FileReader reader = new FileReader(ADMIN_FILE_PATH)) {
+            root = gson.fromJson(reader, JsonObject.class);
+        } catch (IOException e) {
+            System.err.println("Error reading admin data: " + e.getMessage());
+            return;
+        }
+
+        // Get the existing admins array or create a new one if it doesn't exist
+        JsonArray adminsArray;
+        if (root != null && root.has("admins")) {
+            adminsArray = root.getAsJsonArray("admins");
+
+            // Check if the admin with the same email or username exists
+            boolean adminFound = false;
+            for (JsonElement element : adminsArray) {
+                JsonObject adminObj = element.getAsJsonObject();
+                String existingEmail = adminObj.get("email").getAsString();
+
+                if (existingEmail.equalsIgnoreCase(editAdmin.getEmail())) {
+                    // Update the admin details
+                    adminObj.addProperty("username", editAdmin.getUsername());
+                    adminObj.addProperty("email", editAdmin.getEmail());
+                    adminObj.addProperty("password", editAdmin.getPassword());
+
+                    // If the image is provided, update the base64 image string
+                    if (editAdmin.getBase64ImageString() != null) {
+                        adminObj.addProperty("base64ImageString", editAdmin.getBase64ImageString());
+                    }
+
+                    // Set the flag to true to indicate the admin was found and updated
+                    adminFound = true;
+                    break;
+                }
+            }
+
+            // If the admin was not found, return false
+            if (!adminFound) {
+                System.err.println("Admin with email " + editAdmin.getEmail() + " not found.");
+                return;
+            }
+        } else {
+            root = new JsonObject();
+            adminsArray = new JsonArray();
+        }
+
+        // Update the root object with the modified array
+        root.add("admins", adminsArray);
+
+        // Write the updated JSON to the file
+        try (FileWriter writer = new FileWriter(ADMIN_FILE_PATH)) {
+            gson.toJson(root, writer);
+        } catch (IOException e) {
+            System.err.println("Error writing admin data: " + e.getMessage());
+        }
+    }
+
     public ArrayList<User> getUsersFromFile() {
         Gson gson = new Gson();
 
@@ -224,7 +281,7 @@ public class JSONService {
         }
     }
     public void addUserToFile(User newUser) {
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Gson gson = new Gson();
         List<User> users = getUsersFromFile();
         users.add(newUser);
 
@@ -236,7 +293,7 @@ public class JSONService {
         }
     }
     public void updateUserInFile(User updatedUser) throws IOException {
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Gson gson = new Gson();
         List<User> users = getUsersFromFile();
 
         for (int i = 0; i < users.size(); i++) {
@@ -253,12 +310,11 @@ public class JSONService {
         }
     }
     public void deleteUserFromFile(User userToDelete) throws IOException {
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         List<User> users = getUsersFromFile();
         users.removeIf(user -> user.getUserID() == userToDelete.getUserID());
         JSONService.logActivity(userToDelete.getEmail(),"Delete User Account", "Deleted " + userToDelete);
         try (FileWriter writer = new FileWriter("server/src/main/resources/users.json")) {
-            gson.toJson(users, writer);
+            new Gson().toJson(users, writer);
         }
     }
 

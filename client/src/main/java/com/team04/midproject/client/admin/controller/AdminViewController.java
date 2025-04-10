@@ -340,8 +340,38 @@ public class AdminViewController {
         alert.showAndWait();
     }
 
+    @FXML
     private void editAdminProfile(ActionEvent event) {
+        try {
+            // Load the FXML for the Edit Admin view
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/team04/midproject/client/admin/fxml/EditAdmin.fxml"));
 
+            Parent root = loader.load();
+
+            // Get the controller instance for the EditAdminController
+            EditAdminController controller = loader.getController();
+
+            // Pass the logged-in admin to the controller
+            controller.setLoggedInAdmin(adminLoggedIn);  // Pass the currently logged-in admin
+            controller.setAdminService(adminService);    // Pass the AdminService instance
+
+            // Debug output for tracking
+            System.out.println("Opening Edit Admin window with:");
+            System.out.println("AdminService: " + this.adminService);
+            System.out.println("CurrentAdmin: " + this.adminLoggedIn);
+
+            // Create a new stage for the Edit Admin view
+            Stage stage = new Stage();
+            stage.setTitle("Edit Admin Profile");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Error",
+                    "Failed to open Edit Admin window: " + e.getMessage());
+        }
     }
 
 
